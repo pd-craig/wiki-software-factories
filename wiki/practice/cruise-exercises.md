@@ -24,4 +24,4 @@ The repos are on your laptop already: `~/Projects/chronus`, `~/Projects/omega`, 
 ## C. Back online checklist
 - [ ] Read the real lesson 02 lecture and update [lesson 02](../lessons/02-using-grill-with-docs.md) (see [schema](../../schema/AGENTS.md)).
 - [ ] Run your prepared `/grill-with-docs` prompt on the real repo.
-- [ ] Download the Wayfinder section's markdown and ingest it here.
+- [ ] Compare your own Wayfinder map with [Matt's](../wayfinder/README.md) once you have run it.

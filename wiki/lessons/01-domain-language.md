@@ -1,6 +1,6 @@
 # Lesson 01 — Domain Language
 
-> Source: [raw lecture](../../raw/lessons/domain-language/01%20-%20domain-language.md) · [transcript](../../raw/transcripts/domain-language/01-domain-language.txt) · [▶ video](../../videos/01-domain-language.mp4) · checkpoint `seed-liams-refund`
+> Source: [raw lecture](../../raw/lessons/domain-language/01%20-%20domain-language.md) · [transcript](../../raw/transcripts/domain-language/01-domain-language.txt) · [▶ video](../../videos/domain-language/01-domain-language.mp4) · checkpoint `seed-liams-refund`
 
 ## The point
 

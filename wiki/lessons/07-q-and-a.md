@@ -28,4 +28,4 @@ No. Start with none and build it up. It's never finished. **Go slowly**: only ad
 ## Further reading
 Eric Evans, *Domain-Driven Design* ("the blue book") · Vaughn Vernon, *Implementing Domain-Driven Design*.
 
-Prev: [06](06-pruning-adrs.md) · Next section: **Wayfinder**
+Prev: [06](06-pruning-adrs.md) · Next section: [Wayfinder](../wayfinder/README.md)

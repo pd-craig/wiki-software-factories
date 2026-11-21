@@ -54,6 +54,27 @@ PAGES = [
     ("wiki/practice/quiz.md", "Quiz", "Practice", ""),
     ("wiki/practice/cruise-exercises.md", "Cruise exercises", "Practice", ""),
 ]
+
+
+def wiki_section_pages(d, name):
+    """wiki/<d>/README.md (overview) then NN-*.md, titled from each page's H1."""
+    out = []
+    readme = os.path.join(BASE, "wiki", d, "README.md")
+    if os.path.exists(readme):
+        out.append((os.path.relpath(readme, BASE), "Overview", "Wiki: " + name, ""))
+    for f in sorted(glob.glob(os.path.join(BASE, "wiki", d, "[0-9][0-9]-*.md"))):
+        h1 = open(f).readline().lstrip("# ").strip()
+        title = re.sub(r"^.*? — ", "", h1)
+        title = re.sub(r"\s*\((exercise \+ solution|design exercise|optional)\)\s*$", "", title)
+        out.append((os.path.relpath(f, BASE), title, "Wiki: " + name, os.path.basename(f)[:2]))
+    return out
+
+
+# Wiki pages for every section, in course order; Domain Language's live above.
+_dl = PAGES[2:]
+PAGES[2:] = wiki_section_pages("before-we-start", "Before We Start") + _dl
+for d, name in SECTIONS[2:]:
+    PAGES += wiki_section_pages(d, name)
 for d, name in SECTIONS:
     for f in sorted(glob.glob(os.path.join(BASE, "raw/lessons", d, "*.md"))):
         fn = os.path.basename(f)[:-3]
@@ -139,10 +160,11 @@ def media_for(rel):
     if m:
         section, nn, kinds = m.group(1), m.group(2), [bool(m.group(3))]
     else:
-        m = re.match(r"wiki/lessons/(\d\d)-", rel)
+        m = re.match(r"wiki/([^/]+)/(\d\d)-", rel)
         if not m:
             return []
-        section, nn, kinds = "domain-language", m.group(1), [False, True]
+        section = "domain-language" if m.group(1) == "lessons" else m.group(1)
+        nn, kinds = m.group(2), [False, True]
     out = []
     for solution in kinds:
         for v in sorted(glob.glob(os.path.join(BASE, "videos", section, nn + "-*.mp4"))):

@@ -24,19 +24,21 @@ My offline copy and LLM wiki of the AI Hero course (cohort 005). It holds every 
 Then: [Cheat sheet](wiki/practice/cheatsheet.md) · [Quiz](wiki/practice/quiz.md) · [Cruise exercises](wiki/practice/cruise-exercises.md) · [Full index](index.md)
 
 ## Coverage
-| Section | Lessons | Raw lectures + videos + transcripts | Wiki pages |
-|---|---|---|---|
-| 1. Before We Start | 7 | ✅ | — |
-| **2. Domain Language** | 7 | ✅ | ✅ lessons, concepts, Cadence, practice |
-| 3. Wayfinder | 10 | ✅ | — |
-| 4. Review | 7 | ✅ | — |
-| 5. Codebase Design | 8 | ✅ | — |
-| 6. Feedback Loops | 9 | ✅ | — |
-| 7. Software Factory Part One | 9 | ✅ | — |
-| 8. Software Factory Part Two | 10 | ✅ | — |
-| Office Hours | 5 | ✅ | — |
+Every section has distilled wiki pages (a section overview + one page per lesson), and the full lecture text, video and transcript under **Course: …** in the site.
 
-Downloaded 2026-11-20 with `tools/fetch-course.py` (72 lessons, 108 videos at 720p). An agent can distil the other sections into wiki pages the same way as Domain Language (see `schema/AGENTS.md`).
+| Section | Wiki | Lessons |
+|---|---|---|
+| 1. Before We Start | [overview](wiki/before-we-start/README.md) | 7 (one summary page) |
+| **2. Domain Language** | [lesson 01](wiki/lessons/01-domain-language.md) + concepts, Cadence, practice | 7 |
+| 3. Wayfinder | [overview](wiki/wayfinder/README.md) | 10 |
+| 4. Review | [overview](wiki/review/README.md) | 7 |
+| 5. Codebase Design | [overview](wiki/codebase-design/README.md) | 8 |
+| 6. Feedback Loops | [overview](wiki/feedback-loops/README.md) | 9 |
+| 7. Software Factory Part One | [overview](wiki/software-factory-part-one/README.md) | 9 |
+| 8. Software Factory Part Two | [overview](wiki/software-factory-part-two/README.md) | 10 |
+| Office Hours | [by theme](wiki/office-hours/README.md) | 5 recordings |
+
+Downloaded 2026-11-20 with `tools/fetch-course.py` (72 lessons, 108 videos at 720p).
 
 ## Layout
 ```
@@ -44,7 +46,8 @@ raw/lessons/<section>/   lecture + solution markdown, as published
 raw/transcripts/<section>/  from the video captions (01 Domain Language: whisper)
 raw/skills/ raw/snapshots/  course-repo skill files, GLOSSARY/ADR snapshots per checkpoint
 raw/course-manifest.json    every lesson: title, URL, video IDs, files
-wiki/                    distilled pages: lessons/ concepts/ cadence/ practice/
+wiki/                    distilled pages: lessons/ (Domain Language) concepts/ cadence/ practice/,
+                         plus one folder per other section (wayfinder/, review/, …)
 videos/<section>/        NN-slug[-solution].mp4 + .en.vtt captions (git-ignored)
 assets/                  lecture images
 tools/fetch-course.py    the downloader (rerun to pick up new lessons)

@@ -9,3 +9,7 @@
 - Signed-in download of all 9 sections (72 lessons, lecture + solution markdown) via `tools/fetch-course.py`; videos at 720p with Mux captions → transcripts.
 - Replaced the reconstructed lesson 02 and 06 pages with versions written from the real lectures; added lesson 07 (Q&A). Updated ADR, glossary and quiz pages.
 - site.html now lists every lesson by section, with video, captions and transcript; images load from assets/ instead of being embedded.
+
+## [2026-11-20] ingest | Wiki pages for every section
+- Distilled Before We Start (one page), Wayfinder, Review, Codebase Design, Feedback Loops, Software Factory Part One and Two (overview + one page per lesson), and Office Hours (one page by theme).
+- Builder: nav groups per section; lecture + solution videos attached to every `wiki/<section>/NN-*` page.

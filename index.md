@@ -30,6 +30,16 @@
 - [Quiz](wiki/practice/quiz.md)
 - [Cruise exercises](wiki/practice/cruise-exercises.md)
 
+## Other sections
+- [Before We Start](wiki/before-we-start/README.md): course shape, model/plan, clean global config, repo setup, reset vs cherry-pick
+- [Wayfinder](wiki/wayfinder/README.md): maps, decision tickets, frontier, fog of war; the Notifications feature end to end
+- [Review](wiki/review/README.md): three brakes, `/pr` (door × blast radius), `/code-review` (standards + spec, fix what you find), `/retro`
+- [Codebase Design](wiki/codebase-design/README.md): module, interface, depth, leverage, locality, seam, adapter; deep modules + dependency-cruiser
+- [Feedback Loops](wiki/feedback-loops/README.md): pre-commit budget, fast checks, custom lint rules, mutation testing, data sources, agent-browser
+- [Software Factory Part One](wiki/software-factory-part-one/README.md): GitHub Actions + Sandcastle factory: explore → implement → review, labels, retro
+- [Software Factory Part Two](wiki/software-factory-part-two/README.md): five infrastructure slots; design patterns (loops, ratchet, rebase, pull not push, prototyping, implement-spec)
+- [Office Hours](wiki/office-hours/README.md): Q&A from five sessions, by theme
+
 ## Raw sources
 - `raw/lessons/<section>/`: every lecture + solution, all 9 sections (readable in site.html under "Course: …")
 - `raw/transcripts/<section>/`: transcripts from video captions

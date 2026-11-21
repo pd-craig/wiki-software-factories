@@ -21,7 +21,7 @@ An LLM wiki for the AI Hero course *Software Factories for Real Engineers* (coho
 ## Distilling a lesson into the wiki
 1. Its raw markdown, video and transcript are already in place (run the downloader if not). Use the transcript for anything the markdown leaves out.
 2. Snapshot every checkpoint in its CommitMap into `raw/snapshots/<slug>/` (GLOSSARY.md, docs/adr/, COMMIT.txt, relevant diffs).
-3. Write `wiki/lessons/NN-slug.md` (Domain Language) or `wiki/<section>/NN-slug.md` for later sections: source line, the point, mechanics, decision tables, takeaways, prev/next links. For exercise+solution lessons, put the exercise first and a 🛑 marker before the solution. Add new wiki pages to `PAGES` in `build-site.py`; the builder attaches videos to `wiki/lessons/NN-*` automatically (extend `media_for` for new sections).
+3. Write `wiki/lessons/NN-slug.md` (Domain Language) or `wiki/<section>/NN-slug.md` (every other section; folder name = the `raw/lessons/` folder), plus `wiki/<section>/README.md` as the section overview: source line, the point, mechanics, decision tables, takeaways, prev/next links. For exercise+solution lessons, put the exercise first and a 🛑 marker before the solution. `build-site.py` picks up `wiki/<section>/README.md` and `NN-*.md` automatically (nav title from the H1 after the em dash) and attaches that lesson's videos.
 4. Update or create concept pages; add questions to `wiki/practice/quiz.md` (answers in `<details>`).
 5. Update `index.md`, the coverage table and "Where I am" in `README.md`, then append to `log.md`.
 6. `python3 build-site.py --fetch-images` (compress new images over 400 KB with `magick f -resize '1400x>' -strip -colors 256 f`), then `python3 build-site.py`.
