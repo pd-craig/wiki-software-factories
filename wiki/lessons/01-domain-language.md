@@ -1,6 +1,6 @@
 # Lesson 01 — Domain Language
 
-> Source: [raw lecture](../../raw/lessons/domain-language/01%20-%20domain-language.md) · [▶ video](../../videos/01-domain-language.mp4) · checkpoint `seed-liams-refund`
+> Source: [raw lecture](../../raw/lessons/domain-language/01%20-%20domain-language.md) · [transcript](../../raw/transcripts/domain-language/01-domain-language.txt) · [▶ video](../../videos/01-domain-language.mp4) · checkpoint `seed-liams-refund`
 
 ## The point
 
@@ -17,7 +17,7 @@ The quality of what an agent builds is capped by the quality of the **communicat
 | Confirmation email | "Reversal requested" | `buildReversalEmail` in `app/routes/courses.$slug.refund.ts` |
 | Settings page | "Pending Chargeback" | `pendingChargebacks` in `app/routes/settings.tsx` |
 
-It isn't a bug, it's a *language* problem. It confuses users, and it confuses agents: an agent searching for "the refund code" can't find all three, so it **duplicates code**.
+It isn't a bug, it's a *language* problem. Three names is extreme; **two names for the same thing is very, very common** (video). It confuses users, and it confuses agents: an agent searching for "the refund code" can't find all three, so it **duplicates code**.
 
 ## The fix: a shared vocabulary
 
@@ -39,6 +39,8 @@ From Eric Evans' *Domain-Driven Design*, taking only this one idea (no aggregate
 - how the team talks about the product
 - the product UI
 - the code
+
+From the video: on many pre-AI projects, users called a feature one thing and the team building it called it another. Ubiquitous language closes that gap.
 
 > "The moment you figure out the right name for the thing you're building, you've basically built the thing."
 
