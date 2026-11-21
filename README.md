@@ -7,6 +7,7 @@ My LLM wiki for the AI Hero course (cohort 005). Lessons, solutions and the cour
 ## Read offline
 - **`site.html`**: one self-contained file (no network needed). Open it in any browser, phone included. Search with `/`.
 - Or open this folder in Obsidian.
+- **Videos** live in `videos/` (git-ignored, ~50 MB each) and play inside the lesson pages. Keep `site.html` and `videos/` together. If you copy the wiki to your phone, copy both.
 - Rebuild after edits: `python3 build-site.py`
 
 ## Start here

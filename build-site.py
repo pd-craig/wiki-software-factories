@@ -116,6 +116,21 @@ def embed_images(md):
     return IMG_RE.sub(img, md)
 
 
+def video_block(rel):
+    """A player for videos/NN-*.mp4, attached to lesson NN's wiki and raw pages.
+
+    Videos stay next to site.html (too big to embed), so site.html needs the
+    videos/ folder beside it to play them.
+    """
+    m = re.match(r"(?:wiki/lessons/|raw/lessons/[^/]+/)(\d\d)", rel)
+    if not m:
+        return ""
+    vids = sorted(glob.glob(os.path.join(BASE, "videos", m.group(1) + "-*.mp4")))
+    return "".join(
+        f'<video controls preload="metadata" style="width:100%;border-radius:6px" '
+        f'src="videos/{os.path.basename(v)}#t=0.5"></video>\n\n' for v in vids)
+
+
 def main():
     if "--fetch-images" in sys.argv:
         os.makedirs(os.path.join(BASE, "assets"), exist_ok=True)
@@ -129,6 +144,10 @@ def main():
         if rel.startswith("raw/lessons/"):
             md = clean_course_jsx(md)
         md = embed_images(rewrite_links(md, rel, known))
+        video = video_block(rel)
+        if video:  # after the page's H1
+            head, sep, rest = md.partition("\n")
+            md = head + sep + "\n" + video + rest
         pages.append({"id": page_id(rel), "file": rel, "title": title, "group": group, "num": num, "md": md})
 
     data = json.dumps(pages, ensure_ascii=False).replace("</", "<\\/")

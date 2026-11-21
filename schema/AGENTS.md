@@ -6,6 +6,7 @@ An LLM wiki for the AI Hero course *Software Factories for Real Engineers* (coho
 - `raw/`: **immutable**. Never edit. Add new sources only.
   - `raw/lessons/<section>/`: lecture/solution markdown exactly as downloaded (filenames `NN - Title[ - Lecture|Solution].md`)
   - `raw/transcripts/`: video transcripts (whisper)
+- `videos/` (outside raw, git-ignored): lecture videos as `NN-slug.mp4`, played in site.html
   - `raw/skills/`: skill files from the course repo, named `<skill>-<FILE>.md`
   - `raw/snapshots/<checkpoint-slug>/`: `GLOSSARY.md`, `adr/`, `COMMIT.txt`, selected `*.diff` from that checkpoint
 - `wiki/`: you own it. `lessons/` (one page per lesson, `NN-slug.md`), `concepts/` (cross-lesson ideas), `cadence/` (the demo app), `practice/` (quiz, exercises, cheat sheet). Add a folder per course section only if lessons outgrow one folder; keep `lessons/` numbering global per section as `<section>-NN` if so.
@@ -17,7 +18,7 @@ An LLM wiki for the AI Hero course *Software Factories for Real Engineers* (coho
 - Owner's working copy: `~/Nextcloud/nebechaunezzer/software-factories/repository/cohort-005-project`.
 
 ## Ingesting a lesson
-1. Copy the downloaded `.md` into `raw/lessons/<section>/`. Transcribe any video: `whisper <mp4> --model small --language en --output_format txt --output_dir raw/transcripts`.
+1. Copy the downloaded `.md` into `raw/lessons/<section>/`. Copy any video into `videos/NN-slug.mp4` (NN = lesson number; the builder attaches it to lesson NN's pages; the folder is git-ignored). Transcribe it: `whisper <mp4> --model small --language en --output_format txt --output_dir raw/transcripts`.
 2. Snapshot every checkpoint in its CommitMap into `raw/snapshots/<slug>/`.
 3. Write or replace `wiki/lessons/NN-slug.md`: source line, the point, mechanics, tables of decisions, takeaways, prev/next links. For exercise+solution lessons, put the exercise first and a 🛑 marker before the solution.
 4. If the page was **reconstructed** (no lecture text), say so in a ⚠️ banner at the top. When the real lecture arrives, rewrite it and drop the banner.
