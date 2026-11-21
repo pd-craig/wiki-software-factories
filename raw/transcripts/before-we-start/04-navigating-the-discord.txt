@@ -1,0 +1,29 @@
+One of the coolest things about running this course as a cohort, even though it's mostly a self-paced course, is the community that comes with it and the ability to ask questions.
+At some point, you are gonna get stuck.
+Everybody does, and when that happens, Discord is the place to ask the question.
+If you've done the crash course, then you will know about all of the general channels here, and you will know about the AI coding crash course channels too.
+This top section up here is public, and it opens everyone, we have general for general stuff, AI hero, for AI hero specific questions, Everlight for my Everlight library, Sankarsal for my Sankarsal library, skills for my skills repo, and then a bunch of other stuff at the bottom here too.
+Actually came up with strategic programming today, it's a really nice little community of people interested in software fundamentals, so that's very nice.
+You also then have Showcase, if you have anything you want to show off, you have jobs, if you want to post about jobs, you know, that you are hiring for, or you have random for all sorts of memes and random stuff.
+So the AI coding crash course stuff lives in here, and cohort 05 stuff lives just below it.
+We can start with the random channel, which Raphael, who's one of the mods, has already come in and posted a photo of his dog.
+Then we have probably what is the most important channel, which is the questions channel.
+If we take a look at some of the crash course questions, you can see, okay, people are asking tons of different questions here, they're getting lots of feedback, and this is the place where if you have a specific question, you can search for existing questions to see if it's already been answered, or you can post one yourself.
+And anything else, anything that you feel is on topic that you kind of want to chat about, then general is the place for it.
+And this is the crash course general channel, but this one, the cohort 05 general channel has only just been created, and so it is quite quiet.
+Now in order to access cohort 05, you will need this little role here, which is cohort 05.
+You should have been assigned this at purchase, there should have been a little link you could click on, but there's also a little role link below that connects your AI hero account to Discord.
+If that link doesn't work and you still can't see these channels, then do double triple check, because sometimes they are hiding in plain sight.
+But if not, then email team@aihero.dev, and that is, that email is below.
+There are a couple of other roles floating around, we have some moderators who will come and mostly just ban people selling MrBeast merchandise.
+So I, of course, am a moderator, Raphael, and Chinstrap is the other moderator.
+And then these little red roles here, these are heroes, the AI heroes.
+And these are just very friendly, very awesome people in the community, who I've decided to give the role because they're particularly helpful and cool.
+So if you answer a ton of questions in Discord, like Camille and Jasper have done, then I might turn up and give you the hero role.
+So that's the Discord, it's a really fun place to hang out.
+We are gonna learn a lot from the wisdom of the discussions that we have together.
+Honestly, I really think it's so invaluable just to share ideas with people in your position because this cohort is gonna be big.
+There are gonna be lots of people here, and so many of them are gonna be in exactly the same state as you are right now.
+Whether that is, you know, an advanced person coming to learn some more about AI coding, whether it's a senior dev looking to change careers, or whether you have no coding experience professionally at all, and you just want to catch up and do something awesome with your time.
+And of course, during the cohort, I take two weeks off and you will find me just hanging out in the Discord answering questions and chatting about the material.
+So, nice work, I will see you in the next one and also in the Discord.

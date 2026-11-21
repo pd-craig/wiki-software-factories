@@ -1,0 +1,17 @@
+Okay, it's time to take what we've learned back to cadence.
+We can see we now have our refund request, or rather Liam's refund request is open.
+But actually, there's no way that this refund request can ever be issued, which is literally haven't built that feature yet.
+And there's a really nasty question at the center of that, which is, let's say that Liam has, you know, some kind of progress inside introduction to TypeScript, and he requests a refund.
+What happens to that progress that he's made?
+Should we totally delete the entry in our database?
+Should we retain it?
+Should we retain it for some number of days?
+This is a decision that requires a bit of thinking, and will kind of cost us either way we do it.
+And so it feels to me like the perfect decision for an architectural decision record, especially because it involves people's money.
+One other cool thing that we're gonna do in this exercise is when we're actually grilling, we are going to make use of the language that we've created inside the glossary.
+Another bonus that you get from having this glossary is that your prompting gets a lot better and a lot more precise.
+And so I want you to practice that too.
+So these are your jobs then.
+We are going to grill and create the refund approval screen.
+We're gonna use the pre-existing glossary.md language, and we're going to decide if any ADRs need to be created.
+So good luck, and I will see you in the solution.

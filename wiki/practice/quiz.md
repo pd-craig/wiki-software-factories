@@ -109,3 +109,27 @@ Easily reversible product rules: who has permission, flags vs hard blocks, wheth
 
 UI copy, identifiers, **code comments**, ADR text **and ADR filenames**, email copy, DB enum values (`requested` → `open`).
 </details>
+
+**18. Product and Finance define "Refund" incompatibly, and both are right. What do you do?**
+<details><summary>Answer</summary>
+
+Two bounded contexts → a glossary each, listed in a root `GLOSSARY-MAP.md`. (Lesson 07)
+</details>
+
+**19. Grill → spec → tickets → implement → review: when do the glossary change and rename land?**
+<details><summary>Answer</summary>
+
+Before the spec, so tickets point at already-renamed files. (Lesson 07)
+</details>
+
+**20. One term or two for "the ask" and "the money"? How did lesson 02 decide?**
+<details><summary>Answer</summary>
+
+Scenario tests written in both vocabularies. "One purchase, two Refunds, neither of which refunded anything" is unreadable, so two terms: Refund Request and Refund.
+</details>
+
+**21. A rename migration only changes the column default. What's missing?**
+<details><summary>Answer</summary>
+
+Existing rows: `UPDATE refunds SET status = 'open' WHERE status = 'requested';`
+</details>

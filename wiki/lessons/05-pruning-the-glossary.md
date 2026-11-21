@@ -39,4 +39,4 @@ Final glossary: [v4](../cadence/glossary-evolution.md). Pruning rules distilled:
 
 > "Building a glossary is an art, not a science." Keep it as short as you can.
 
-Prev: [04](04-writing-an-adr.md) · Next: [Lesson 06 — Pruning the ADRs](06-pruning-the-adrs.md)
+Prev: [04](04-writing-an-adr.md) · Next: [Lesson 06 — Pruning the ADRs](06-pruning-adrs.md)

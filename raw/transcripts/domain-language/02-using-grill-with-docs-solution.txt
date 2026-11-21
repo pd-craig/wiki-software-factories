@@ -1,0 +1,193 @@
+OK, I'm going to open this up and I'm going to start some dictation.
+There's a lot of confusion in the application around kind of what pending chargeback or reversal means.
+There's some inconsistent language that's used in the email that we send to users versus what we show on the screen.
+I want to start bootstrapping a glossary of the stuff around that that we might need and figuring out and firming up the language.
+So let's fire this off and see what we what it comes back.
+We can see that the two skills have been loaded successfully.
+So domain modeling and grilling has been loaded.
+That's good.
+OK, and it's come back and it said I've read the refund code.
+Here is what I found and the first round of questions.
+So it looks like there are actually four names in there because in the code itself, we are using refund.
+So in the database schema in the root file in the commit messages, we use refund.
+But in the course page, button and form, cancel my purchase, confirmation email , reversal, settings page, pending chargeback.
+We even have a rogue a cancel as well.
+You have watched too much of this course to cancel it.
+By the way, error messages absolutely count here.
+I've honestly, this is my maybe pet peeve with apps nowadays is that the error message text is absolutely awful and doesn't correspond to the domain language of the rest of the application.
+And so in question one, it's asking, what do we call this concept?
+It's recommendation is refund.
+And I think that is pretty clean.
+If you put yourself in the shoes of the learner, then what you're asking for, you don't want to cancel your purchase.
+You want to refund your purchase.
+And so I'll agree to this for question one.
+I agree that refund makes sense.
+Now question two immediately gets interesting because it says, do we need one term for this or two?
+And it's kind of saying there are two things here.
+What the learner raises and then the money actually goes back to them.
+In other words, there are two events when the refund request is created.
+And then when the refund is actually given.
+And you can see in the recommendation, it's giving you some sentences here with one word, you get a sentence like the refund was declined, so nothing was refunded.
+It's absolutely right that this sentence reads as confusing.
+However, before I commit to saying, okay, let's have two terms.
+I want to do some scenario testing.
+Give me some scenario testing for refund request and refund.
+Because even those two terms are quite similar to each other.
+Next with question three, are real chargebacks in scope?
+So bank initiated chargebacks.
+Do they exist in our domain?
+This is a really good question for us because it means that we need to kind of put the boundary on our glossary.
+What are we actually defining in our glossary and what are we not defining?
+I know there's nothing in our code that defines what a chargeback is.
+But maybe we might need a definition just in case we handle it in the future.
+However, for this, I'm going to say, I think with question three, let's keep chargebacks out of scope.
+I think we're in, you're not going to need it territory.
+So that answers the three questions.
+Let's see what comes back next.
+Okay.
+So it's done some scenario testing here.
+So we have the scenario on the left here and then the answer, if it were two terms, and then if it were one term.
+So let's say we have Liam asked for a $79 back and nobody has looked at it yet.
+This would be Liam has an open refund request.
+And then if the admin goes on to decline it, we say his refund request is declined and no refund was issued.
+On the right, it's saying that in the first scenario, it would say Liam has a requested refund.
+And then when the admin declines it, it would say his refund was declined.
+We go down to see here and it's saying, okay, imagine it's declined.
+And then Liam asks again, this means he made two refund requests.
+But if we only have refund on its own, then it's one purchase, but two refunds, neither of which were refunded.
+You can see how this scenario testing makes the feature really concrete in terms of language, we're able to think about these edge cases in language.
+And the idea is that if you can talk about these edge cases, it means that you can model them easily in code.
+Let's look at a couple more here where we say an admin approves, but for $40, not $79.
+If we only have refund, then we probably also need a concept of the requested amount was $79 and then it's refunded amount.
+Whereas if we have a concept of the refund request, then the refund request was $79, but the actual refund was $40.
+Overall, I find this really convincing that we need a different concept for refund request versus refund.
+So for question two, whether it's one term or two, I'm going to say use two terms refund request makes sense.
+Question four, it's asking, can a refund be partial?
+I think let's go always the full amount for now.
+It's then asking, can a learner ask again after a decline?
+Let's allow learners to ask again after a decline.
+That's fine by me.
+And then question six, it asks, is approved the same as the money has gone back ?
+For now, there's nothing actually connected to the application in terms of payment processing.
+We don't have Stripe or anything.
+And so we really just have the refund and the refund request.
+I think though, if we were to connect this up to a payment service, then we would probably need that, right?
+Because you would have essentially a pending refund and then an issued refund.
+Let's do some more scenario testing around that just to get the sense of it.
+I think for question six, even though we're not yet planning to integrate it with a payments platform, we probably do need to do some modeling around that.
+Because if we do, then we definitely willing to handle kind of pending refunds and that kind of stuff.
+So can you give me some suggestions and do some scenario testing around question six?
+So let's roll again and see what happens.
+This idea of scenario testing, so, so important, so, so useful.
+We can see though that it has written down what settled first, so it's written to glossary.md here.
+We can see we've got our refund and then we've got our refund request.
+It has added charge back in here, which I don't like.
+So I'll add this to the next prompt that we're going to add.
+I didn't want you to add charge back.
+It doesn't feel like it belongs in our glossary.
+But OK, let's check to see what this scenario testing threw up.
+So here are the scenarios.
+The refund gets approved on Monday.
+The processor confirms on Thursday.
+What does Liam see on Tuesday?
+If we only have the word refund, then that is a lie for three days.
+It would just say refunded, which is not true.
+So we need to have a concept of a refund life cycle where the request is approved and the refund is pending.
+What about scenario two, where the processor rejects it because Liam's card is closed.
+With this one, the refund would have failed.
+The request was approved, but the refund failed.
+Interesting.
+So what it's looking like is both the refund and the refund request need to have statuses attached to them.
+And there we go.
+That's exactly what it's saying above here.
+Approving a refund request creates a refund that starts pending, then becomes issued or failed.
+And the refund request stays approved throughout.
+Yep, that makes sense.
+Again, we're getting more clarity on the feature we're building just by firming up the language.
+So I'm pretty happy with the idea of getting a refund life cycle here.
+I think that's absolutely right.
+For question six, I absolutely agree that B should be the life cycle that we choose.
+That's some good scenario testing above.
+It looks like there is a bug actually on Q7 here where eligibility doesn't match between the page and the route.
+I want you to ignore the difference between eligibility and the page and the route.
+We'll tackle that in a separate session.
+I think it's noticed something that I've deliberately seeded in the database for later.
+And then finally, it's asking implementation detail.
+What does the full amount they paid mean?
+Correct.
+You can always use amount paid.
+That's what it's there for.
+OK, I'm happy with this.
+Let's fire it off and see what comes back.
+All right, our glossary has got a little bit thicker here.
+We now have a refund, a pending refund, an issued refund and a failed refund.
+And we're still not done.
+There are a few more things that are still open.
+What's the name for a refund request?
+Nobody has decided yet.
+I really like its recommendation here where it says open.
+It's saying that we could use requested, which was my initial thought.
+But then it stutters.
+It says a requested refund request.
+I agree that open refund request makes more sense and then approved and declined as the decided status is totally.
+It's also showing exactly what it would say on screen as well on screen.
+It could read refund request, open waiting on us.
+Question 10 is a failed refund retried in place or replaced.
+Question 10 feels out of scope for this.
+I think that's something we would decide when we bring in the payment processor .
+What about question 11 now?
+What does the learner facing copies say?
+It's suggesting request a refund, email subject, refund requested, and then settings heading refund requests or sorry, refund requests.
+My brain just broke for a second there.
+Yeah, all of this looks fantastic.
+Every word on screen would then be a glossary term.
+Great.
+Question 11 agree that looks awesome.
+Does a refund change the purchase itself?
+When a refund is issued, does the learner lose access to the course?
+Is the purchase then called something, a refunded purchase?
+Or is the purchase unchanged and only the money moves?
+I'm going to give you a little preview and say that we're actually going to work on this later.
+So for now, we can just say, not going to need it.
+Question 12, let's call that out of scope for now.
+We'll work on that later.
+OK, I find that off.
+Looks like I forgot to reply to question nine.
+Yep.
+Question nine is fine.
+That's good language.
+And hopefully we should be getting near the end here.
+OK, it's updated the glossary again.
+We've now got open refund request approved and declined.
+And we can now see we've got a kind of grilling, shared understanding summary at the end here.
+So it's proposing a bunch of code follow-ups and code changes.
+And it's figuring out a map paid out of scope for now and what glossary.md says now.
+And so I'm going to tell it, OK, implement the code changes.
+I could use the implement skill, but I don't really feel like I need a code review for this.
+So I'm just going to just tell it to go ahead.
+OK, and we now have a list of code changes.
+So we can see inside the schema.ts file, we now have refunds status.
+It's actually changed the name of the enum inside the database to go to open instead.
+This has resulted in a database migration to.
+So just here there's results in refunds, settings, status, open, where status is requested.
+So it's repairing all of the refunds in the database to inside the settings route.
+Let's take a look in here.
+We've got open refund requests instead of pending chargebacks.
+I find this stuff so pleasant to look at.
+You're just really able to see the decisions that you've made coming into code.
+And it makes everything so much easier to read and understand.
+Even local variable names here, like open refund requests, open refund request, dot length, one refund request is waiting on us.
+Having agents able to just pile through and walk through the code, making sure everything lines up with your domain language is so cheap.
+And it means that these kinds of refactors are so much easier to justify them before.
+Let's just look at a couple more files.
+We've got courses slug over here.
+And we can see the changes are get open refund request instead of get requested refund.
+Even in things like code comments here where we have before get cancellation offer, it's now get refund offer.
+If this purchase cannot be refunded, get open refund request.
+The benefits of this clear domain language just echo through the code.
+Now, I'm going to finish the lesson there, but we could have gone further here.
+We could have inside the glossary, we have a concept of a learner that's kind of being added here that hasn't been minted as a new term yet is learner.
+The right word, maybe we need a different term for users versus instructors versus learners versus admins.
+Once you start seeing the world, this way, it is really hard to stop.
+And so I recommend you go into one of your repositories and see if you can describe a feature that you've built, that maybe the language wasn't firm enough yet and try rebuilding it with grill with docs doing this scenario testing.
+So nice work, happy domain modeling and I will see you in the next one.

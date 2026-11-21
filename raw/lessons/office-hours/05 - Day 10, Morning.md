@@ -1,0 +1,36 @@
+# Day 10, Morning
+
+<Prerequisites title="Crash Course Prerequisites">
+  <Prerequisite href="https://www.aihero.dev/workshops/ai-coding-crash-course/the-grill-execute-clear-loop-fac85414">
+    How a grilling session works, so you know when to cut one off and start implementing.
+  </Prerequisite>
+  <Prerequisite href="https://www.aihero.dev/workshops/ai-coding-crash-course/enforcing-your-coding-standards-f1656d67">
+    How your coding standards get imposed on the agent, before you ban the comments it writes.
+  </Prerequisite>
+  <Prerequisite href="https://www.aihero.dev/workshops/ai-coding-crash-course/navigation-pointers-0fed78e6">
+    How pointers in an entry file lead the agent to other docs, which is how you split a growing knowledge base.
+  </Prerequisite>
+  <Prerequisite href="https://www.aihero.dev/workshops/ai-coding-crash-course/set-up-your-issue-tracker-30629075">
+    How `/setup-matt-pocock-skills` records where your tickets live, so you can point every repo at one tracker.
+  </Prerequisite>
+</Prerequisites>
+
+This is the morning office hours session from Friday 20 November, edited down to the useful parts. Each chapter below covers one topic, so you can skip straight to whatever you need.
+
+## What we covered
+
+- **Sharing a glossary across repos:** A glossary.md comes from domain-driven design, and it's essentially a bounded context: the language you use about one thing, which might span multiple repos. Put it in your home repo, work out how many bounded contexts you have, create a glossary for each, and link them together with a glossary map.
+- **Accepting every recommended answer:** That's fantastic. As a [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling) session goes on, you and the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) get more aligned, so you accept more of its recommendations. When you're agreeing on everything, that's my cue to cut the grilling session off early and jump into implementation, or to ask if there's anything really important left to discuss.
+- **Skills worth borrowing:** My big two are Dex Horthy and Poteto. Dex's show me [skill](https://www.aihero.dev/ai-coding-dictionary/skill) is the only one I've integrated wholesale, credited from the PR skill. Poteto's pstack has a huge focus on verification, and I used it for my CVM Verify skill. Impeccable and Emil Kowalski are a secondary recommendation: I've not used them that much.
+- **Banning code comments:** I actually think it's a really good idea, and I'm getting more convinced the more I try it. In a feature I shipped, 20% of the code was comments. Only about five could become ADRs, some were stale, about 60 were justifying workarounds the agent shouldn't have taken, and around 80% just repeated the code. Using the comments as a code smell gave me about 30 issues to fix.
+- **Building trust as a team:** It's a political thing, like adopting any new tool. Climb the trust ladder together in small teams, with pair programming and knowledge sharing, and only then let agents run [AFK](https://www.aihero.dev/ai-coding-dictionary/afk). Concretely: pair program with agents, constrain the agent as much as possible, and don't go too fast too soon.
+- **The vector method:** The course is useful well beyond code, but I don't teach you how to take a process you do in the world, like checking your emails, and break it down into something you can delegate to agents. The vector method does that: make the goal verifiable, map the existing process, work out what [context](https://www.aihero.dev/ai-coding-dictionary/context) the agent needs for each step, decide what you trust it to do, find a new order for the process, and decide what it should remember. It's a skill that runs a grilling session, and it's how you plug the things you do into your [software factory](https://www.aihero.dev/ai-coding-dictionary/software-factory).
+- **Grilling a job hunt live:** I ran the vector skill on finding a software engineering job. It kicks off with a definition of done that an [automated check](https://www.aihero.dev/ai-coding-dictionary/automated-check) can handle: every lead on one list with a source, and each marked pursue, watch or reject with a reason. Then it walks through the last time you did it, one question at a time and in simple English, breaking each step into a task and a decision.
+- **Mapping my Discord workflow:** You end up with a workflow map of the agent's [turns](https://www.aihero.dev/ai-coding-dictionary/turn) and your turns. Mine answers the cohort's Discord questions: the agent reads each unanswered thread, finds duplicates and lessons that help, and drafts a reply from my take. Posting is a one-way door, so I check it first, and it saves my takes into a wiki in my home repo. I run it every half an hour.
+- **Where GrokBot fits:** You could treat GrokBot like your home repo: connect it to lots of sources and use it as the kickoff point for an orchestrator that runs schedules, triggers GitHub Actions and runs [sandboxes](https://www.aihero.dev/ai-coding-dictionary/sandbox) for your factory. I get the same from long-running agents in Claude Code with my chief of staff skill, but GrokBot's integrations are very convenient.
+- **Estimating agentic work:** I have no idea, because I don't do sprints or estimations. The tactical work has gone to zero, so you're estimating how long it takes to plan and review the work. Complex changes still take more time than small bug fixes, which might only take the review time. I'd love other folks to dive in on this one.
+- **Splitting a growing knowledge base:** Use [progressive disclosure](https://www.aihero.dev/ai-coding-dictionary/progressive-disclosure): an entry file, like your coding standards, with pointers to separate files when it holds different kinds of information. A knowledge base is for the agent, so just stop files getting too big, which you can lint in a pre-commit hook. My wiki is up to about 2 million words and the agent still finds things.
+- **TypeScript examples in skills:** Those are exemplars, examples of the output you want. [Models](https://www.aihero.dev/ai-coding-dictionary/model) are really good translators, so one example in a language agents know well is enough, and it doesn't bloat the skill with lots of languages. I've heard nothing in my issues to say it hurts other languages.
+- **Mixing skill stacks:** Mine and Poteto's complement each other: I emphasize alignment, grilling, wayfinding and domain language, and she emphasizes verification. Everyone's skills are describing the same process, just named and elaborated differently. Take the best stuff, turn it into a skill set you use, and make sure you don't bloat your setup.
+- **Shouldn't ADRs be comments?** We answered the reverse earlier: code comments give agents the ability to justify bad choices.
+- **Wayfinder from the home repo:** Lots of separate ticket trackers gets confusing really quickly, and information gets lost. Note your repos down when you run setup in your home repo, but bring the [tickets](https://www.aihero.dev/ai-coding-dictionary/ticket) into a single tracker, in the home repo or something like Linear or Jira, and label them by repo. Then work that spans multiple repos has an obvious home.

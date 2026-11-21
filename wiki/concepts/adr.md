@@ -34,6 +34,11 @@ Easy to reverse → just reverse it. Not surprising → nobody will wonder. No a
 ## What doesn't
 Library picks (icons, toasts, charts, formatter), temporary states ("emails go to the log for now"), easily reversed product rules (put them in the **PRD**).
 
+## Pruning: delete, don't keep superseded ADRs (lesson 06)
+- **Check every ADR against the code.** The ones that no longer match are the most dangerous.
+- A superseded ADR left in `docs/adr/` is a trap: agents and new readers treat it as current. **Delete it** (git keeps history) and record the reversal in a **new ADR's Considered Options** ("We did this, and dropped it").
+- Decisions *not* to do something make the best ADRs. The code can't show them.
+
 ## Practice notes
 - Write them **while grilling**; that's when decisions happen.
 - The agent may under-propose (lesson 04) or over-produce (lesson 06). Apply the criteria yourself.

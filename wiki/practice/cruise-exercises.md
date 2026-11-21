@@ -5,7 +5,7 @@ Practice offline, then run the real thing with an agent when you're back online.
 ## A. Re-do the course exercises cold
 1. **Lesson 04 on paper.** Read only the [exercise half](../lessons/04-writing-an-adr.md). Write the 8 questions *you* think the agent should ask, with your answers. Then compare with the solution table. Did you spot the "admin means two things" problem?
 2. **Lesson 05 sort.** Copy the bloated "Other terms" list from [glossary v3](../cadence/glossary-evolution.md). Mark each keep/cut/fix with the rule that applies. Compare.
-3. **Lesson 06 scoring.** Score ADRs 0005–0011 on the three criteria ([lesson 06](../lessons/06-pruning-the-adrs.md)) before reading the answer.
+3. **Lesson 06 scoring.** Score ADRs 0005–0011 on the three criteria ([lesson 06](../lessons/06-pruning-adrs.md)) before reading the answer.
 4. **Scenario writing.** Invent S7–S9 for Cadence that the course didn't cover (e.g. a Team Admin leaves the company; a Student refunds, re-buys at a PPP price in another country; two Open requests on two Purchases of the same course). Does the v4 glossary answer them unambiguously? If not, which term is missing?
 
 ## B. Apply it to your own repos

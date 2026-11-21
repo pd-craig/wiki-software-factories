@@ -1,0 +1,68 @@
+Okay, let's send off a prompt.
+We have a bunch of ADRs in this repo, and I want to prune them down a little bit, either by deleting them or deprecating them.
+Okay, let's see how this goes.
+So it's doing some exploration here.
+It's not launched a sub-agent, but it's crucially checking whether the ADRs still match the code.
+That's very important.
+Okay, so it's asked question one, what does delete and deprecate actually mean here?
+Option one, it says we should delete any ADR that was never a real decision worth recording, and then we deprecate anything that was a real decision that has since been reversed.
+And with B, it's saying delete everything that no longer applies or never earned a place, and record reversals in a new ADRs considered options instead of keeping the old file.
+It's recommending B because a superseded ADR sitting in Doc's ADR is a trap.
+Agents and new readers will treat it as current.
+I think I agree with that.
+I think there's not that much difference between A and B here, so I'm happy to go with B.
+Question one, B sounds fine to me.
+Next, it's pointing at a couple of ADRs here.
+So it's pointing at seven, Lucid React, and 11 Prittia.
+And it's saying that neither meets the ADR bar.
+Let's take a look at the Prittia one.
+It's very, very short.
+Use Prittia and leave its settings alone.
+Each file is formatted with Prittia with the Prittia RC, the repo started with.
+Yeah, this doesn't feel ADR worthy to me.
+It feels pretty frivolous.
+It feels tiny, doesn't feel surprising.
+This is what most repos do, and it's also easy to back out of.
+If we take a look at the Lucid icons one, we looked at hero icons, Phosphor and Lucid.
+Lucid has the widest set and matches the shad C and UI components we already use, so icons come from the Lucid React.
+This is not surprising, and it also feels really easy to back out of.
+So yep, I agree with it.
+Yeah, with question two, I agree that both of those are too frivolous for the ADR bar.
+Looking at question three, this looks like a decision that is now reversed.
+Let's take a look at what the actual ADR says in 008.
+It says when the request doesn't carry a country, then we look it up with an IP API.
+Looks like we considered some other options here, and it looks like one of those considered options is now the thing that we actually do.
+So the code no longer looks at IP API anymore, and it actually just does this.
+It charges full price.
+So this ADR is out of date, and we need to update it somehow.
+It looks like its recommendation is to write a new ADR and remove 008, so we're kind of reversing an old decision by writing a new ADR, which I think is fine.
+For question three, yes, let's write a new ADR and remove the original one.
+It's worth saying that if we remove an ADR, it's not gone, right?
+It's still in the commit history, and you can still go back and take a look at it if you need to.
+It looks like there's another one here, 0010, where emails go to the server log is now replaced by Postmark.
+So we now have a mail transport interface, and to be honest, this doesn't feel like ADR worthy as well.
+Let's go and take a look at it.
+Right, the ADR says refund emails go to the server log until we choose a mail provider.
+Looks like a mail provider has actually been chosen, and so this is just plain out of date, and I didn't think it's worth an ADR anyway.
+We can always just choose another email provider, and that would make this ADR irrelevant again, so I think I agree.
+Correct, with question four, let's not worry about having an ADR about our mail transport, especially since it's behind a reusable interface anyway.
+Okay, it's saying that 005, 006, and 009 all pass the ADR bar.
+I'm just gonna take that on faith.
+With question five, I'm gonna trust your judgment there, that sounds fine.
+And then it looks like in question six, we have terms clashing with the glossary.
+With question six, I agree, let's update the ADRs to use the glossary while we're here.
+Okay, onwards and upwards.
+So it's come back quickly with shared understanding, so I think we're doing good.
+Okay, let's implement this, and hopefully this should be a relatively quick job.
+Yep, we now have a big chunk of changes here, and we have, it's actually added something to agents.md, saying all icons come from Lucy React.
+I don't necessarily think I need this.
+I don't know, I think this feels like an instruction that the agent can figure out on its own, I'm just gonna delete that.
+Next, we can see it's removed for ADRs here, and it's updated a couple here to use, okay, platform admins and instructors.
+In other words, it's updated it to use the glossary's language, which is good.
+Then in the final one here, 0012, we have essentially a reversal of the previous ADR, and we have the considered options here.
+So this first one here, this is the old implementation where we look up the first X forwarded for address on IPAPI.com, and it says we used to do this, and then we dropped it.
+So this is a great ADR, this is like impossible to figure out from the code itself, because it's the decision not to do something.
+And now that we've got this in here, the agents won't try this again if it looks at this feature and wonders why it doesn't work this way.
+So there we go, we now have a healthy ADRs list, which is still, you know, pretty solid, that's what, eight, nine entries there.
+And if you feel your ADR list is getting out of control, you now know exactly what you should do, and the kinds of decisions you should be making.
+nice work and I will see you in the next one.

@@ -2,11 +2,12 @@
 
 ## Lessons: Domain Language
 - [01 — Domain Language](wiki/lessons/01-domain-language.md): invented names, drift, ubiquitous language
-- [02 — Using /grill-with-docs](wiki/lessons/02-using-grill-with-docs.md): first glossary, renaming the refund flow *(reconstructed)*
+- [02 — Using /grill-with-docs](wiki/lessons/02-using-grill-with-docs.md): one term or two, the Refund lifecycle, renaming the code
 - [03 — ADRs](wiki/lessons/03-adrs.md): format, three criteria, whole-days refund window
 - [04 — Writing an ADR](wiki/lessons/04-writing-an-adr.md): refund approval, scenario testing, ADRs 0001–0004
 - [05 — Pruning the Glossary](wiki/lessons/05-pruning-the-glossary.md): pruning rules, Student, Enrollment
-- [06 — Pruning the ADR pile](wiki/lessons/06-pruning-the-adrs.md): ADRs 0005–0012 *(reconstructed)*
+- [06 — Pruning ADRs](wiki/lessons/06-pruning-adrs.md): delete vs deprecate, checking ADRs against code, 0012
+- [07 — Q&A](wiki/lessons/07-q-and-a.md): bounded contexts, when to land renames, who owns the glossary
 
 ## Concepts
 - [Ubiquitous language](wiki/concepts/ubiquitous-language.md): same term in talk, UI, code
@@ -30,8 +31,9 @@
 - [Cruise exercises](wiki/practice/cruise-exercises.md)
 
 ## Raw sources
-- `raw/lessons/domain-language/`: lecture markdown as downloaded
-- `raw/transcripts/`: whisper transcripts of lecture videos
+- `raw/lessons/<section>/`: every lecture + solution, all 9 sections (readable in site.html under "Course: …")
+- `raw/transcripts/<section>/`: transcripts from video captions
+- `raw/course-manifest.json`: every lesson's title, URL, video IDs and files
 - `raw/skills/`: grill-with-docs, grilling, grill-me, domain-modeling (+ ADR/GLOSSARY formats) at `add-grill-and-domain-skills`
 - `raw/snapshots/<checkpoint>/`: GLOSSARY.md, docs/adr/, commit message, selected diffs
 - `raw/all-course-checkpoints.txt`: every lesson checkpoint slug in course order

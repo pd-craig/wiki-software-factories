@@ -30,6 +30,16 @@ _Avoid_: synonym, other synonym
 - Most repos: one root `GLOSSARY.md`.
 - Multiple bounded contexts: root `GLOSSARY-MAP.md` lists each context's glossary + relationships (e.g. "Ordering emits `OrderPlaced`; Fulfillment consumes it"). Context-specific ADRs live beside each one.
 
+## One word, two meanings? (lesson 07)
+- A few clashes → **prefix**: Quiz Question vs Discussion Question, Platform Admin vs Team Admin.
+- Prefixing everywhere → you have two **bounded contexts** (e.g. Product vs Finance meanings of "Refund"). Split into a `GLOSSARY-MAP.md` + one glossary per context.
+
+## Where words come from, and who owns them (lesson 07)
+- The best terms come from **users**. Mine their words.
+- Start with no glossary; add only what the current work needs; it's never finished.
+- Land glossary changes **and code renames before the spec**.
+- **A human owns it.** An agent left alone invents terms and splits the language.
+
 ## Good entry patterns (from Cadence)
 - **Split overloaded words**: Refund Request (ask) vs Refund (money); Open Refund Request vs Pending Refund.
 - **State variants as their own terms**: Open / Approved / Declined Refund Request; Pending / Issued / Failed Refund; Claimed / Unclaimed Seat.

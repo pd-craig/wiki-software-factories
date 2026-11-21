@@ -1,52 +1,83 @@
-# Lesson 02 — Using /grill-with-docs  *(you are here)*
+# Lesson 02 — Using /grill-with-docs (exercise + solution)  *(you are here)*
 
-> ⚠️ **Reconstructed.** The lecture text for this lesson wasn't downloaded, and the page isn't publicly fetchable. This page is rebuilt from the course repo: the start checkpoint `seed-liams-refund`, the end checkpoint `create-glossary-and-fix-refund-drift`, and the skill files. Read the real lecture when you have it, then update this page. (Ingest instructions are in [schema/AGENTS.md](../../schema/AGENTS.md).)
->
-> Sources: [skill files](../../raw/skills/) · [resulting glossary](../../raw/snapshots/create-glossary-and-fix-refund-drift/GLOSSARY.md) · [code diff](../../raw/snapshots/create-glossary-and-fix-refund-drift/code.diff)
+> Sources: [lecture](../../raw/lessons/domain-language/02%20-%20Using%20Grill%20with%20Docs%20-%20Lecture.md) · [solution](../../raw/lessons/domain-language/02%20-%20Using%20Grill%20with%20Docs%20-%20Solution.md) · [code diff](../../raw/snapshots/create-glossary-and-fix-refund-drift/code.diff) · checkpoints `seed-liams-refund` → `create-glossary-and-fix-refund-drift`
 
-## Starting state (`seed-liams-refund`)
+## The exercise
+One concept, three names: the course page button says **"Cancel my purchase"**, the email says **"Reversal"**, settings says **"Pending Chargeback"**. A confused user can't tell whether their request worked.
 
-Liam Thompson bought *Introduction to TypeScript* for **$79**. His course page offers **"Cancel my purchase"**; the email says **"Reversal"**; settings shows **"Pending Chargeback"**. No `GLOSSARY.md`, no `docs/adr/`.
+**The fix starts in the language, not the code.**
+1. Fresh session → `/grill-with-docs`. Give the agent enough context for a real discussion, not just a synonym pick. Expect to try and discard a few candidates. *A good term is precise enough that two people can't quietly mean different things by it.*
+2. Create `GLOSSARY.md` from scratch. Define what the term **means**, not how it's implemented, plus just enough surrounding words that it stands on its own. Test: *would a new developer know exactly what state the user is in and what they requested?*
+3. Ask the agent to unify the code (`courses.$slug.tsx` button, `courses.$slug.refund.ts` email, `settings.tsx` heading), then check all three in the running app.
 
-## What you do
+> 🛑 Try it yourself first. Solution below.
 
-Run `/grill-with-docs` on the refund flow. The goal is to settle what this thing is *called* and how it behaves, and to let the agent write the glossary as terms are resolved.
+---
 
-What the skill does under the hood (from the skill files):
-- `grill-with-docs/SKILL.md` is literally: *"Call the Skill tool twice, for 'grilling' and 'domain-modeling'."* (`/grill-me` is the same with only grilling.)
-- **Grilling** asks the whole *frontier* of questions in numbered rounds, each with a recommended answer phrased so "yes" accepts it. → [Grilling](../concepts/grilling.md)
-- **Domain modeling** challenges your terms against the glossary, sharpens fuzzy words, invents scenarios, cross-checks claims against code, and updates `GLOSSARY.md` *inline* (never batched). → [/grill-with-docs](../concepts/grill-with-docs.md)
+## Solution walkthrough
+It's actually **four** names: the DB/route already said `refund` / `RefundStatus.Requested`, alongside "cancel", "Reversal" and "Chargeback". Even error messages said "cancel".
 
-## End state (`create-glossary-and-fix-refund-drift`)
+**Prompt:** *"/grill-with-docs There's a lot of confusion in the application around kind of what pending chargeback or reversal means… I want to start bootstrapping a glossary of the stuff around that… and firming up the language."* The agent greps `chargeback|reversal|refund|dispute|pending` and reads the route, schema and course page.
 
-### A first glossary: Refunds only
-Eight terms: **Refund Request, Open / Approved / Declined Refund Request, Refund, Pending / Issued / Failed Refund**. Note the distinctions it forced:
-- **Refund Request** (the *ask*) vs **Refund** (the *money*). `_Avoid_: Refund (for the ask itself), Cancellation, Reversal, Chargeback`.
-- **Open** Refund Request vs **Pending** Refund: two different "pending" states, so the glossary bans bare "Pending" for the request.
-- A **Failed Refund** leaves the Refund Request *approved*: the decision didn't change, only the money movement failed.
+### Round 1: naming
+| Q | Question | Decision |
+|---|---|---|
+| Q1 | What's it called? | **Refund**. From the learner's side, you want a refund, not to "cancel" |
+| Q2 | One term or two? | Unsure, so **scenario test first** (see Round 2) |
+| Q3 | Model real bank chargebacks? | No (YAGNI). Chargeback goes under `_Avoid_` |
 
-Full text: [glossary v1](../cadence/glossary-evolution.md).
+### Round 2: scenario-testing one term vs two
+| # | Scenario | Two terms (Refund Request + Refund) | One term (Refund + status) |
+|---|---|---|---|
+| A | Liam asks for $79, nobody has looked | "Liam has an open **Refund Request**." | "Liam has a **requested Refund**." |
+| B | Admin declines | "Request declined; **no Refund issued**." | "His Refund was declined." Did money move? |
+| C | Declined, Liam asks again | "One purchase, **two Refund Requests, zero Refunds**." | "One purchase, two Refunds, neither of which refunded anything." |
+| D | Approved for $40, not $79 | "Request asked $79; Refund was $40." | "Refund's requested amount $79, refunded amount $40." |
 
-### The code was renamed to match (ubiquitous!)
+C and D decide it → **two terms**. Also decided: always the full amount (for now), and learners may ask again after a decline.
+> *"If you can talk about the edge cases, you can model them in code."* → [Scenario testing](../concepts/scenario-testing.md)
+
+### Round 3: is "approved" the same as "money sent"? (Q6)
+The agent recommended collapsing them, since no payment processor exists yet. **Push back:** model the lifecycle now; the gap will matter once Stripe is connected. Ask for scenarios:
+
+| # | Scenario | (a) single step | (b) Refund lifecycle |
+|---|---|---|---|
+| 1 | Approved Monday, processor confirms Thursday; Liam looks Tuesday | "Refunded." A lie for 3 days | "Request approved · Refund **pending**" |
+| 2 | Processor rejects (card closed) | Can't express it | "Request approved · Refund **failed**" |
+
+→ **(b)**. The *decision* lives on the Refund Request, the *money* on the Refund. The agent also slipped a **Chargeback** entry into the glossary. Rejected: *"It doesn't feel like it belongs in our glossary."*
+
+### Round 4: full vocabulary + UI copy
+- **Refund Request**: Open / Approved / Declined. "Open" came from the code itself (`getOpenRefund`, "you already have a request open") and avoids the stutter "a Requested Refund Request". **"Pending" is reserved for Refunds.**
+- **Refund**: Pending / Issued / Failed. A Failed Refund leaves the Request approved.
+- **Q11 copy:** button **"Request a refund"**, email **"Refund requested — {course}"**, settings **"Refund Requests"** + status badge.
+- Q10 (retrying failed refunds) and Q12 (what happens to the purchase) were **parked as out of scope**.
+
+Glossary text: [v1](../cadence/glossary-evolution.md).
+
+### Implementation: "Implement the code changes"
 | Before | After |
 |---|---|
-| "Cancel my purchase" button, `CancelPurchase` | "Request a refund", `RequestRefund` |
-| `getCancellationOffer`, `cancellation` | `getRefundOffer`, `refundOffer` |
+| `RefundStatus.Requested` (`'requested'`) | `RefundStatus.Open` (`'open'`) |
+| "Cancel my purchase", `CancelPurchase`, `getCancellationOffer` | "Request a refund", `RequestRefund`, `getRefundOffer` |
 | `buildReversalEmail`, "Reversal requested" | `buildRefundRequestEmail`, "Refund requested" |
 | `pendingChargebacks`, "Pending Chargeback" | `openRefundRequests`, "Refund Requests" / "Open" |
-| `RefundStatus.Requested` (`'requested'`) | `RefundStatus.Open` (`'open'`) + DB migration |
-| `CANCEL_WINDOW_DAYS`, `CANCEL_*_LIMIT` | `REFUND_WINDOW_DAYS`, `REFUND_*_LIMIT` |
-| `getOpenRefund` / `getRequestedRefund` | `getOpenRefundRequest` (both files) |
+| `getRequestedRefund` / `getOpenRefund` | `getOpenRefundRequest` |
+| "…too much of this course to cancel it." | "…to request a refund." |
 
-### A real behaviour bug surfaced by the language
-The old code offered back a *different amount* depending on purchasing-power pricing: list price for full-price buyers, `amountPaid` for PPP buyers. Once the glossary said **"A Refund is always the full amount they paid"**, the code collapsed to `amount: purchase.amountPaid` everywhere. Settling a definition fixed a bug.
+**Migration gotcha:** the generated migration only changed the *default* for new rows. The agent appended a data fix for existing ones: `UPDATE refunds SET status = 'open' WHERE status = 'requested';`. Always check a rename migration touches existing data.
 
-### Seed change
-Liam now has an **Open Refund Request** ("Bought the wrong one, I meant the advanced course."), raised 4 days ago. This is the starting point for lessons 03–04.
+**Also in the diff** (not discussed in the video): the refund amount used to be the list price for full-price buyers and `amountPaid` for purchasing-power buyers. With "a Refund is always the full amount they paid", it became `purchase.amountPaid` everywhere.
 
 ## Takeaways
-- Grill for *language* as well as for *features*. The output is a glossary + renamed code, not just a plan.
-- Each `_Avoid_` line is a list of words that used to cause drift. Grep for them.
-- Watch for one word doing two jobs ("pending"). Split it into two terms.
+- Grill for **language**, not just features. Output = glossary + renamed code.
+- When unsure between one term and two, **write scenarios in both vocabularies** and see which sentences are readable.
+- Push back when the agent simplifies away a distinction you'll need soon (approved ≠ issued).
+- Reject entries that don't belong (Chargeback), even when the agent adds them.
+- Name states from words the code already uses where possible (Open).
+- Renames are cheap with an agent: comments, error messages and locals all line up.
+- **Left open:** "learner" is used but never defined. Picked up in lessons 04–05.
+
+**Homework from the lesson:** pick a feature in one of your own repos whose language wasn't firm and rebuild its domain model with `/grill-with-docs` + scenario testing. → [Cruise exercises](../practice/cruise-exercises.md)
 
 Prev: [01](01-domain-language.md) · Next: [Lesson 03 — ADRs](03-adrs.md)

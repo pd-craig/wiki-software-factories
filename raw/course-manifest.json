@@ -1,0 +1,190 @@
+[
+ {
+  "section": "before-we-start",
+  "nn": "01",
+  "title": "Where We're Going",
+  "slug": "where-we-re-going-d06ba8e1",
+  "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/where-we-re-going-d06ba8e1",
+  "lecture": {
+   "markdown": "raw/lessons/before-we-start/01 - Where We're Going.md",
+   "playback": "qliYuIE01X3fhH8B9ovpGex5701SGLvfx4ZUNT3200XWoc",
+   "video": "videos/before-we-start/01-where-we-re-going.mp4"
+  }
+ },
+ {
+  "section": "before-we-start",
+  "nn": "02",
+  "title": "Which Model Should I Use?",
+  "slug": "which-model-should-i-use-3b6a698e",
+  "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/which-model-should-i-use-3b6a698e",
+  "lecture": {
+   "markdown": "raw/lessons/before-we-start/02 - Which Model Should I Use.md",
+   "playback": "Wc6nmZ5XrbuocVBIkE9gpHfmRV7Fq02QhO26TAVtgvOA",
+   "video": "videos/before-we-start/02-which-model-should-i-use.mp4"
+  }
+ },
+ {
+  "section": "before-we-start",
+  "nn": "03",
+  "title": "Setting Up Your Agent",
+  "slug": "setting-up-your-agent-fcf1b5a7",
+  "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/setting-up-your-agent-fcf1b5a7",
+  "lecture": {
+   "markdown": "raw/lessons/before-we-start/03 - Setting Up Your Agent.md",
+   "playback": "I3duDZ21u7SK7gPoV00V6IQVQVauKz7r9bWst7YsWxaI",
+   "video": "videos/before-we-start/03-setting-up-your-agent.mp4"
+  }
+ },
+ {
+  "section": "before-we-start",
+  "nn": "04",
+  "title": "Navigating The Discord",
+  "slug": "navigating-the-discord-3527ccdf",
+  "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/navigating-the-discord-3527ccdf",
+  "lecture": {
+   "markdown": "raw/lessons/before-we-start/04 - Navigating The Discord.md",
+   "playback": "nYLe3zlEN02ay01lMEvj9300Y7QsGNIJroTo004calM02kRs",
+   "video": "videos/before-we-start/04-navigating-the-discord.mp4"
+  }
+ },
+ {
+  "section": "before-we-start",
+  "nn": "05",
+  "title": "Office Hours",
+  "slug": "office-hours-4fd9fced",
+  "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/office-hours-4fd9fced",
+  "lecture": {
+   "markdown": "raw/lessons/before-we-start/05 - Office Hours.md",
+   "playback": "TVtihwymL6hMYEpz1LV5MpBzG7PMPz5czmbmLHGODfQ",
+   "video": "videos/before-we-start/05-office-hours.mp4"
+  }
+ },
+ {
+  "section": "before-we-start",
+  "nn": "06",
+  "title": "Repo Setup",
+  "slug": "repo-setup-693da0df",
+  "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/repo-setup-693da0df",
+  "lecture": {
+   "markdown": "raw/lessons/before-we-start/06 - Repo Setup.md",
+   "playback": "bTAePBPMOlUHqO8CJknhzyzJCakE4Wkyq02X7s02OYuyo",
+   "video": "videos/before-we-start/06-repo-setup.mp4"
+  }
+ },
+ {
+  "section": "before-we-start",
+  "nn": "07",
+  "title": "How To Take This Course",
+  "slug": "how-to-take-this-course-b3bed47d",
+  "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/how-to-take-this-course-b3bed47d",
+  "lecture": {
+   "markdown": "raw/lessons/before-we-start/07 - How To Take This Course.md",
+   "playback": "CvXVCENQMqgIHw8r8Ybm8wH02YxCaCum6MC6iXwyzMQU",
+   "video": "videos/before-we-start/07-how-to-take-this-course.mp4"
+  }
+ },
+ {
+  "section": "domain-language",
+  "nn": "01",
+  "title": "Domain Language",
+  "slug": "domain-language-f7d426ac",
+  "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/domain-language-f7d426ac",
+  "lecture": {
+   "markdown": "raw/lessons/domain-language/01 - domain-language.md",
+   "playback": "DsYkwMVFg601YMyW3DeMeiF6jonpD45Y01il69TsSNsAc",
+   "video": "videos/domain-language/01-domain-language.mp4"
+  }
+ },
+ {
+  "section": "domain-language",
+  "nn": "02",
+  "title": "Using Grill with Docs",
+  "slug": "using-grill-with-docs-2b01d781",
+  "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/using-grill-with-docs-2b01d781",
+  "lecture": {
+   "markdown": "raw/lessons/domain-language/02 - Using Grill with Docs - Lecture.md",
+   "playback": "kwt6ERrQJxM4pzK00VGuJ01JVSsVywKMv7sJFd1jsy46k",
+   "video": "videos/domain-language/02-using-grill-with-docs.mp4"
+  },
+  "solution": {
+   "markdown": "raw/lessons/domain-language/02 - Using Grill with Docs - Solution.md",
+   "playback": "aZ02GYBcknAQ00GdEzQ01ns8MS3DyNgRXk02pxn54oNTAcM",
+   "video": "videos/domain-language/02-using-grill-with-docs-solution.mp4"
+  }
+ },
+ {
+  "section": "domain-language",
+  "nn": "03",
+  "title": "ADRs",
+  "slug": "adrs-52630d25",
+  "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/adrs-52630d25",
+  "lecture": {
+   "markdown": "raw/lessons/domain-language/03 - ADRs.md",
+   "playback": "AZLTUZqZ01SCu12VnK5SLCa84EJ1vRymt4NS1nGg402OM",
+   "video": "videos/domain-language/03-adrs.mp4"
+  }
+ },
+ {
+  "section": "domain-language",
+  "nn": "04",
+  "title": "Writing an ADR",
+  "slug": "writing-an-adr-8f9edbd1",
+  "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/writing-an-adr-8f9edbd1",
+  "lecture": {
+   "markdown": "raw/lessons/domain-language/04 - Writing an ADR - Lecture.md",
+   "playback": "dOZDqmctZDAEbeWzIqdYlMalm5jh5c01aN01V86SB2tQc",
+   "video": "videos/domain-language/04-writing-an-adr.mp4"
+  },
+  "solution": {
+   "markdown": "raw/lessons/domain-language/04 - Writing an ADR - Solution.md",
+   "playback": "a6re003U6uvMUVY86MRDqxshEjEebrSLK00zGO10002XZIQ",
+   "video": "videos/domain-language/04-writing-an-adr-solution.mp4"
+  }
+ },
+ {
+  "section": "domain-language",
+  "nn": "05",
+  "title": "Pruning the Glossary",
+  "slug": "pruning-the-glossary-c63949d5",
+  "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/pruning-the-glossary-c63949d5",
+  "lecture": {
+   "markdown": "raw/lessons/domain-language/05 - Pruning the Glossary - Lecture.md",
+   "playback": "3jyGY01VMjd2gyCenbxwyRNafMUyH5Z5iqtBzjeP7X00Q",
+   "video": "videos/domain-language/05-pruning-the-glossary.mp4"
+  },
+  "solution": {
+   "markdown": "raw/lessons/domain-language/05 - Pruning the Glossary - Solution.md",
+   "playback": "CGMrXXAjiQd1ltFkYU9s01auGQEFJF6X008ycIXaTM93A",
+   "video": "videos/domain-language/05-pruning-the-glossary-solution.mp4"
+  }
+ },
+ {
+  "section": "domain-language",
+  "nn": "06",
+  "title": "Pruning ADRs",
+  "slug": "pruning-adrs-c252ac96",
+  "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/pruning-adrs-c252ac96",
+  "lecture": {
+   "markdown": "raw/lessons/domain-language/06 - Pruning ADRs - Lecture.md",
+   "playback": "JgtbaYwQIhqbPbgsqSxDIGA2qXs8avJ6012ZwWW7rqY4",
+   "video": "videos/domain-language/06-pruning-adrs.mp4"
+  },
+  "solution": {
+   "markdown": "raw/lessons/domain-language/06 - Pruning ADRs - Solution.md",
+   "playback": "EXbf01qzAhNMb3w5aruT01aODFqCDwJDlLxyD02siNcdI8",
+   "video": "videos/domain-language/06-pruning-adrs-solution.mp4"
+  }
+ },
+ {
+  "section": "domain-language",
+  "nn": "07",
+  "title": "Q&A",
+  "slug": "q-a-2f47f4f9",
+  "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/q-a-2f47f4f9",
+  "lecture": {
+   "markdown": "raw/lessons/domain-language/07 - Q&A.md",
+   "playback": "KQgeex62NpVkFeUnYW6fuy1V7VP3UaeenWUm4xF6tH4",
+   "video": "videos/domain-language/07-q-a.mp4"
+  }
+ }
+]

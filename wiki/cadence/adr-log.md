@@ -13,11 +13,11 @@ Every ADR the course created, with its fate. Final set = state at `prune-the-adr
 | 0007 | Use lucide-react for icons | seeded (06) | **Deleted** |
 | 0008 | Look up unknown countries with ip-api | seeded (06) | **Deleted**, reversed by 0012 |
 | 0009 | Record the buyer's country on the purchase | seeded (06) | Kept, language updated |
-| 0010 | Refund emails go to the server log | seeded (06) | **Deleted** |
+| 0010 | Refund emails go to the server log | seeded (06) | **Deleted** (stale: Postmark now, behind an interface) |
 | 0011 | Use Prettier, leave settings alone | seeded (06) | **Deleted** |
 | 0012 | Charge full price when the country is unknown | lesson 06 | New |
 
-Criteria refresher → [ADR](../concepts/adr.md). Exercise → [Lesson 06](../lessons/06-pruning-the-adrs.md).
+Criteria refresher → [ADR](../concepts/adr.md). Exercise → [Lesson 06](../lessons/06-pruning-adrs.md).
 
 ## Final ADRs
 

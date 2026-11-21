@@ -25,4 +25,4 @@ Agents add things to markdown files until they're cluttered. Real glossaries can
 4. **Propagate**: update ADR text, ADR filenames, code comments, identifiers.
 5. Trust your taste. Rejecting a term is a valid answer.
 
-**See also:** [Glossary](glossary.md) · [Lesson 05](../lessons/05-pruning-the-glossary.md) · [ADR pruning](../lessons/06-pruning-the-adrs.md)
+**See also:** [Glossary](glossary.md) · [Lesson 05](../lessons/05-pruning-the-glossary.md) · [ADR pruning](../lessons/06-pruning-adrs.md)
