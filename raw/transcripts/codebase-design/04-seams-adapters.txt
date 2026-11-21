@@ -1,0 +1,47 @@
+Let's take a look at the output from the previous exercise, because there's a little bit of language that we're missing to describe what the problems are in our application.
+Specifically, it says that there's no test file for our access.server.ts file, and it's also hard to test because it reads the session cookie itself, calls resolve, country request, and uses the global database.
+So what does it mean for a module to be hard to test?
+Feels like our current language doesn't have anything to describe that.
+Well, to talk about that, I'm going to use a word that I love, but may make you grown.
+For some reason, around the Opus 4.8 to 5 kind of era, models just got absolutely obsessed with this word.
+What annoyed me about this is I've been obsessed with this word for much longer because it's coined by Michael Feathers in working effectively with legacy code .
+And by the way, this book and its title are actually pretty relevant because I kind of think of vibe coded code bases as legacy code.
+So the idea of this word is that modules can have dependencies on other modules .
+In other words, modules call other modules, and the place where they call them is what's called a scene.
+In other words, the scene is the location in the code where the modules interface lives.
+Now, for instance, in our current application, we have a loader that is calling access.server.ts, and access.server.ts is calling our database.
+Now, this is not good because it means that if we want to test, if we want to execute access.server.ts, we have to execute it with the real database, which is just not workable.
+If you try to run tests on your production database, you are going to delete some production data and that, you know, just can't do that.
+And so we need a scene between access.server.ts and the database in order that we can test it.
+The cool thing about a scene is that you can replace the thing behind the scene , and so in the real application, access.server.ts could call a live database, but in tests, it could call a test database.
+In other words, these live database and test database implementations, these are adapters, the concrete implementation that satisfies an interface at a scene.
+I've taken from Michael Feathers, but adapters does come from ports and adapters.
+And to be honest, I don't really want to be opinionated about this language if your team already uses a certain language that you like, then feel free to use that.
+But for the rest of the course, we're going to stick to this consistent language.
+Now, what Michael Feathers says is that when you have a legacy codebase, often it's just going to not have enough scenes for you to test at.
+And so your first job when you inherit a legacy codebase and you need to make some changes is to find the modules that you need to make changes in and put scenes around them.
+So in access.server.ts, we need to figure out a scene so that we can put in a live database adapter or a test database adapter depending on what we need.
+But what do these scenes actually look like in code?
+Well, let's have a look.
+Let's imagine that we have a function like days since, which takes in an ISO string and returns a number.
+This is a worthy module.
+We don't want to have to have this complicated logic everywhere, you know, so putting it inside a function makes sense.
+But we can see that it's calling date.now.
+In other words, it's relying on the current time.
+This means that this function is a little annoying to test.
+We have to like set up fake timers inside our test system, set the system time, and then after each reset it.
+So this is fine.
+It does work, but it would be cleaner and nicer if we could just put in what the current date is in two days since.
+If we take a look at this other example, all we're doing here is we're saying, OK, we've got days since we pass in an ISO timestamp and we're passing in now.
+So this little parameter here is the scene.
+It's the thing that's making our function easier to test.
+We can take a look at that by looking at the test themselves.
+And now we should define what now is and pass it into the function to look at it in our diagram here days since has a scene in it that allows us to pass in either the real time or a fake time.
+And if we look back at the function that the agent proposed, we can see that it 's saying split get access into a thin request adapter where we pass in the database into the resolve access function.
+So it knows how to do this because it knows about seems.
+The scene is the place where you can alter behavior without editing in that place, the location of which the modules interface lives.
+And we've also got the adapter, the concrete thing that satisfies an interface at a scene.
+And with that, that is all of the terms in the glossary.
+So we now understand the whole of the code base design skill.
+Next, we're going to apply this by trying to rescue our legacy code base.
+Nice work, and I'll see you in the next one.

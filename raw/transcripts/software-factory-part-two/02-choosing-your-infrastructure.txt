@@ -1,0 +1,41 @@
+In the last lesson, we talked about all the infrastructure you need to create a software factory.
+And now you are going to fill these slots yourself.
+You probably came into this course wanting to create your own software factory.
+And this is really where we start to see it come together.
+For the rest of the section, we're going to be talking about the kinds of things you can do in your software factory.
+And that's going to be way more concrete.
+If you understand the infrastructure, you're going to be using in order to do it.
+So in this lesson, we're not going to be provisioning any infrastructure.
+I mean, unless you want to get crazy and do it.
+But all we're going to do is just choose within a reasonable bound the kind of tools we're going to be using or the first things we might try so that when we go to diagram them, we're going to be thinking about those tools while we're diagramming.
+We're going to be using the same priority system as we figured out in the previous lesson, which is you probably already have a favorites ticket tracker or a favorite Git host.
+And you probably don't yet have any runners, any orchestrators, any observability platforms.
+How are we going to do that?
+You may ask, well, we're going to run NPM, run cherry pick, add software factory skill.
+And then we can take a look at it inside skills software factory up here.
+This is essentially just a reference skill that has all of the language that we talked about before.
+So we have runs and runners, ticket trackers, Git host orchestrators, observability platforms.
+The other cool thing that this does is it has a bunch of examples of Git hosts, observability platforms, runners and ticket trackers.
+These are all in reference documents just next to the skill.md here.
+One really useful thing is that it sorts it into different types here.
+So for instance, we have a CI runner, a micro VM API, a bundled agent platform, a bring your own worker, you know, this is based on research I've done.
+And it says here that it's not guaranteed to be up to date.
+So it's just going to use it to get oriented on the different product types and then go out and do active research to make sure all the data is still up to date.
+And so to complete the exercise, we're going to open up our agent and we're going to say grill me about creating a new forward slash software factory.
+I want to move off this GitHub actions based set up onto new infrastructure.
+Let's not worry about any new tasks yet.
+Let's just think about the services.
+And because this is quite a complicated grill me session, I'm going to tell it to ask me one question at a time.
+I often like to do this when it's a really open ended topic when we could go many, many different ways.
+I like it to be just really, really tight with it's questioning.
+In the solution, I will tell it what ticket tracker, what get host I want to use.
+And then we'll work on figuring out what runner, what orchestrator and what observability platform we want to use.
+We want to make it some real decisions here.
+And so we want to go in with some proper fidelity.
+We need to look at the pricing.
+We need to look at how often we're going to use it.
+All that sort of stuff, the kind of decisions that you would actually make about this.
+Let's make them now.
+And so enjoy.
+Good luck.
+And I'll see you in the solution.

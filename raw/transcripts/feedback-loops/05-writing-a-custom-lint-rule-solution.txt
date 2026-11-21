@@ -1,0 +1,31 @@
+OK, let's get a prompt together.
+There is currently a security leak inside courses.tsx.
+Can you spot it?
+I want to prevent this ever happening again, but I don't want to prevent the usage of SQL dot raw in the repo.
+Instead, I want a highly targeted lint raw that prevents any dynamic strings being passed in to SQL dot raw.
+Let's fire this off and see what happens.
+So there we go.
+Predictably, it has found the leak.
+And just like that, it has created its own little lint rule inside the lint rules folder.
+If we take a look here, we can see how complicated this code is and how hard it will be to write by hand.
+But to be honest, it's incredibly small, these lint rules.
+They're quite complex because they have to know things like the difference between a literal and a template literal and a member expression and identify, et cetera.
+But they really are quite terse to write and quite token efficient.
+And it's come back already.
+It just spent 38k tokens.
+And it said I've added the lint rule.
+We can see that we can run NPM, run lint, OX lint.
+And now we should see it being flagged.
+We can even see it gives a really helpful message.
+SQL.raw only accepts a static string, past dynamic values through the SQL template tag, which parameterizes them.
+So I'll now get it to say fix the bug.
+And let's see if it actually fixes the issue.
+So it says it's fixed the leak.
+Let's go into courses.
+And we can see that if I search for Kubernetes, then it doesn't work.
+And if I add my SQL injection, then it no longer works.
+So we have fixed the leak.
+These kind of custom lint rules are superb when you have something that you can detect just by looking at the code itself.
+And the retro skill is really good at spotting when something needs to belong to automated review, or whether it can use these creative solutions to turn them into automated checks.
+So hopefully this lesson has inspired you to thinking about the kinds of things you can build with custom lint rules.
+Mass work, and I will see you in the next one.

@@ -1,0 +1,79 @@
+OK, let's run this.
+OK, it has created a new file, dependencycruiser.cgs, and it's gone and installed dependencycruiser inside the package.json.
+We can see it's also created an example module here, which I find to be quite useful for agents, which is it's created this to slug function, which is then inside Slugify.
+So let's have a look at that.
+So here we can see our modules.
+We've got import here inside lib.
+We've got some tests, so we're testing Slugify here, and we've got example.test.ts, and then we've got an index.ts, and this is the entry point for this deep module.
+So the only thing we can import here is to slug.
+And it looks like it's already finished moving the stuff into instructor analytics.
+So we can see modules, instructor-analytics, and we've got an index.server.ts.
+Here then we are exporting a bunch of types from inside it, which is nice.
+And then we have our create instructor analytics function.
+This takes in a database, and then we have a get function to get the instructor analytics.
+And it's even designed it so that it's loader doesn't pull the database into the client bundle.
+Beautiful.
+So now we can see instructor-analytics.
+We can see inside the roots.
+We are no longer able to import DB from here.
+And so we have instructor-analytics.get viewer, URL search params, and a new date.
+Now, how is it actually enforcing this?
+How do we give it a go?
+Well, we can take a look inside package.json, and we can see there is a new lint colon boundaries here that says depth-cruise app.
+We can check this by running this in a terminal.
+So npm run lint colon boundaries, and we can see that no dependency violations are found.
+However, let's see if we can trigger an error here.
+If we go into instructor-analytics, the lib for it, which is supposed to be totally private, and we export this pass ID function.
+We're then gonna go to the root itself, and I'll see if I can call it from inside here.
+So I'm just gonna say pass ID from inside the module.
+I'm gonna pass in foo bar like this.
+So we can see pass ID is here, and if we go and see where the import is coming from, it's coming from modules, instructor-analytics, lib instructor-analytics.
+So this is supposed to be private.
+Now, if I run npm lint boundaries again, we can see that we get an error.
+In other words, the app at large is not supposed to be able to reach in there and grab it.
+But what about inside the module's own test suite?
+Should that be allowed?
+If we go to instructor-analytics.test.ts and we grab, let's say we pass ID inside here.
+Should that be allowed or not?
+Because we are inside the instructor-analytics module, right?
+We're just in its tests.
+Are we allowed to import from lib or do we need to go to the index for that?
+Well, let's try it out here.
+So npm run lint boundaries.
+We're gonna see there are now two dependency violations.
+In other words, you have to run these tests through the entry points.
+You cannot pull out an implementation detail behind the interface and play with it and test it.
+This closes a loop that we've had open this whole section, which is, how do you stop the agent from writing bad tests?
+This is how you do it.
+The only thing that tests can import now, if we zoom up here, is this create instructor-analytics function.
+It was just so satisfying when I discovered this, 'cause I just realized, wow, I've made an entire category of classic agent errors a lot harder for the agent to do.
+However, our job is not quite done, because inside the instructor-analytics route in here, I can still import, let's say DB from wherever it is, DB here.
+And this, even though I've got a bad import in here, I should not get any extras.
+Yeah, I've gone and cleaned up all the other dependency violations, and so this is now no longer showing or not warning me if I've imported DB from the wrong zone.
+And remember, this should be an error, because if we prevent this, it means that this module has a lot harder time becoming shallow again.
+And so I'm gonna bring this up.
+I'm gonna say you haven't made a dependency cruiser rule preventing instructor-analytics from importing DB.
+Go ahead and fix that.
+This is, by the way, what the config looks like.
+It has a name for each rule, instructor-analytics-root-no-db.
+The instructor-analytics-root gets its data from the instructor-analytics module, never by querying the data itself.
+And then it's got a Reg X for the path from, and then the path to.
+We've been conservative here and just restricted it to the instructor-analytics-root, but you can imagine widening this so that all routes could only import from deep modules.
+We won't do that now, because it would be a hell of a refactor to take all of this stuff and put them in deep modules.
+But you start to see how powerful this would be with just a relatively few rules.
+You could get a very lockdown file structure that meant that your tests are always importing from the right place, and your loaders are handling things nicely too.
+So now it's gone ahead and added that rule.
+We can see that my deliberate failure is still in place here, and we should be able to run NPM-run-lint boundaries, and we can see there is now a dependency violation there.
+And when I remove it and re-run it like so, then we get to go.
+We can also see that as part of this insideagents.md here, we've added lint boundaries inside here, and we've also added it to NPM-run-check.
+So this becomes part of the standard set of tests that the agents run every time that they commit a change.
+Finally, it makes sense to me to loop in automated review into this as well.
+Because, of course, it's very easy for agents to cheat these automated checks.
+It could simply go into this file and just comment out something that it didn't want to have to work around.
+And so we probably need a second line of defense to make sure that our modules stay deep.
+And so I'm gonna go into my agents again and say, "Could you also add some information about this "into coding standards to make sure "we have a second line of defense?" That way, all of our checks, all of our review is all working together.
+Okay, and with that, we have some extra lines in our coding standards.md right at the bottom here.
+So there we go.
+We have figured out a way to enforce these deep modules in our code base.
+Now, when we refactor into a deep module, or we create a new feature as a deep module, we know that the agent is gonna have a hard time reverting that or cheating it.
+Nice work, and I'll see you in the next one.

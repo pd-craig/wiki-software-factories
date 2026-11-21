@@ -1,0 +1,38 @@
+So I'm going to start with the really easy part here.
+We know at some point the end goal here is for the runner to find a potential fix for the slow query and then merge a or create, sorry, a pull request.
+I think we probably also want it to post a ticket explaining the fix to, but that kind of depends again on how linked up your git host and your ticket tracker are, but the question becomes them, how do we get this runner to figure this out?
+As I talked about in the problem, we could potentially do this in a very naive way where the orchestrator just receives an alert and then spawns a runner directly, but this is acceleration beyond our control.
+We are, if we receive a hundred alerts, we're going to get a hundred runners.
+That's no good.
+And so I think the actual problem here is the fact that our orchestrator is being pushed these alerts because the orchestrator is being pushed these alerts .
+It has no control for the pace of them.
+And so the thing that makes sense to me is that we have put the alert in some kind of queue and then our orchestrator once a day can pull the alerts off the queue.
+Once it has them, a lot of those alerts are probably the same underlying problem.
+And so we spawn a runner here to find groups of alerts that might be related.
+Then for each group, we create a ticket here.
+And in fact, we probably want to prevent creating a bunch of duplicate tickets until we may need to pull in any existing slow query tickets just so we can say, okay, these alerts don't matter because we've already got them tracked .
+So once that first runner has created the tickets, it then reports back to the orchestrator and for every ticket without a PR, we then trigger the runner that we talked about earlier and now instead of needing to create a new ticket to explain the fix, we just update the existing ticket.
+So this feels to me like a much, much better design because now instead of just having all of the queries come and batter our system, we can put them in a queue and then we can fiddle around with this duration here by saying, okay, maybe twice a day or three times a day or maybe when there are, you know, greater than 40 alerts, let's say, that queue could be represented by, you know, anything.
+We might want to hook up our orchestrator to a database just so it can capture them in there or we might have our slow query monitors just saved in the third party service we're using.
+So let's say, you know, I'm using planet scale, for instance, we might be able to go and ping planet scales API and say, what slow queries have we had recently?
+In other words, we might not even need the alerts or the queue at all.
+We just have the orchestrator say, once a day, pull the alerts off the queue.
+Or if I phrase that better, once a day, pull the alerts directly from the API and that replaces this whole queue thing.
+In other words, what we had before was a kind of push system which pushed to our agent, but actually we have a lot more control when we use a pull system, when our factory is pulling from the third party source.
+One danger here I can definitely see is that the ticket tracker might end up just getting filled up with loads of slow query tickets.
+So you might want to say inside the finding the groups of alerts that might be related that you also do a severity check in there.
+This would mean similar to the kind of agent explore step that we saw before.
+This little runner would deliver a verdict on each of the groups.
+That verdict might be severe or mild, let's say, and that would mean that the tickets over time, if the problem gets worse as you add more data to the system , let's say, then a ticket might go from mild to severe.
+That would mean the orchestrator then is only implementing severe problems with the slow queries.
+And that, again, is another filter to make sure that you're not pushing too fast with this or, you know, crowding your ticket tracker with kind of irrelevant guff.
+So that gives us kind of the whole loop, right?
+So we have a pull system, we pull the alerts in, we then group and rake them, and then we only fix the severe ones.
+The ticket tracker holds a lot of state here, so it's like we're putting in a bunch of slow query tickets, and we're slowly fixing those over time.
+The ability to filter them down is really important, so labels are going to be crucial here, too.
+Now, this pattern is going to be really useful for any outside data that keeps track over the health of your application.
+This could be performance monitoring.
+This could be any logs or errors that are coming up in your application.
+You're going to end up with a system that actually reads the metrics about your application and finds improvements for them over time.
+And that, to me, sounds pretty sweet.
+Nice work, and I'll see you in the next one.

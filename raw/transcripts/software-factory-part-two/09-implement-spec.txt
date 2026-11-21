@@ -1,0 +1,20 @@
+All right, the next one is the most ambitious that we've done so far.
+This is implement spec.
+We've talked about bug fixes.
+We've talked about prototyping, but we haven't really talked about how to schedule a long run in your AFK agent that goes and produces a load of code.
+We are essentially trying to take the logic that's in text inside implement spec and turn it into a deterministic set of runners.
+This means that you're going to need to read through all of these steps here and try to figure out how you're going to turn it into orchestrator and runners and all that stuff.
+We're going to add an extra quality of life thing here too, which is instead of doing two spec and two tickets as the input, let's try doing just two spec.
+In other words, the agent is going to create its own ticket in the ticket tracker, which is then going to follow.
+Remember some important parts here, which is the tickets are not just a linear list of steps, they are a task graph.
+That means there's always a frontier of tickets which are ready to be grabbed.
+This means that it implements everything on the frontier at the same time and it merges everything into the integration branch with subagents.
+And finally, it goes through and does a review pass, which I suppose for simplicity, we could take out because we've already kind of seen that in action.
+There's also don't forget an exploration subagent at the start.
+This saves a bunch of markdown notes in a directory, so it needs to save them somewhere and they need to be accessible by all future subagents.
+So yeah, this is going to be pretty gnarly, but by the end of this, we're going to end up with a super robust system that can implement our spec and tickets for us.
+This is going to be the beating heart of how we ship features in our software factory.
+For instance, we'll be able to we find a bunch of stuff on the day shift and this will be the night shift, taking all of this code and piling it in.
+So good luck.
+This is going to be a tough one.
+I will see you in the solution.

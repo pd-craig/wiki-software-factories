@@ -1,0 +1,45 @@
+I have been hard at work on the lint rules plan for the cohort O5 project.
+Specifically, I've been working on these ES lint rules here.
+Although instead of ES lint, I've gone for OX lint, which is much, much faster than ES lint, so should fit within our time budgets that we worked on in the previous lesson.
+To check this out, we're going to run NPM run reset, search built with SQL raw and run NPM install.
+We're running NPM install because we're installing OX lint, so we're grabbing the new package.
+The new package comes through inside lint staged here where we're running OX l int OX lint RC.json and I'm not sure what no error on my unmatched pattern is, but seems fine to me .
+This runs on any JavaScript file or any kind of TypeScript file.
+And we can see in OX lint RC.json that we have all of the stuff that we might possibly want from inside our jist has been put into this config.
+Now, this is great.
+This closes the loop on our coding standards.md file that was before really, really big, and now it's been pruned down to a bunch of automated checks instead.
+But this lesson is not about that.
+This lesson is about expanding your mind on what automated checks can accomplish.
+Because there is a critical security failure in this application.
+And if we open up the terminal and run NPM run check, then this is not going to find it.
+All the tests pass, everything seems fine.
+But if I run NPM run DB seed and then inside the application itself, inside search courses, I'm going to show you a little trick .
+In our application's data, which has been seeded by DB seed, we have four courses that are public and one that is not public.
+It is a course on Kubernetes.
+And so if I try to search for it, then we are not going to be able to find it.
+Whereas if I add this rather strange looking list of characters into the search box, then guess what shipping with Docker and Kubernetes is going to come right up.
+In other words, this is SQL injection.
+I've written some SQL, which shows me the things that I 'm not supposed to see.
+And the place this is happening is inside courses.tsx.
+And it says if there is a search here, then we're going to use SQL dot raw.
+And it's this little function here.
+That is the security leak.
+When you use, you know, a ORM like drizzle, it will try to stop you from making the security mistakes.
+And in fact, it's quite hard to do that inside drizzle, except for the fact that it exposes this SQL dot raw function like this, which doesn't do any of the usual escaping to help prevent this.
+Now SQL dot raw does have legitimate use cases where you might let's say use quotes like this.
+In other words, a raw piece of SQL without passing in anything dynamic.
+That is fine.
+But as soon as we start doing any kind of string interpolation or concatenation, then that's bad.
+And there's no way that we can configure OX lint to actually do that for us.
+It's pretty configurable, but it can't do this specific thing.
+And so we're going to get the agent to write a custom lint rule for us.
+I'm going to open up the agent and I'm going to open up retro.
+We're going to tell it, first of all, number one, there is a security leak that needs to be fixed.
+Number two, we don't want to ban SQL dot raw in the code base outright.
+And number three, we want to prevent SQL dot raw being used with dynamic strings.
+And so retro should look up how to create a lint rule and then create it.
+Agents are unbelievably good at creating literals.
+It really, really is very easy for them.
+And so we're going to see this come together pretty quickly.
+And then we're going to have an automated check that's going to prevent security mistakes in the future in this repo phenomenal.
+Good luck, and I'll see you in the solution.

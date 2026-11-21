@@ -1,0 +1,460 @@
+Managing a glossary.md over multiple repositories.
+How do you manage a glossary.md when the same domain spans multiple repos, like a front-end repo and a back-end repo that share the same entities?
+So glossary.md, the concept behind it and like the idea of having potentially having multiple glossaries comes from DDD, comes from domain-driven design.
+And that concept there is essentially the idea of a bounded context.
+And a bounded context, maybe we can actually look up a definition, bounded context, DDD.
+It's an explicit boundary within which a specific domain model and its ubiquitous language have a clear, consistent meaning.
+In other words, you might have, like, instead of forcing an entire organization into one giant contradictory model, bounded contexts isolate models, rules, and data.
+so that teams can involve them independently.
+In other words, if you have a huge organization, or even if you have a medium-sized organization which is quite diverse, then they probably don't all speak the same language.
+And essentially, a glossary.md is a bounded context.
+That is just the language you're using about that thing.
+And that might span multiple repos.
+So the way I recommend doing this is the glossary.md should probably live in your home repo.
+This is something that I've kind of like been cooking up over the last couple of weeks, actually posted about it during the cohort.
+And it should live in your home repo and then the glossary can sort of like filter down to the bits where it's useful.
+And maybe you might even consider having like you can have multiple glossaries within the same home repo by using a glossary map.
+And I think I talk about that in the course.
+So that's probably how I would do it is.
+If you're working across multiple repos, then a home repo is very, very useful.
+And then inside there, you need to figure out, okay, how many bounded contexts do I have?
+And for each one, create a glossary and probably link them all together in the home repo via a glossary map.
+I find myself going with the recommended answers most of the time when doing a grilling session.
+I might be getting lazy, or maybe I'm not thinking enough.
+I find myself 60, 70% of the time going with the recommended answer while doing a grilling session.
+It worries me to go with the recommendations that often.
+Are the models that good or is my judgment that bad?
+So, yeah, I think that, like, first of all, you probably want the recommendations to be good recommendations, right?
+If they're bad recommendations, then that's the model doing a bad job.
+And what you should be noticing is as you start getting more and more aligned with the model, as it starts making better decisions, then you can start trusting its judgment more.
+And I mean that, like, within the same grilling session.
+So, you start, let's say, you've got a vague idea, you've no idea really what to do.
+And you just say, okay, there's this problem that needs solving.
+Slowly you sort of figure out, okay, let's let's, you know, maybe this is the right answer, maybe not.
+And then you sort of start to come in a little bit tighter and you think, okay, yeah, we're starting to get aligned.
+The agent understands my problem and I'm accepting more of its recommendations as we go.
+And so you're essentially getting closer to alignment, thinking along the same lines.
+And when you find yourself going, okay, I'm accepting all the recommended answers here, that's fantastic, then it means you're aligned, right?
+And anything that comes up, like, sure, there might be some sort of like curveball that you and the agent haven't noticed, but that's pretty hard to flush out in a grilling session anyway.
+So usually when I find myself going, okay, we're kind of agreeing on everything here, then that's my cue to go, okay, let's just jump into implementation.
+There's probably nothing else we need to figure out.
+Or I'll ask the agent, is there anything really, really important that we need to discuss before implementing?
+And so that's it, really.
+So that's a good sign, and it's a sign that you might want to cut the grilling session off early.
+Matt's recommended skills from other people.
+I recommended Impeccable and Emil Kovalski's skills in the first office hours.
+What other skills, playbooks, creators, do you frequently find to be great?
+I would say there's have probably a top two, which these are the people that have inspired me sort of from day one.
+My main one is Dex Horthy.
+I was lucky enough, he came to Oxford to visit me.
+He's a really nice dude.
+He's six foot seven.
+Jeez, absolutely massive guy.
+And he has been very instrumental in my thinking on agents and how to get the most out of agents for a long time.
+And he writes really good skills.
+And so his skill, Show Me, is actually the only one that I've directly integrated into my system.
+Like, I've just stolen it basically wholesale and credited him from the PR skill.
+So the reason that your PRs are easy to read is because of Dex.
+The other one, and this is fairly obvious for folks who've been following me for a while, is Potato.
+So Potato has exploded this year just in terms of popularity, in terms of the clarity of her thinking is just outrageous.
+And she's been on an incredible journey and she's sharing it with everyone.
+She has a huge focus on verification.
+And I have a skill inside my course video manager called CVM Verify that I basically, I used PStack for that skill.
+So PSTACK is really, really great.
+And I think probably next year I'm going to start integrating more of it into my skill stack because the focus on verification, the focus on automated checks is extremely good.
+So those two are my big two.
+Like Impeccable, Emil Kowalski, I've not used them that much.
+I just know Emil is really great because I've followed him for years, like pre-AI.
+I know that Impeccable, loads of people say really good things about it.
+So that's why I sort of like, that's a secondary recommendation.
+But Potato and Dex are my.
+They're my goats.
+What's your take on banning code comments?
+So, Potato talked about this in one of her interviews and said that she banned 99% of comments that AI writes.
+I also found they're not necessary, and most of the things that need an exploration live in ADRs or glossary.
+I banned comments on a few projects of mine, and it feels much cleaner, and I did not notice any drop in quality.
+Such.
+I'm getting shivers because this is such a good question, because it's really on the top of my mind right now.
+I did a video yesterday, day before yesterday, which was a 70-minute build.
+And during that, I talk about potentially banning comments.
+And I was noticing that agents love writing comments.
+And in my pretty large repo, which is my course video manager repo, 14% of the code is comments.
+14%.
+That's a huge amount more code that the agent is having to ingest, is having to look through.
+And in the feature that we just built, so I shipped like a 21,000-line feature, 20% of that was comments.
+20%, 4,000 lines of comment.
+Is that right?
+Yeah, that's right.
+Good.
+That's outrageous.
+And that means that if you're not shipping comments, if you ban comments completely, then you're shipping less code.
+And the question is, what are you losing when you ban comments?
+Now, what I did is on that feature, on that 20%, let me go to a diagram here.
+So let's say this is all of the comments in there.
+Now, some portion of that were comments that could be turned into ADRs, right?
+There were maybe about five of these, five comments that could be turned into ADRs successfully out of, I don't know, 4,000 lines of them.
+So this means that there are some decisions, some things that are non-obvious in the code.
+That are kind of hiding inside those comments.
+And those are, I would say, good comments, but comments you can remove and turn into ADRs.
+Then there were a lot more that were, there were some that were just plain old stale.
+So I think there were about 20 comments that were totally stale, that were referencing old code, that were just bad, and they should just be deleted immediately, right?
+So just say, nope, don't want those, just make them, just get rid of them.
+So the ADRs we turn into something else.
+So I'm going to keep count those as sort of being worthy comments, or at least worthy in some sense.
+The next were ones that were actively allowing workarounds.
+So there were about, it noted about 60 comments, I'm not joking, that were actually like the agent had taken a shortcut and They felt justified in taking that shortcut because they had described that shortcut in a comment.
+A lot of these were like things like setTimeout in React.
+There were some useEffects that were, this is a React base.
+There were some kind of like patching of third-party library behavior, like Radix behavior.
+In other words, there was loads of stuff in there where it had written worse code because it felt justified in doing so because it had a comment.
+So there were a bunch of these workarounds.
+And then finally, there were most of them.
+So I would say like 80% of the comments were just repeating code.
+So this is essentially just comments that just repeat the code below and you can just read the code to understand what the comment does.
+This is an outrageous proportion.
+So only, let's say, so we have this.
+And this, only five of the comments were actually ones that were valuable and could be kept around as documentation.
+The rest of them were garbage and were useless.
+So I think if, like, when I run this course again, I will probably make some content around this because, and I think there might even be a skill here of just like looking at all of your comments, seeing which ones can be turned into ADRs, seeing which ones are stale, seeing which ones are actively hiding workarounds.
+And I ended up with about like 30 different issues in my repo, genuinely from doing this check of stuff that we could improve that would make the app run better or be easier to navigate and just make the code quality higher just by using the comments as a code smell.
+So, what do I think on banning code comments?
+I actually think it's a really good idea.
+And I'm getting more convinced the more I try it.
+Building Trust Solo is straightforward, but what about as a team?
+Yes, yes, very good, very good.
+That's okay for solo projects.
+What about a team environment or even cross-team inner sourcing?
+I don't know what cross-team inner sourcing, but I understand what you mean by a team environment.
+So I was chatting with my pal Dominic from Century.
+He is TK Dodo on Twitter.
+He's a React query maintainer.
+Very, very, very nice guy.
+Gave me a lovely bar of chocolate, which was branded with Tanstack Query.
+Lovely.
+And he was saying how difficult it is for them and their organization to build trust in agents because you really need to go on that journey as a group.
+And how do you go on that journey as a group when everyone has different trust levels?
+When maybe there are even a bit of hostility around using AI in your organization, how do you do that?
+And the difficult answer is that it's a political thing, right?
+It's a whenever you're adopting any new technology, any new even library, any framework, any tool, you are going to need to go on a trust journey with that organization to climb the trust ladder together.
+And usually that ends up being in small teams doing pair programming, doing knowledge sharing, building that trust together, seeing what the AI is doing and seeing if you can like find workarounds for that and figure out what your acceptable bounds are for what that looks like.
+And only when you've done that groundwork can you as a team go, okay, we're ready to start letting this run AFK.
+Because if you, like, if, or if one of you out of a team of six just goes, okay, I'm going to start letting these agents run AFK, then, and it goes wrong, then the rest of the team are going to look at you like you're a slot monkey, you know, like you're just, okay, I just want to crank out as much code as possible.
+And they might even question your motivations.
+So you have to build trust together, and that's a slow political process.
+And it kind of has always been.
+I would say concretely, the best way to do that is by pair programming with agents together, is with making sure that when like constraining the agent as much as possible, making it produce higher quality work is a good way to climb that trust.
+And going slow, don't go too fast too soon.
+We are at quarter of an hour, so let's pause this question for 15 minutes.
+I'm going to show you the thing that I've been working on.
+So the thing I've been working on is I was trying to come up with a process that would allow you to take any workflow and allow you to assist, get an agent to assist you with it.
+So any workflow, basically delegate parts of it to an agent.
+And I'm kind of been thinking for a long time about the material that's in this course.
+And how the material in this course is actually really useful for non-coding domains.
+If we look at like feedback loops, for instance, feedback loops is essentially all about automated checks.
+And automated checks are incredibly useful because they make your domain more verifiable.
+So if you have like an automated check proofreader on your work, even like a spell checker, that will increase the quality of the work that you produce.
+When you have, let's say, code-based design, Often this is just really about making your environment more navigable and increasing the quality of these automated checks with automated review as well, allowing folks to figure out like, okay, automated review, like let's get an agent to review this work.
+That's another way of increasing quality.
+And then domain language and Wayfinder and actually all the stuff we learn inside the crash course too.
+So we go back to the crash course.
+All this stuff like concepts, statelessness, smart zone, dumbzone.
+hallucination effort sub-agents all that stuff is really relevant to non-coding domains too and it start like the thing that i don't teach though is i don't teach you how to take a process that you do in the world like checking your emails or answering the cohort discord or creating a course let's say and i never teach you how to break down that workflow into something that you can start to delegate to agents.
+And so I've come up with a method to do that.
+So this method is called the vector method.
+And it took me a long time to figure out the name.
+But I came up with the process before I came up with the name.
+So V is for verification.
+Like let's say I want to check my emails.
+What does that mean in terms of a verifiable goal?
+That probably means every single email has been read, right, either by my agent or by me.
+It means that every single one has been replied to or turned into a task for later.
+That's or ignored.
+That's verification.
+That means you can verify it by automated check, by automated review, by human review.
+The next one is you map the existing process.
+So that's the second step.
+You go, okay, what do I do now?
+And let's just map all of that into steps.
+And the idea is an agent would help you do this.
+From there, you figure out what context the agent needs for each step.
+So for instance, it obviously needs access to my Gmail if it's going to read my emails.
+But in order to understand who the people are, it probably needs some kind of memory as well.
+Like, so, you know, that's not trivial.
+So understanding what bits of context the agent does have and what it doesn't have is really important.
+T is for trust.
+So you go and you go, okay, each of these steps, I'm starting to understand, okay, I need this and this and this, but what do I actually trust the agent to do?
+What data is it allowed to access and what actions is it allowed to perform?
+Is it allowed to send emails or is it allowed to just...
+Draft emails.
+From there, you find a new order for your process.
+So you go, okay, instead of me reading each individual email, I'm going to batch all of that together.
+So the agent reads all of the emails, gives me a different UI to decide on what to do.
+And from there, the agent carries out.
+So it's sort of like your almost like turn order, right?
+So the agent takes a turn, then I take a turn.
+And then R is for remember.
+So what do we want the agent to remember over time?
+Sure, okay, like the agent doesn't know who people are, but after a while of reading my emails, if it saves that in some kind of wiki, then it's going to build up that stuff over time.
+And so this process, the vector process, is I've kind of put this together inside a skill here.
+And I've just been this morning kind of like, I released this.
+To some of the heroes in the Discord yesterday, and they've been playing around with it.
+And I've been integrating some of their feedback this morning.
+And this is essentially a grilling session.
+So it's a step-by-step method for delegating repeated workflows for an agent and used when the user wants to create a new workflow or update an existing one.
+And what I noticed is I was actually able to not only describe non-coding workflows, but also describe coding workflows, right?
+Because sure, we think we're just coders, right?
+We think we're just code monkeys like pressing buttons and making code appear.
+But we're also knowledge workers, right?
+We're also answering emails, figuring out what to build, having meetings, all that stuff.
+Yeah, exactly.
+This exact thing made you want to take the course.
+The software factory concept is transferable well beyond the process of building software.
+And this is essentially the way that you take things that you're doing in the world, like reading bug reports, et cetera, and turn them into things you can plug into your software factory.
+Job hunting.
+Let's do job hunting.
+Okay, can you...
+Give me a process to find a software engineering job.
+I'm getting really overwhelmed.
+I'm drowning in low trust sources, low quality offers.
+I need some kind of process for exploring what's out there.
+So we can see it invokes the grilling skill.
+It's doing its thing.
+It's checking what's available in this environment.
+And it immediately kicks off with a definition of done, right?
+So.
+It checked the environment.
+I can run code here.
+The repo stays between runs so the agent can save memories.
+There are tools.
+This is in my home repo, so there's a lot of tools, actually.
+So, do you agree that one run is done when these things are true?
+Every new lead from this run is on one list, and each lead has a source.
+Each lead is marked pursue, watch, or reject, and each mark has a one-line reason.
+Each pursue lead has a next action with a date.
+Hmm.
+Yes, this looks really good.
+Vector is, someone asked what's the difference between vector and wayfinder.
+Vector is essentially just like a modified grilling session, a more opinionated grilling session.
+You notice how it's trying to like turn the definition of done into something that an automated check can handle.
+I found this was really important, like the V in vector basically, verifiability.
+Do I agree to do one run each week?
+Maximum of four, five pursue leads per run?
+I don't know about the frequency.
+I think I want to do this every day just to make sure that I catch jobs coming every day.
+The limit for a daily run.
+Do you want to change the limit to a maximum of two pursue leads every day?
+I don't think, I just want to surface everything that's good.
+Basically, I'm not really thinking about two to five or anything.
+It's gotten a bit obsessed by like numbers here.
+That's interesting.
+There is no limit.
+A trusted sources check.
+Each lead comes from a source on your trusted sources list.
+The agent keeps a list of sources that you approve, for instance, a company's own career page, a name, job board, or a person that you know.
+Lead from a source is not on a list.
+Yes, that sounds good.
+I do want to see the sources that are more trusted, but maybe I also don't necessarily want to hide stuff because if we get that check wrong, then it might prevent me from seeing a job opportunity that I do value.
+So, notice all we're doing here is just figuring out the destination, right?
+This is kind of classic wayfinder stuff.
+Where are we going?
+How the sources sort the leads.
+Do you agree to give each source one of three marks?
+A trusted source, an unknown source, or a blocked source?
+Yeah, this looks good.
+Okay, the real run.
+Please describe the most recent time you look for jobs.
+Jesus, for me, this would be quite a while ago.
+2020, maybe.
+When was it?
+How long did it take?
+What did you do first?
+So, what I would do is, I would look at Indeed, I think I would look at Google.
+I would just like try to research local companies in my area, look for local meetups.
+I would first figure out like the net.
+For me, it was the area around Oxfordshire ideally, but I don't mind working remotely within the UK, or maybe working in the US for companies that support a UK person.
+I would, you know, read the recruiter stuff that came in either through LinkedIn.
+Yeah, that's pretty messy, but hopefully you get the idea.
+I also want to make sure that we handle duplicates here, too, because there are often lots of duplicates.
+Ah, yes.
+So in this version, I have specifically mentioned that in the vector skill, that the grilling should be one question at a time.
+Because I think that's...
+I'm kind of targeting this at non-power users, right?
+So it's actually inside the skill, it says, but one question at a time.
+And I've also prompted it with like the wait what stuff.
+So communicate in simple English because I don't want it to use too much like jargon or domain language.
+Do you agree to a fifth check in the definition of done?
+No, two leads are the same job.
+Absolutely, that's great.
+Reach out to my network.
+I suppose.
+I didn't really have that much of a network at the time, I have to say.
+Is this what you did with each job you found?
+So yeah, it breaks it down into task and then decision.
+So in other words, task, you're doing something and then decision, you're deciding what to do with the information.
+So task, read the job post, decide is the source trustworthy, decide does the job fit, save the job somewhere or close the tab.
+Where did you save the good jobs?
+I didn't really.
+Yes, those are the steps.
+I don't think I saved the good jobs anywhere.
+I think I just sort of kept them in my head.
+And you kind of get the idea from the process, right?
+Like this is a grilling session.
+We are walking through it one question at a time and we are slowly reaching a process that ends up with you what you get at the end of it is a map, a workflow map, where you essentially have the agent's turn and then your turn.
+So for instance, this one is answering the cohort's questions in Discord after all six vector steps.
+There you go.
+So this is a little peek behind the curtain.
+This is before the first run, we need a style guide on how I talk.
+We need the course, so it's already available, so it can like search for course resources and stuff.
+And then we have, okay, find all the unanswered threads.
+The agent reads each thread, search for earlier threads about the same thing, search for lessons or resources that might help, decide whether it needs a reply, decide what to say.
+and then draft the replies.
+So it's drafting replies.
+And what it does is I then go through and check and I basically have a grilling session with the agent where it pings me for my take on this.
+And then the agent mostly uses the words that I give it.
+So oddly enough, it is me that's answering your questions in the Discord.
+It's just like it will always ask me for my take here, but then it just pings my reply garnished with a bit of extra like links to lessons and extra stuff that I've said and links to duplicates.
+So, these are the cohort bot things that you're seeing in the cohort.
+This is where it comes from.
+Then it posts the replies, uses Discord, and then it also marks it as a one-way door, right?
+Like, this is a trust thing.
+So, this is the moments like the agent, the human needs to look at this beforehand.
+And then it also remembers what I learned.
+So, it reads my takes and it saves them into a wiki in my home repo.
+And that is the process.
+And so, I can run that every half an hour.
+So, I'm pretty on it with this.
+And this ends up with, I just get a load of questions every half an hour.
+I reply to them, and the cohort bot replies to you.
+It's cool, eh?
+So, that's the vector process.
+I would love, and I don't know.
+I'd love to know what you think of the name, first of all.
+Like, it's pretty cheesy just giving this thing a name.
+I don't usually name my skills or name my stuff.
+You know, it's just like Matt Pocock skills.
+But I think actually, like, giving this a process, and I could imagine like people teaching the vector process to companies or something, a vector method or whatever.
+I don't know.
+Seems exciting to me.
+Can we have more discussion about Grockbot and T3 Code?
+So by the way, we'll go on for another 12 minutes or so and then we'll finish.
+Wondering, what's your take about the recent capability for Grockbot and T3 Code and how you would integrate it into our factory?
+Yeah.
+So I don't know T3 code that well.
+I haven't tested it.
+I haven't tried it, but I have tried Grockbot.
+What I like about Grockbot is that it's very easy and intuitive to like you could almost treat Grockbot like your home repo, your home environment.
+You could connect it to lots of different sources and you could then ping it out to different, like you could use it as the sort of kickoff point for an almost like an orchestrator.
+So it could fit into that orchestrator mode where it can run schedules.
+You could get it, I think, to like kick off arbitrary factory things, like it could even trigger like GitHub actions.
+So you Could get it to run sandboxes for you and manage tasks for you.
+You totally could do it that way.
+So that's how I would fit it into the factory.
+Grokbot seems really exciting to me.
+I've got, I sort of have a Grokbot style setup.
+I found it quite inspiring, but I use my chief of staff skill, which I've talked about in a previous office hours, and I just run it in claw code.
+So I have a bunch of agents that are long-running agents that are essentially bots in Grokbot terminology.
+And that has worked fine for me.
+But it's pretty hard to say no to Grokbot because it is just so convenient that you can just link up all these integrations very easily.
+Oh, how do you handle sprint planning and estimations in an agentic development workflow?
+God, I have no idea.
+I have no idea.
+Like, I don't have this constraint.
+I'm not having to think about these problems because I don't do planning, or don't do sprints, don't do estimations.
+Estimating how long a task takes with agents now, I mean, where do you start?
+Like, before, you know, because you were essentially before just mapping.
+The amount of tactical work that you would need to do.
+So you would say, okay, this will take this long in terms of literally typing, writing down code, testing, etc.
+But now, what you're having to do is all that tactical stuff has gone to zero, and you're instead trying to estimate how long it will take you to plan and review the work.
+And I suppose wait around for the agent to complete, but ideally you should structure your day so that you're not waiting for anything.
+You're always pushing stuff out, always planning, always reviewing.
+So I have no clue.
+Obviously, things are shorter now, and I think that complex changes still take more time than small bug fixes.
+But maybe the bug fixes take almost no time or they only take the review time.
+It really is just a case of like, okay, schedule that.
+And then I'll just check that it works.
+And maybe you don't even need to check that it works if it's given you good enough evidence.
+So, God knows, I really don't know.
+How do you adapt sprint planning, refinements, and estimations?
+I have no clue.
+I would love if other folks could dive in on this one here because it does seem really, really interesting, but it's not something I can provide much feedback on.
+How do you split a knowledge base as it grows?
+So, skills often point to a fixed set of docs, such as a glossary domain model or a standard file.
+That works well for a small project, but the bigger project and team, these files grow quickly and stop fitting in one place.
+How do you split it into smaller docs?
+So, it's pretty simple, to be honest.
+Like, if you look in the Writing for Agents skill, it's got a concept called progressive disclosure.
+And progressive disclosure means you essentially have an entry file, which might be the coding standards, so a standards file.
+And you have that, and then if you need to split it, or it just gets really, really big, and or rather, it's not necessarily about size, but is there lots of different Diverse types of information in one file.
+For instance, if you have stuff about making database changes and doing front end and doing back end all in one file, then that doesn't seem right to me because a change is probably change the front end or it might only change the back end and the database.
+It's probably unlikely to change all three at once.
+And so what I would do in that situation is I would just split it out into separate files and inside codingstandards.md, I would just have pointers to those other files.
+So a knowledge base though, like you probably want some kind of because I think of a knowledge base like an LLM wiki as kind of like for the agent.
+It's not necessarily for humans, it's for the agent to navigate and walk around.
+And really all you need to do there is make sure that files don't get too big, which you can lint in a pre-commit hook.
+And you just say, okay, just don't get too big, just spread around a little bit and then just create more files so that the agent can see more from the file system.
+And so I think that's about right, really.
+Like, I think if you're having a lot of trouble retrieving the right information from your wiki, then that'll be bad.
+But I mean, my wiki is up to like 2 million words now, and it's still doing good in terms of finding information.
+So, and I haven't really done anything special with it.
+I'm not sure I'm even linting file size in it, actually, to be honest.
+So, agents are pretty good in finding information, even in a massive corpus.
+Okay, programming language examples in skills.
+I've noticed that a number of skills, code-based design, TDD, PR, retro, have instructions or examples in TypeScript.
+Do you find that this impacts the behavior or effectiveness of the skills when used in other programming languages?
+So, what's happening there is I'm using a technique called exemplars.
+And an exemplar is essentially where you say, okay, it's essentially an example for the agent, an example of the kind of output that you want to see.
+Now, agents are really, or models are really good translators, right?
+They can translate from language to language effortlessly.
+And so if you want to make something really concrete for an agent, then it's best to explain it in a language, right?
+And you don't necessarily need to explain it in lots of different languages because it can translate so easily.
+So I wanted to include some examples, some exemplars, but I also...
+didn't want to bloat the skill by having lots of different programming languages.
+So my solution here was just to add an example in the language I know best and agents know pretty well too, which is TypeScript.
+You know, if I chose, I don't know, like a really unfashionable language, then that would not make a good exemplar.
+But because I'm using a language that agents know well, then I think it's pretty easily able to translate it over.
+So no, I don't find that it impacts the behavioral effectiveness in other programming languages.
+I've certainly heard nothing to that effect in my issues.
+And my issues are on fire and I would definitely hear about it.
+So what's my view on using complementary skill stacks like PStack alongside yours?
+So for example, it's how YSkills explore Brownfield codebases, recover design rationale from team records.
+Very cool.
+Runtime trace forensics playbooks support live debugging.
+Well, app verification workflows.
+Yeah.
+So this is, I think mine and Lauren's approach complements really well.
+I think we have just, we're essentially doing the same process.
+We just have different emphases and we've thought more about different parts because like my work is often about like my coding work is often about creating new features, not necessarily sort of driving bug fixes or going into brownfield codebases I don't understand.
+So for me, what has worked best is alignment, is grilling, is wayfinding, is domain language as well.
+I would say I emphasize those much more than Lauren does.
+And then Lauren emphasizes things like verification, which I also think is incredibly important.
+I'm planning on emphasizing it more.
+So What I think is just don't bloat your setup, right?
+Just take the best stuff, turn it into a skill set that you like and you use.
+Honestly, mine, Lauren's, Adios, Mani's, like loads of people's different skills, they're all describing the same process, really.
+Like if we were to use the vector method on it, we would come up with largely the same process.
+It's just certain parts have been elaborated better.
+Things are named differently.
+You know, I think it's totally possible to use complementary skill stacks.
+because they're all kind of complementary, really.
+We're all describing software engineering.
+It's just make sure you don't bloat your setup.
+Shouldn't ADRs be code comments?
+Oh, fantastic.
+So we just answered like the opposite of this question before, which is I think that code comments give agents the ability to justify bad choices.
+And Wayfinder from the home repo.
+Let's make this the last question before we wrap up.
+I'm curious about how we...
+Should run Wayfinder from the home repo, especially when we're opening tickets.
+Do we open all tickets from all projects from the home repo?
+Does the skill support opening tickets from the different repos?
+Well, so I think one problem, like if I personally, I think that if you have lots of different individual ticket trackers for your repos, like you have five different repos, each one tracks its own tickets, that's going to get really confusing really quickly and information is going to get lost.
+You can describe that to your agent as well.
+Like if inside your home repo, you can say, okay, I'm going to, oh, where's my brain?
+When you run setup mappoco skills inside your home repo, you can say, let's just note down all of the repositories, note down that you track the issues individually, note down your interesting setup.
+But I would say just bring those into a single ticket tracker.
+Either inside the home repo, as it you know, just tracking the issues there, or using something like Linear, Jira, whatever, as the single place that you actually track the work.
+That's going to make things clearer, I think.
+And you can always just filter down and label things by different repos.
+Because the tricky thing about having tickets tracked on the repos is what happens when you have a ticket that have a piece of work that spans multiple repos.
+Where do you track that?
+That's confusing when you have multiple ticket trackers, but when you have one, it's pretty easy.

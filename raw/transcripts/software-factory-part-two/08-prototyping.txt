@@ -1,0 +1,19 @@
+So far, we have been in the world of bug reports, of code-based improvement.
+We haven't really been talking about how a factory can benefit you in creating features.
+And so let's try to build some prototyping into our software factory.
+I've kicked this off with a little nudge here, which is that imagine that somewhere in our factory, we have something kicking off an agent exploring a feature request.
+The way we had it set up before is that if it was complicated, then it would post a comment on the tickets.
+But if it was relatively simple, then it kicked off an implement runner, post a comment on the tracker, and that went through the whole implement review flow.
+I'm thinking about another case here, which is what if a prototype is needed?
+In other words, a third verdict.
+Not simple, not complex, but like visual and needs a prototype in order to move on the discussion.
+Getting prototypes in incredibly early is super duper valuable and agents are really good at it, especially if they're just kicking them off themselves from an exploration.
+Instead of just a comment to review on the tracker, it means that you will actually have a rich asset that you can take a peek at.
+But that's not the difficulty of this flow.
+The difficulty is that a prototype needs iteration.
+And so we need the ability for the orchestrator to pick up comments that are made about the prototype and then turn those into updates to the prototype.
+That way, just like locally, we have the ability to mess about with the prototype and change things.
+We can still do this or maybe we can enable non-technical people to do this through the ticket tracker.
+Getting non-technical people to build through our way prototypes is incredibly valuable because you can then take those as rich input to the rest of your factory.
+And so yes, we're kicking off this process with something we've seen before, which is Agent Explorer, but we're adding a new mode to it and the tricky part is gonna be that iterative loop.
+So good luck and I'll see you in the solution.

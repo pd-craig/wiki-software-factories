@@ -1,0 +1,148 @@
+OK, let's come up with a prompt that expresses how I feel about that code review.
+I found that the code review contains a lot of duplication between the summary and the code comments.
+The code review also pulled up a bunch of stuff that we could potentially add into coding standards.
+You should also check out the runs themselves to check for any inefficiencies.
+OK, let's run this and give this a go.
+All right, it's come back with a bunch of stuff, so let's see what it thinks.
+The first one is the one that we pointed out, which is that the verdict repeats every inline comment.
+It says that the fix should be in prompt.md, the agent writes only the fixed entries, one line of reasoning per axis.
+So in other words, the summary is just a summary of what was fixed.
+Yeah, that makes sense.
+One thing I also didn't like from the run is that I think that it didn't fix enough, actually.
+Like this whole thing about a module with no tests and a shallow interface, I would have expected it to fix that via a commit.
+I wanted it to be pretty aggressive, pretty radical in its approach.
+Same thing with this duplicated code as well, and even the server module depending on a UI component.
+So I'm going to give that feedback to but not submit it quite yet.
+Another thing I noticed is that the reviewer is not particularly aggressive in going to find fixes.
+I would have expected things like the app modules, deep module fix to have been done instead of pass back to the human reviewer.
+We're not being aggressive enough in automated review, and that means that human review is being slowed down.
+The next thing I noticed is that the token check forced a refactor late in the run, and then the reviewer flagged it as scope creep.
+So this is where our automated checks are kind of disagreeing with our automated review.
+The automated checks are forcing the agent to split up code when it can.
+But then the automated reviewer is saying no, this is scope creep because it wasn't specifically mentioned by the issue.
+So this is quite tricky, how do we then go and sort this out?
+Right, it's recommending that this line be added to the coding standards.
+A split the token check forced is in scope for any ticket.
+Confirm that no behavior changed and do not flag it as scope creep.
+It's doing something that I don't recommend, which is the implement prompt one line here.
+It's basically saying before editing a file, run this script on the file.
+If it fails, do the split first as its own commit.
+When we talked about pre-commit hooks, you might remember that I said why don't we use harness hooks here?
+Well, because it's too frequent.
+So if we're firing this on every file edit, then it's going to be really noisy for the agent.
+So I tend to prefer to batch these automated checks until right at the end.
+I'm a bit worried that that implement prompt would be a little bit too noisy.
+And so I think keeping it in the commit is fine, but maybe we should add a little note inside agents.md just so the implementer agent is pre-warned.
+Next, we've got a list of rules that the reviewer wanted sorted into checks and standards.
+Okay, this is really sick.
+We've got one that says server modules shouldn't import from app components.
+So we can use dependency cruiser for that.
+It says we should pass import with zod, not number.
+And for that, it's recommending a custom OX lint rule in lint rules.
+Notice how when you start rolling down the automated check hill, because you've got them in your repo, the agent knows that it's on the table.
+In other words, it knows that that's an option for future runs and future ret ros.
+Another one is saying a root doesn't query data on module owns.
+Again, another boundaries check would cover that.
+And also check whether a new module ships with tests.
+And this would be a simple fast system check.
+Just check every single module and make sure that it has a test folder with some test in it.
+All of those sound incredibly simple, sound incredibly fast.
+I'm definitely for all of those judgment calls.
+So they belong in coding standards, key a controlled field by the entity edits perfect.
+This would fix the real bug of the run.
+Lesson A's draft over wrote lesson B's note.
+Beautiful.
+This is a great one.
+Client and server share one normalization function for trimming and limits.
+Beautiful.
+This would prevent an unsafe changes state that never cleared.
+Lovely.
+This is we found a bug in automated review and we're making that bug less possible next time by adding a coding standard to prevent it.
+A PR that reverses a Y comment says so.
+What do you mean by a PR that reverses a Y comment says so?
+Give me more context on that.
+Okay.
+Number four in the retro, both runs installed agent browser mid session.
+So in both runs, the agent tried to call agent browser and then installed it and ran agent browser install, which downloads chromium inside the agent step.
+This is such a classic thing that retro is really good at finding that would be really painful to pick through yourself.
+So the fixes add a workflow step that installs it with a cache, beautiful.
+Both runs worked out from scratch, how to sign in as an enrolled student.
+Incredible.
+So this means they need a little bit of steering to add a short signing in section.
+I have that's brilliant.
+Number six, the reviewer basically posted some useless screenshots.
+So the fix is in the review prompt screenshot, what your own fixes change and check the PR's after state in the browser.
+Brilliant.
+So honestly, this list is absolutely incredible.
+I accept all of your recommendations, except for the minor ones.
+Let's build all of it, let's make a separate PR to the main branch.
+Okay, I'm going to send this off.
+There were a couple of things that we needed feedback on before it came back.
+So in theory, it shouldn't just go straight ahead to implementation.
+Okay, looks like I'm going to need to interrupt it and stop its flow.
+Tell me about the why comment now.
+Okay, so it's given us an explanation.
+So what happened was on main, the lesson route had this comment above the note.
+Its note was that it is under the video, so the student can write while they watch.
+It says that comment is the only record of a product decision, notes sit under the video so a student can write while the video plays.
+The implementer moved lesson note down and deleted the comment along with the old line.
+And what it's basically saying here is that in a PR, when a change reverses a decision of why comment records, name the reversal in the PR description and replace the comment with the new reason if the code still needs one.
+To me, I would prefer not to be putting these kind of why things inside comments.
+I think they belong in ADRs if they need to exist here at all.
+I think these why comments don't actually need to exist.
+I think if we're recording product decisions inside comments, then those comments can quickly go out of date and become stale.
+I think I would just prefer to delete even those why comments as needed and probably even just decide to turn them into ADRs as well.
+To me, if it feels like we have a lot of why information or product decisions in a comment, that's a sign that our workflow is not working correctly and that should be flagged in the PR.
+And then we should pretty aggressively remove those comments.
+With that, I think we're ready to build.
+Okay, let's ping it off.
+And actually, I am going to interrupt it.
+Sorry, which is that there is a little line above this saying that one thing's come up since the retro.
+A scan found that 24 routes import a module also import DB and drizzle ORM.
+In other words, it seems like one of our automated checks would probably just have a massive exemption list from day one.
+Okay, let's ditch the automated check for route doesn't query module data and maybe put that encoding standards instead.
+Okay, it's rolling through and I can see that it has actually disobeyed me in the agents.md.
+It's saying before you edit a large file, run this script.
+If it fails, the split is part of your change.
+That's exactly what I didn't want it to add.
+So let me queue up a message here.
+In the agents.md, I don't want you to say before you edit a large file, run this script.
+That's too heavy for that particular case.
+Okay, and it's gone and modified agents.md.
+It's all pinging around all over the place.
+There we go.
+So editing a large file means splitting it in the same change.
+This is getting to be a pretty large change.
+I was debating putting it in like, you know, to spec into tickets, and but I think we'll creep under the 150 mark.
+Even so, this work is not particularly complicated and so I'm not too worried about it going into the dumb zone.
+Okay, we can see it's now installing agent browser and also caching its version of Chrome.
+That is really nice.
+The caching is important because it won't have to re-download Chrome every single time.
+It should just have it in its cache.
+That's very nice.
+It's now going ahead and committing and the hook accepted the commit and still ran pretty fast.
+That's nice.
+And so now it's PRing.
+Okay, make the reviewer fix more list.
+It's finally once and add the checks it asked for.
+Lovely stuff.
+We can see the new checks here.
+We can see the standards and docs.
+We have some evidence to each new check was tried on a throwaway file.
+Beautiful.
+It's not actually tested the new workflow changes, which makes sense because workflows only run from the main branch.
+And it's saying this is a two way door and the blast radius is only the factory .
+So for me, I'm going to merge this in.
+Beautiful, beautiful, beautiful.
+And there we have it.
+If we go back to our code here, I'm going to get checkout main.
+I'm going to get pull and the latest changes will be pulled in.
+So that is the process for how you improve your software factory over time.
+You make your runs more efficient.
+You tune it to how you want it.
+And of course, you can use the retro skill on bigger and bigger chunks.
+If you want, you don't have to just say, OK, this particular PR, you can say, look at the last 10 implement runs.
+Look at the last 20 review runs.
+And again, all of that human review is then feeding back into automated review and automated checks.
+It is the circle of life, folks.
+So nice work and I will see you in the next one.

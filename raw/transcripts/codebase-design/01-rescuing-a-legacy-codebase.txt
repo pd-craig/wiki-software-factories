@@ -1,0 +1,60 @@
+let's imagine that you have been vibe coding or you maybe have received a code base that has been vibe coded.
+The code mostly works.
+Maybe the thing has actually been deployed and people are actually using it.
+But you're a little bit scared of it.
+I consider vibe coding to mean coding without looking at the code.
+If we take Andrei Carpathi's original definition, he says there's a new kind of coding I call vibe coding where you fully give into the vibes and forget that the code even exists.
+He says I don't read the diffs anymore and it's not too bad for throwaway weekend projects.
+Well in many organizations vibe coding has become the way that they produce software.
+You embrace the exponentials you fully give into the vibes and you trust that the agent is good enough to handle it on its own.
+But in my experience working in these code bases and having produced quite a few myself, they tend to be disastrous to work in.
+The reason for this is pretty simple.
+We look to this diagram in the crash course.
+This is essentially how I view the definitions for model harness agent and the environment.
+The model and the harness working together create the agent and the agent operates within some kind of environment.
+Depending on how the harness is deployed, this might be like an online sort of relatively sterile environment or it might have access to your entire file system.
+With a coding agent, your code base is the environment your agent operates in.
+The code it sees within the code base, the data it has access to, the tests that it can run, the type checking, the automated checks.
+And so if your environment has been created without any care, that means the agent is going to have a tough time working in it.
+Early in 2026, I got really hooked on trying to improve my agent's environment and I got amazing results, especially by following the stuff in this book, which is a philosophy of software design by John Osterhout.
+He especially focuses on defining complexity in a code base.
+Essentially, a bad code base is a complex code base and complexity in a code base is anything related to the structure of a software system that makes it hard to understand and modify the system.
+In other words, a good code base is a code base that is easy to change.
+A code base that is hard to change means that when the agent makes a change in one place, it might have strange ripple effects that it can't predict in the rest of the code base.
+A good code base is predictable, easy to modify and easy to understand.
+So how do we make our code bases easy to change and easy to understand?
+So again, I'm going to steal from John here.
+We have essentially two activities when we're programming.
+We have tactical programming and strategic programming.
+Tactical programming is the short term view.
+It is the sergeant on the ground fighting the battle.
+It is making the changes that are going to fix the bug, ship the feature or get the test passing .
+In other words, tactical programming is just about typing out the code, verifying it, making sure that the thing you're building is actually functioning.
+Then strategic programming is making the code base healthy long term.
+This isn't the sergeant on the ground.
+It's the general trying to win the war, not just the battle.
+Strategic programming is all about the long term view.
+Now , when we were working with humans and not agents, you would do a little bit of a mix of this whenever you made a change.
+You would be thinking tactically about how the code you're creating is going to actually fix the thing or build the feature.
+But you were also thinking, hopefully, about the future, about the next change that you're going to make.
+Except, of course, not all developers operated that way.
+You had certain developers called tactical tornadoes, according to John.
+The tactical tornado is a prolific programmer who pumps out code far faster than others, but works in a totally tactical fashion.
+However, tactical tornadoes leave behind a wake of destruction.
+This was written in 2018, but it could have been written yesterday about how agents operate inside code bases.
+Agents are tactical tornadoes.
+They work tirelessly.
+They can produce endless, endless amounts of code, but they don't think strategically.
+An agent thinks tactically because it just sees the task in front of it, doesn't see anything more.
+It doesn't think to ask whether the code base is getting worse, because it's not really designed for that.
+If we look at leaderboards like this of the most efficient model on the deep S WE benchmark, these are not measuring strategic programming, they're measuring tactical programming.
+They're asking, did the agent complete the task?
+They're not asking, did the code base get better or worse after they completed it?
+So if we want the environment that the agent operates in to get better over time, and not worse, then someone has to take the burden of the strategic work.
+And that person is, you, you now have access to 100 tactical programmers that you can deploy at an instant, but those programmers need someone to think strategically for them.
+Otherwise, you're going to end up with a vibe coded code base.
+That is very, very difficult for your agents to operate in.
+And guess what?
+You might be there already.
+And if so, I'm going to show you how to to get out of it.
+Nice work, and I will see you in the next one.

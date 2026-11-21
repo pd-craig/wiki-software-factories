@@ -1,4 +1,4 @@
-X-TIMESTAMP-MAP=LOCAL:00:00:00.000,MPEGTS:900000 Okay, with that, I think we've got a good handle on how domain language works, how ADRs work, how to use Grille with docs to sharpen your language before you get started, and the benefits that that can have.
+Okay, with that, I think we've got a good handle on how domain language works, how ADRs work, how to use Grille with docs to sharpen your language before you get started, and the benefits that that can have.
 So let's go through a few commonly asked questions about this approach, and let's see if I can answer them.
 So the first question then is, is one glossary always enough?
 What happens when your app gets bigger and bigger?

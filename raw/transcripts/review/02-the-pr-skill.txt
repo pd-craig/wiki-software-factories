@@ -1,0 +1,79 @@
+So we're gonna start our journey looking at human review.
+And specifically, we want to improve it in two ways.
+We first want to improve the speed.
+So we want to make sure that the PR can be understood by someone reviewing it as fast as possible.
+And then we want to make sure that review time is prioritized correctly.
+In other words, not all PRs deserve the same treatment.
+Some PRs can be reviewed less than other PRs.
+And the thing I've noticed working with agents that I've sort of prayed would get better but has never really gotten better is that agents are still terrible at writing PR descriptions.
+They will write PR bodies that are just full of garbage that are really hard to review.
+And so it turns you off actually wanting to review the PR.
+And for a long time, I had no idea how to fix this.
+I just thought, well, agents are always gonna write slot plate.
+You're not gonna be able to control it.
+This was until I found this gorgeous skill called Show Me by Dex Horthy at Human Layer, who's a big inspiration for a lot of my work.
+This Show Me skill helps the user understand the current topic of conversation visually.
+It tells the agent to skip the preamble and keep Pro's brief and use visual pseudo code explainers.
+I have found these little pseudo code explainers to be outrageously useful, especially for looking at UI, looking at file responsibility.
+We have component interaction, understanding how things happen over time with mermaid diagrams.
+We have diffs for component changes, for file layout changes, for call tree or call stack changes.
+I started testing this out and I just understood the intent of the change so much faster.
+In other words, just by understanding the code faster, I was able to increase the speed of review, because even before I was looking at the code, understood why the code was being changed.
+And so I took this Show Me skill and I decided to tweak it for pull requests.
+And if you go into the project and run npm, run reset, add PR skill, we are gonna be able to see it.
+So it's very simple and it's mostly a copy of Show Me here.
+And it has a very nice little description used when writing a PR body.
+So all the skill is is just a template for writing the PR body.
+We have this summary at the top, which is essentially just the Show Me stuff, the visual indicators.
+And below the template, we have all of the stuff for the summary.
+We have the sections.
+Everything here is just copied verbatim from the Show Me skill.
+And so this summary at the top is essentially about getting the why of the PR as fast as possible.
+But then speed has another component as well, which is sure you want to understand why the change is being made, but you also want to make sure that the right change has been done.
+In other words, you want the agent to show you as much evidence, as much hard evidence as possible, so that you feel that you don't have to go down and clone it yourself and actually pull it down locally, poke around and test it out.
+And so the next section in the PR body is this evidence here, where we have the before evidence, so a failure, and then after we have a success.
+We need the before so that the agent can prove that what was happening before was actually broken.
+This is essential for bug fixes, for new features, and it just gives the agent an extra hurdle that it's got across and proves to you that the thing is working.
+And there is, of course, a section inside the skill to describe what good evidence looks like.
+So the evidence here, the concrete evidence that the change works, show before and after screenshots are STA when the environment is set up for it and the change is visual, and execution-based evidence is ATA.
+In other words, it's got to run the code to get the console output, to get test results, and it shows the exact test that now fails and passes.
+This evidence, again, helps you review more speedily because you can just have more confidence in the code.
+And you can know at a basic level that the change is doing what it's supposed to.
+But what about this priority section?
+How do we prioritize the right PRs to review?
+Now, even talking about review priority might end up feeling quite controversial, the idea that we need to review some PRs and maybe not review every PR.
+And before we talk about that properly, I want to frame it for you and use the framing that the skill does.
+Inside the PR body, we have a merge danger section.
+And this is a door and a blast radius.
+This door idea is not original to me.
+It actually comes from AWS, I think.
+And it basically says that every PR is either a one-way door or a two-way door.
+Now, a two-way door is a door that you can walk through and then walk back through if you need to.
+In other words, you can merge the PR and then you can unmerge the PR.
+You can always walk back through if you need to.
+But a one-way door is a door that only goes one way.
+You walk through that door and something will happen as a result of that.
+It might be data loss, it might incur some cost, or it might have a security implication.
+A one-way door could even be something like, okay, this goes and sends an email to 50,000 people, let's say.
+Or it could be a breaking change in a public library.
+And so, of course, one-way doors need to be reviewed much more closely than two-way doors.
+The other thing we add into this merge danger section is what is the blast radius of this change.
+In other words, if something goes wrong, what are the potential ramifications?
+Now, this is different from two-way door to one-way door, right?
+You can have a two-way door that if it goes wrong, it could be bad, but you can easily walk it back.
+But a one-way door that has a massive blast radius, you better believe that I'm gonna review that PR very closely.
+And so both of these concepts together give you the priority that you have to put on this PR.
+And the funny thing about this is that this will differ not only depending on what the change is, but also what the project is.
+If your project is personal software, then most of your changes, probably 95% are gonna be two-way doors, right?
+If you don't have that many users yet, you can change loads of stuff.
+But if your project is, let's say, in the medical sector or in the finance sector and has massive security implications, then a lot of your changes are going to be one-way doors.
+But the truth is that not all of them will be.
+You still will be able to prioritize certain PRs over others.
+And looking closely at the blast radius and the door of the change will mean that you can prioritize certain PRs more than others.
+And you might even say that two-way doors with a small blast radius, they don't even need human review.
+You can just review them on main.
+But of course, if we wanna skip human review, we need to make sure our automated checks and our automated review are really solid first.
+But don't worry, we'll get there.
+What I want you to do for now is to go to the bottom of this page, take the quizzes and make sure that these concepts are absolutely hammered in your head before we continue.
+Because we're gonna feel this for ourselves and try out PR on a real pull request.
+Nice work, and I will see you in the next one.

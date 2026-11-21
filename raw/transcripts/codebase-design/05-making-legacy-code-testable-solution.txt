@@ -1,0 +1,68 @@
+Okay, let's put together a prompt here.
+In the instructor analytics route, there is a loader that is very difficult to test, and I want to test the wazoo out of it.
+To do that, we're gonna need to insert some seams into there because currently all the logic is in line in the loader.
+Run the design of the interface by me before you continue.
+Okay, let's run that.
+Test the wazoo out of it.
+I think it's test it out the wazoo, but hopefully the agent will understand me.
+Okay, it's gone through and read the loader and it's proposed an interface.
+The current loader is about 290 lines and about 600 more lines have helped us sit above it.
+Three things stop it from being tested.
+It uses the global database and it reads the clock in three places.
+So it's proposing a new module here, instructoranalyticserver.ts with a single exported function.
+This is kind of like what we proposed earlier, right?
+It's got the database, got the viewer, got the params and it's got the what now is.
+That means that the loader would shrink to literally about four lines here where we require it to be an instructor or an admin and then we pass in get instructor analytics.
+It's telling us what the function promises callers and then it talks through some of the implementation decisions that are present already that it would continue to uphold.
+So then it's asking me to confirm some choices.
+It's saying it wants to take in a raw URL search params object not already past values.
+It's saying it wants to do that because it makes the security rules like instructor pinning the course ownership check part of what the tests can reach.
+This is fantastic.
+It's trying to take in more functionality, hide more secrets, pull in more implementation so the module can be deeper.
+I love it.
+It then also saying we should have a single function, not one per panel.
+In my book, that is correct.
+If we have multiple functions, then that's less locality.
+All of those functions are going to be spread in different places.
+It's saying we shouldn't fake the database and that's correct.
+We've already gotten in memory database used elsewhere.
+So we're just going to continue to use that.
+And it looks like there's some duplication.
+It wants to remove as well as well as pulling down the new date setup or the date injection into another module, which is again, fine by me.
+This looks like a dream.
+Nice work.
+Go ahead and make the changes running the tests as you do.
+I don't know why I feel the need to compliment my agents, but I do, you know, it's nice to be nice.
+So I'm going to let it cook for a minute.
+Just do its work.
+And hopefully I'm going to come back to green tests and some nicer looking code.
+So we can see some progress has been made here, which is the loader is now exactly as it said it was going to be.
+And the file is now instead of 2000 lines.
+It's now only, well, it's still pretty big, 1000 lines.
+But all of those 1000 lines appear to be essentially just JSX.
+So all of it is front end stuff and almost none of it is backend stuff because the backend stuff has moved into get instructor analytics.
+This is now our deep module with all of the logic that was previously in the loader now unchanged, moved to a different function.
+And crucially, it is now testable.
+So we have a new test file right next to it with a bunch of tests.
+We can see it's added a bunch of test fixtures up the fixtures up the top here.
+And it's ceding some base data up the top here, which is kind of like a standard test setup.
+We have the instructor, we have a course, we have another instructor, and we have an admin and another course.
+So then zooming down, we can see that analytics here, it's basically given us a function and we can run it as an instructor or run it as an admin.
+Then each of these tests essentially exercise a little bit of the behavior.
+And we can see how short these tests are because our test setup is so good.
+And because our module is easy to test, we can add a user called SAM student, they buy a course, and they pay 1000, it looks like, amount paid number, cool.
+And then they buy another course and say 5000.
+And this test says that it pins an instructor to their own figures, whatever the URL says.
+So even if we try to access it with the other instructor, we are only going to see the instructor that we're logged in as to be 1000.
+So we're only going to see the 1000 figure, not the 5000 figure that came from the other instructor.
+Now the agent has been pretty nice in actually verifying its own work.
+So it said that it noticed that the tests were all passing.
+And so it put 12 deliberate bugs into the module one at a time.
+10 were caught straight away, two got through and it added a test for each.
+So these tests are really clean to write.
+They are actually exercising a huge chunk of real code.
+And so I have a lot of confidence in them.
+This means that future updates in instructor analytics.tsx, inside this big old function here, they're going to be pretty easy to write, because we've got great test coverage inside a deep module.
+So this to me feels like a big win.
+We are one step closer towards a nice healthy code base.
+Nice work, and I'll see you in the next one.

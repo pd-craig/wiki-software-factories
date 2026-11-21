@@ -1,0 +1,324 @@
+What is my view on Potato or Potato, Dax and others calling Software Factory as basically just a marketing term?
+And I think I may have even answered in this chat actually, which is it actually prompted a tweet from me to talk about this more, which is I do think that the term software factory is kind of mostly sort of rubbish, right?
+It's sort of you know, it's a bandwagon, people are using it to get you hyped and like it sounds fancier than it really is.
+Because software factory sounds like we are trying to build an automation that sort of does everything for us.
+And it sounds like we're sort of building a thing or like an app, but it's really just a bunch of loops that are kind of attached to the stuff you're already doing with your agents.
+So I do think though that I like the term because or I like having a word there I don't know if I like this term in particular because it is referring to a real change.
+So most teams earlier this year like when we first started getting used to agents were using agents to work on the product and most people still are doing this but most state-of-the-art teams have kind of moved on from that.
+They're now building automations to help agents work on the product for them.
+In other words, they're building loops, they're building workflows, they're building tasks if you've got to that software factory bit yet.
+And they've essentially moved up a layer.
+They're now thinking about the thing that builds the product.
+And for me, the thing that they're building needs a word, right?
+We need some domain language for that.
+And Software Factory is a fine term for that.
+So I do think there's a gap there that needs a word.
+We can't just call it the thing or The loops or the workflows.
+Like everyone went nuts when Peter Steinberger talked about loops and loop engineering, and no one really knew what it meant.
+Whereas Software Factory, I guess no one still knows what it means, but I suppose to me it's a little bit clearer.
+I have written a definition inside aicodingdictionary.com.
+If you're not seeing this site, by the way, this is very cool.
+It's sort of integrated with the course actually, too.
+So a system of work where agent sessions are started by triggers, an issue being created, a schedule, a CI failure, another session finishing, rather than a human so that more work runs or more work runs AFK.
+So that's sort of my definition for what Software Factory is.
+But is it marketing?
+Yes.
+Is it still useful?
+Yes.
+When coding agents have classitis and review agents make it worse, I actually had to look up classitis.
+Just can't remember that bit of philosophy of software design for some reason.
+And classitis basically means when you're Coding agent just produces tons of small classes, right?
+Tons of tiny functions, lots of little bits of stuff.
+And essentially what it's saying here is there's something I'm seeing in my application that I don't like.
+How do I stop it from happening?
+And essentially, there's three things here.
+First of all, you can use automated checks to lint the thing that you don't like.
+That's the best way of doing it.
+Number two is you can use automated review.
+So you can use review agents.
+If you're seeing something that the review agent is doing wrong, then run a retro on the review agent or run a retro on the whole process to see if you can figure this out.
+And then third, you want to make sure that you're caring about the right things.
+Because sure, if the agent has classitis, has this desire to split things into lots of tiny classes, that might be annoying for you to read, but you need to kind of look at how the agent is performing and whether the agent is doing a good job and what your defect rate is.
+I think one thing that I might like think about or maybe make content on in the future is how do you actually measure whether an agent is doing a good job or a bad job?
+And that's really, really hard, but one way to reasonably do it is to measure the number of bugs that are being produced and try to track those bugs back to certain changes to certain agent sessions.
+So you kind of want to make sure you're caring about the right things.
+But if you do think that Classitis is a bad thing, which I'm not necessarily sure it is, then you can lint it or you can use automated review.
+How do you start a glossary in an existing code base?
+The codebase already exists, but I didn't create a glossary from the beginning.
+What now?
+I would say the course is an excellent answer for this.
+That's exactly what we do in the course.
+We go into a code base that doesn't have a glossary and we add a glossary.
+And you do that by basically working outwards from the feature that you're currently working on.
+In other words, you go, okay, I've got my feature.
+And I need to work outwards from here, and I need to fill in the domain language around it.
+So, if you're working on billing, let's say, then you get all of the billing stuff sorted first.
+You figure out what a user is, because probably the user is going to be connected to billing, or maybe the organization, and you work outwards from there.
+And so, your glossary should grow as you work on the code base.
+How practical is it to follow the cohort using multiple agent harnesses due to accompanying AI credit restrictions?
+I'd like you to switch between them.
+How harness-agnostic are the workflows we're learning?
+Very harness-agnostic.
+So, skills are basically everything's in skills or agents.md.
+I really dislike teaching people let hooks or things like this that are kind of harness-specific.
+So, the goal with a lot of my teaching is to make sure it works across multiple harnesses.
+The same is true for Sandcastle, because with Sandcastle, you can use different harnesses.
+And so, you can just sort of plug in different harnesses into this setup, and it should just work.
+I have this kind of fear, especially when I'm teaching, of teaching anything that feels too vendor-locky, right?
+You know, the reason I chose GitHub Actions for the course is because everyone's got a GitHub Actions account.
+You know, like everyone knows these tools already or, you know, they should know them.
+And so, you know, multiple coding harnesses, it should just work.
+How do you catch up with the agent outcome post-implementation when the amount of PRs are just overwhelming?
+Do you rely on the spec being good enough and respected by the agent?
+So this is a different question if you're working solo versus if you're working in a team, right?
+Because if you're working solo, you are the one doing all of the grilling.
+You're the one inputting all of the information into the system that is then creating the work.
+And in a team, that's more than just you, right?
+That's lots of people putting inputs into the system and the amount you need to keep up with can be massively overwhelming.
+So I think this is not a solved problem.
+I think one way to do it is to look at the PR bodies that are coming through and so just sort of see the problem and solution that were being and the sort of diffs that are being created.
+That's really useful.
+But I also think that alignment needs to happen earlier in the process as well, which is why on a few office hours I've talked about collaborative grilling sessions.
+Grilling like with your team means that you're aligning earlier in the process, like before you've seen any code, which is good.
+It's really good to grill at that point.
+And that doesn't mean necessarily working like on a phone call, you all grilling together.
+It could be that you're on Slack grilling an agent in Slack and talking to it there.
+That is something that I think is massively underused and Anthropic talk about that all the time as that's the primary way they build software.
+So I think you've essentially got two spots.
+I think the grilling and then the review.
+That's it.
+Because all the rest of it is kind of being handled by agents now.
+I don't think the spec is the right thing because the spec is really a document for the agent, not the human.
+How do you protect API keys and secrets?
+.inv can be read by agents and therefore accidentally exposed via prompt injection.
+What tool am I using to safeguard keys?
+I'm basically not.
+I probably should, but I'm just sort of a little bit lazy about this.
+It doesn't really cost me much if my keys get exposed because they don't really protect any sensitive data.
+I think there's one tool called Varlock that people are kind of, you know, pretty happy with.
+And so you may want to investigate this.
+This is definitely a problem that lots of people are investing time into.
+How do you decide on which code to review yourself?
+You have to read the code to suggest on improvements that can go in the coding standards MD.
+How do you decide how much and what code to review?
+So I talk about this in the human review section.
+And I think that humans should be reviewing every one-way door PR.
+That means every PR where you cannot revert the PR, cannot pull it back in.
+Now, the reason for that is because.
+You know, every one-way door with a large blast radius, that is a risky PR that's going in.
+You know, that might do something to some data that you would find it hard to pull back.
+And I think a lot of our jobs as developers is going to be about de-risking the stuff that AI is putting out there.
+In other words, turning one-way door PRs into two-way doors PRs.
+Now, beyond that, though, you want to be dipping in the code and are kind of like in a pretty solid tempo.
+So you still need to be connected to the code.
+That means you're kind of sampling PRs as they go out.
+You might review one in 10 PRs, or the agent might have some rubric that says, okay, on this PR, you know, no one's reviewed this part of the code for a while.
+Let's dive in here.
+Or it will assign you to review it instead of merge it itself.
+So for me, that seems like the right way of thinking about it.
+Instead of blocking, like you being the blocker to things going out, instead you are just watching things go out and sampling and reading the stuff that pops out to you.
+So that's how you stay connected to the code.
+That's how you suggest strategic improvements to the code that can increase your code health.
+What guardrails go on a brand new repo before Retro has anything to learn from?
+So I think that we all, as developers, should be building up a like because we've all got the stacks that we like using on a brand new repo.
+Because a brand new repo is not really brand new because the person making it is not brand new, right?
+You bring your own ideas of the stack that you like to use and the guardrails.
+And while you're planning, and probably the first thing you do in the repo, like before you, you know, you decide on a stack, you maybe wayfind your way to the right tools and stuff you're using.
+And then once you get there, you go.
+Right.
+How do I, before we add any code, crank up all of the automated checks?
+How do we make sure that this thing is as locked down as possible?
+And agents are really good at finding the strictest lint rules that can possibly go into it.
+And so, for instance, I love, love using Effect.
+Effect is an incredible system.
+It's essentially a tool for like creating better TypeScript applications and especially better backend TypeScript applications.
+And what Effect has is an extremely strict set of linting rules and an extremely strict API and kind of set of tools.
+And so it's very hard for agents to screw up when they use Effect.
+So essentially, you want to be building up this stuff over time, building up your knowledge about what good guardrails look like.
+And from there, you're able to work on new repos with more confidence.
+How should a solo developer start a SaaS from scratch with a software factory?
+This feels like a lot for one person to handle, especially in the early stages before the product gets traction or generates revenue.
+So for me, I'm a bad person to give advice on this because I've never, ever, ever wanted to start a SaaS.
+I've always wanted to have a reasonable work-life balance.
+My current job allows me total flexibility on that.
+And what I'd say, I mean, maybe SaaS is like...
+not the right definition here because what we're talking about is how do I build something from scratch?
+How do I find an audience?
+How do I test things out?
+And I can give advice there.
+So what you essentially want to do is find a community that needs something and then build that thing.
+And building that thing might be just building a prototype, building something that is useful in a tiny way and then expanding that out.
+So, you know, there are all sorts of communities out there that or like that are underserved by various tooling and they need a better um you know something better and so it's about finding that audience about actually talking to them and understanding them listening to their domain language how they speak about things the way that they understand them and then building something that's intuitive for them to use you're not building a general tool you're building a very specific tool and from there you start actually going out and giving it to them and testing it with them and working with them.
+You've got to think of yourself as kind of a community servant, really.
+From that point, you know, and that means you're not really a solo developer.
+You know, you're inviting them to be a part of the journey and be a part of the team.
+So a solo developer working solo that never speaks to another human will never make a good product.
+You've got to get out there.
+And, you know, once you've got that, you can start establishing that as domain language.
+You can start sort of building, using Wayfinder essentially to start working your way there.
+Can there be more discussion on how to set up a private self-hosted software factory?
+Running open models on our own hardware or a dedicated sovereign cloud environment?
+I would say it's not my area of expertise, right?
+I don't know much about setting up dedicated cloud or sovereign cloud environments, but this is a service that lots of people operate in.
+And so if you say that to your software factory grilling, then it will find you ways of handling that.
+You know, you have your own constraints in your business or in your life, what you want to do with your data.
+And, you know, you can just pump that into the system that I've put together, hopefully.
+And hopefully you'll get a spec out at the end of it that you're then happy with.
+What is the balance between allowing your agent to have control versus it asking for permission?
+So after I've established a process and I know I'm happy with it, I'd like the agent to run autonomously, but only come to me for things it can't handle on its own.
+So when we get to the software factory point, when you're running things AFK, as opposed to HITL, human in the loop.
+You really want to optimize your setup for having the agent just do the thing autonomously.
+I think there's this idea that, okay, I'm going to run my agent in a remote server.
+It can ping me requests if it needs to.
+And that to me is not something I want, really.
+I don't think that's the right thing to optimize for.
+Because if you give the agent that option, then it's going to do that quite a lot.
+You probably want, when you're running agents in remote servers, like we're doing for our factory, the thing you most want is just to get the thing out of it again, because that means you can just stay out of the loop completely and just let the thing work.
+So I think what you need to do is climb the trust ladder a bit more to have more trust in your agent's outputs.
+And what that means is applying the brakes is using automated checks, automated review.
+and you know doing the human review once it's finished the process so the right way to establish trust especially in a remote agent is to make sure it's sandboxed is to make sure it is locked in so it cannot do the things that you are prevent you are wanting to prevent it doing that means you give it a really scoped down github token so it can only push things or maybe it's um in that sandbox it's really really scoped down it can only do certain stuff and then a deterministic process afterwards takes the stuff it's produced and then pushes there are ways to just lock the agent down totally so i think that's the way to do it lock the agent down make sure it's not pinging you because i don't think that's optimal how do you manage the test buildup yeah ai agents keep adding tests and i've lost track of what they actually check i've stopped reviewing them when i ask agents to clean them up it's already too message messy to manage how do you keep control over agent written tests so There is a skill by Peter Steinberger, author of OpenClaw, called Test Audit.
+And it essentially just reviews, sweeps over your test suite, and tries to kill stuff that's not relevant anymore.
+This is a really nice skill.
+I've used it a couple of times, actually, just in my own repos.
+And it does a really good job of just killing the bad tests.
+So this is something you may want to run on a certain cadence once a week, let's say, just to make that not a problem anymore.
+So this is the kind of thing, if you imagine like a software, like a code base over time, it just sort of gets worse in certain ways, right?
+Like it will, if you imagine it like a set of like a set of test tubes filling up with fluid, right?
+Like, you know, it will, like maybe your CI will get worse and worse and worse and get slower and slower, and you'll need to get an agent to come in and sort of shrink it, right?
+Maybe the tests will just get more and more irrelevant and you'll need to get an agent to come in and shrink it.
+So a lot of this, a lot of software factory stuff is just running these kind of checkups on a loop to make sure that your agent stays chilled out, right?
+And that your code base stays within healthy limits.
+And so this is just one of the things you can do.
+How do I keep the market on files such as ADRs growing indefinitely out of control?
+The course answers this.
+So there's literally a lesson about pruning the ADRs.
+How can a newbie develop architectural foresight while orchestrating agents?
+I've been wrestling with this question for a while.
+Number one thing I was hoping to get your perspective on during the course.
+Well, here we go.
+Where does architectural foresight fit into this workflow?
+Is this something that Wayfrind is meant to address?
+So I talk about this in the course.
+There are really two types of activities when you're developing software, which is tactical programming and strategic programming.
+Tactical is the...
+on the ground day-to-day stuff strategic programming is the long-term view so this architectural foresight i would call this strategic programming and how do you develop that instinct well i think the way you develop it is by making mistakes by having control over a thing and then watching that thing grow and seeing the issues with it and being responsible for those issues over a period of time That's how I learned this stuff and that's how I think everyone kind of learns this stuff.
+We used to, when we worked with junior developers, we used to put them on this treadmill where they would only do tactical stuff.
+You know, they write the code, write the code.
+And then we would start trusting them with the strategic stuff.
+Because they had the grounding, they understood how to write the code.
+AI has eaten all the tactical stuff.
+It's gone.
+There's no reason to put anyone on tactical work now, just literally like typing out code.
+It's there's no point.
+What you need is to help people develop their strategic skills to develop this architectural foresight.
+And that really is just like I've been down that road before.
+It's just experience.
+And when you develop that experience, you know, it's mostly through things screwing up, through there being a bug that you needed to fix.
+So I have a sort of, I won't describe the bug that I caused, but it was a bad one.
+This was in my first ever job.
+And it led to some emotional distress for a customer, right?
+It's a bad bug.
+And the mistake I made was a time zone issue.
+I won't describe sort of like the bug that it caused because it's quite complicated.
+But every time now I'm working with time zones, I triple, quadruple check because I know what can go wrong.
+I know what the stakes are.
+And it's only through having those experiences, I think, that you start developing these instincts.
+Now, having the words and having the knowledge of what you need to think about is important, but developing the wisdom of how to apply that only comes with experience.
+And although it can, I think, come with talking to people who have had that experience too.
+That's why I love this cohort setup because we're able to share this wisdom together.
+So if you don't feel, and by the way, when I talk about having experience over a unit, like or responsibility of a unit of a part of a business, you need to make sure that part of the business has users, right?
+You need to have some users that you're building the thing for.
+You can't develop architectural foresight on personal software because you're too forgiving over your own software.
+So you need control over some kind of internal tool, something that serves other people, who will report bugs to you and you can get into a feedback loop.
+So once you've got all those things, you will start to develop experience.
+You will read the good books, hopefully, that I've been waving at you.
+You will take courses like this and you will develop it over time.
+And honestly, because of the pace that AI moves, you will develop it pretty quickly because it used to be that code took a long time to write.
+It doesn't anymore.
+You can get into that strategic feedback loop a lot faster than you used to.
+And so there's no cheat code here.
+It's just read the books, take responsibility, and learn from your mistakes.
+Software Factory is data engineering.
+As one of the Toms in our business, how can we apply the Software Factory approach to data and more specifically data engineering development?
+In data engineering, a lot of what matters lives in the data as well as the code.
+How do we give access quick agents quick access to data so they have a holistic picture?
+So I'm not a data engineer.
+I've never actually worked with any data engineers, I don't think.
+So I'm struggling to...
+like know how to apply it.
+I think the basic principles of like data sources is something that we cover in the course.
+If your agent has access to a good set of data sources, then it's going to perform better.
+And I mean, agents are really good, really, really good at spooling through data, understanding patterns and finding things.
+And so I don't know in particular what kind of automations you would need because I'm not very familiar with data engineering as a concept.
+But so yeah, I'd like to hear some more feedback maybe when you get to the end of the course on exactly what you found useful.
+Is there ever a reason to use a model other than Opus 5.5?
+I currently only use Opus 5.5 on medium effort.
+Is there ever a reason to go to Sonnet or to change the efforts?
+How do I measure if a change in efforts or model was beneficial?
+I do think there are workflows that you can take off Opus.
+And usually what you want to do is you want to take them down.
+Opus 5.5 on medium effort on Claw Code is exactly what I use too.
+So this might have been written by me.
+Like some workflows, like, for instance, updating my wiki.
+I don't use Opus for that.
+Sonnet is perfectly fast, perfectly capable enough, and it's an order of magnitude cheaper.
+You measure how the change in model or effort was beneficial by you can do A-B testing.
+So if we imagine we have like a loop like improved code-based architecture, you can run two runs at the same time where you might have Opus on one side and then you might have Sonnet on the other.
+And then you pass them to a judge.
+And if the judge goes, oh yeah, Opus's is much better, then you stick with Opus's.
+Whereas over time, you might notice, okay, maybe the Sonnets are actually just as good as Opus, then we just stick to Sonnet instead.
+So I think A-B testing is a very underused technique in this field.
+How do you modify an already created spec and tasks?
+I think the course answers this.
+So let's say you have a spec that you've created and you create the tickets and you go boom, boom, boom, boom, boom, boom, boom.
+Okay, got all my tickets, got my spec.
+What happens if you're on ticket three out of eight and you realize, oh, this isn't good.
+Actually, we need to revert.
+Well, what you do is you keep the code the way it is, unless it's really bad, right?
+My usual way of doing it was I would keep the code, then I would go delete all the tickets and go back to the spec and do a grilling session, modify the spec, figure out how we need to change the destination and go somewhere different.
+And then I would recreate all the tickets from that point, from the point where the code is.
+And that could be like revert all the previous code and then just go again.
+And then you go from there.
+So that's it.
+You can think of the spec as like, that's the destination.
+And then the tickets are the journey.
+And if you change the destination, then you can just delete the journey, right?
+You don't need to like worry about turning left or right at this junction.
+Like if you're going somewhere totally different.
+So that's the process.
+You delete the tickets, modify the spec, recreate the tickets.
+How do you manage agent and human docs?
+And this is probably last or second to last question.
+I'd love to hear your opinion on how to handle the one, on the one hand side, the docs with ADRs and glossary that the agent needs, and on the other hand, the docs that the human needs to understand the code base.
+What I currently do, docs folders, agents, and humans.
+I would say try to get away with not having docs, as long as not having human-facing docs as long as you can.
+This is specifically for a code base that's like what most code bases look like, which are applications.
+Because as soon as you have docs, then you have the overhead of needing to make sure the docs are up to date.
+And if the docs are not being particularly used by humans, then it's not really that useful, and you're going to burn a ton of tokens just keeping those docs up to date.
+So what you might like instead are what I call just-in-time docs, where you ask the agent, how does this work?
+And the agent navigates the code base and looks it up for you and looks at the code, in other words.
+So it generates some docs for you based on the code and based on your specific request.
+This can be made a lot easier when you've got some agent-facing docs, when you've got the glossary, when you've got the ADRs.
+And often, just the ADRs, the glossary, and the code itself, that's more than enough to actually get a really solid idea of what the app is doing.
+And once you've got that idea, then it's in your head.
+You don't need to generate those docs again.
+But for whatever reason, if you need to handle human docs, then essentially have an automation that keeps them up to date, that makes sure there's no discrepancies.
+Make sure that you're running that maybe once a day or once every 10 commits or so.
+Let's see.
+I think I've answered this whole question.
+And you keep them in separate places or you keep them in the same place.
+It doesn't particularly matter.
+How do you see code review with software factories and what is the human role in it?
+So I think the ideal, I talk about this in the course.
+The ideal setup for human review is you want it to be fast.
+You want it to be prioritized well, in other words, focused on the stuff that actually matters.
+And you want as little of it as possible, as you can get away with, because human review is the most costly version of review, right?
+You've got automated checks that just use CPU cycles, automated review that uses tokens, and then human review, which uses human brains, right?
+And time.
+Now, human review is useful for more than just code quality.
+It's also useful for knowledge sharing, right?
+It's an important way, like hopefully you're aligning before the work starts.
+And then it's also about aligning after the work starts too, like sharing how something was created.
+And so I think that human review should stick around.
+If you're never doing human review, especially on like PRs that are one-way doors, that's pretty scary.
+And you also need to make sure that the human is like sampling the code, looking at it in order so that they can direct the software factory better.

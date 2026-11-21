@@ -1,0 +1,37 @@
+So we've looked a little bit at human review, but now let's take a look at automated review.
+In my opinion, most teams are not doing enough automated review.
+And automated review is an amazing, very token efficient way to save human's time.
+The theory here is that as work progresses from automated checks into automated review, and then finally into human review, the quality increases at each stage.
+And by the time you end up at human review, you want the code to be as good as it can possibly be.
+In other words, you don't want to waste human effort reviewing crap code.
+And you may be wondering why bother doing automated review.
+Can't we just get the implementer to do its work right first time?
+Well, I've talked about this a bit in the crash course, but I'll just revisit it here.
+Implementer has a lot of jobs to do.
+So the agent that's doing the actual work implementing, it needs to explore the code base, it needs to implement, and then it needs to debug.
+And as if you then just clear the context and do a code review on the diff that 's been produced, the code review agent doesn't need to find the diff.
+It doesn't need to explore it.
+It's already right there in the right part of the code base.
+It doesn't have any files.
+It really needs to change.
+And you can really load up the code review with a lot of instructions and a lot of, okay, we need to tweak this, need to do this, find these patterns and remove them all report on them.
+And it's worth saying too that the way that this usually happens is you will be running a session with implement here, and then you call code review from within implement and code review runs its code review in a subagent.
+So in other words, it gets a fresh context window right then and there.
+And how do you load up this code review agent?
+Well, if we look inside the code review skill, we can see that the standards set up.
+So the standard sources, it looks inside coding standards.md.
+In other words, anything that we want to be identified in the automated review step, we can put inside coding standards.md and the code review skill will find it.
+And in fact, at this point in the repo, we've already got some coding standards actually written here.
+Do not write any and do not write exclamation here to stop it cheating on Type Script, fail with a throne response, not a return value, and pass untrusted input with a schema.
+All very sensible, all things the model would probably do on a good day anyway, but automated review is an extra line of defense to make sure it does it.
+Now a lot of people would tend to put these coding standards inside agents.md.
+In other words, they would be picked up by every agent who ran inside the code base.
+But honestly, I really don't mind hiding these code standards from the implementer agent, or at least not pushing them to the implementer agent.
+That means the implementer agent is free to produce kind of a rough draft.
+And then the code review, because of all the extra stuff inside coding standards.md, it can then come and polish it up.
+Or in other words, implement is kind of just there to make it work, and then code review is there to make it good.
+So hopefully you understand a bit more now about why I like splitting up implement and code review.
+And also the different ways that you can influence their behavior and especially improve your automated review over time.
+In the next lesson, we're going to try out code review to see if we can improve this PR.
+Nice work.
+And I will see you in the next one.

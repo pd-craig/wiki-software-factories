@@ -1,0 +1,53 @@
+OK, I'm going to grab number 16 here.
+I'm going to go into my agent.
+I'm going to clear out my previous session.
+And then I'm going to say Wayfinder with issue number 16.
+All right, its first question is whether we're going to commit to NOC.
+This is actually a tricky decision, and we're kind of making it at the wrong fidelity, I think.
+We'll only really know if we can commit to NOC once we've signed up for it, once we've played around with it, and once we get a real sense of what it can do, and maybe even seeing a prototype.
+So I'm going to say that to the agent now.
+I think that we can really only commit to NOC once we've seen a prototype.
+And so I'm happy to give it a go, first of all.
+But I think we should still keep our mind open and maybe change direction if NOC isn't the thing that we actually want.
+OK, heading to the next one, this one says that some of these vendors come with extra signups associated with it.
+So WebPush needs a Firebase project, because NOC sends WebPush through FCM.
+I don't really know what FCM is.
+I assume it's something to do with needing a Firebase project.
+And so OK, that's a little annoying.
+And then it also says, as far as they know, NOC, Korea, and MagicBell, all route email through a provider that you connect yourself.
+None of them sends production email on its own.
+What is basically asking is, do we sign up for them right now, or do we put them off until we know they're needed?
+For question two, I agree, let's put off any service signup until we actually know it's required.
+Next heading down to question three here is the $250 a month cliff acceptable.
+For question three, yes, I'm fine with that pricing.
+OK, that all looks OK to me.
+I always feel like whenever I'm running Wayfinder, I can feel the fog in front of me.
+I didn't know about those extra signups that were needed based on the vendor that we picked.
+That's pretty irritating and not exactly what I was imagining, but sometimes you can only figure this stuff out by talking about it by working it out.
+OK, it's now asking, what does the prototype have to prove?
+Looks like the map already has a what does the notification feed look like in cadence, but that ticket is about UI and layout, not whether the vendor fits.
+It's suggesting another smaller prototype ticket does not hold up against cadence.
+Yeah, I really like this.
+I like breaking things down into small tickets so that we can maybe even prototype both of these at the same time in different work trees.
+I agree with your recommendation for question four.
+Let's have two prototype tickets.
+In question five, it's asking, what is the fallback if knock fails?
+For question five, Korea sounds fine as a fallback.
+With question six, it says, what waits for the prototype?
+The prototype is currently blocked by signup for the notification vendor and provision dev keys.
+It's basically asking what shape is the graph going to be?
+What blocking relationship should we have there?
+And I'm fine to accept its recommendation.
+Yep, your recommendation sounds fine.
+OK, feels like a pretty short grilling session.
+And in fact, it's going ahead and just recording it on the ticket, very cool.
+All right, we've got our map now.
+We've got a new decision on there, which is pick the notification vendor.
+And we can see we now have two new tickets open, so a task ticket and then another grilling session.
+It looks like both of the prototype sessions are going to be quite close to the end, so 19 for me is a prototype session and does not hold up against cadence is 21.
+If we take a look at 21 here, we should be able to see.
+Yeah, you can see the blocked by relationship on the right here, which is signup for the notification vendor and provision the dev keys.
+So it looks like we should do that one next.
+So in this lesson, we did see something new, which is we saw the map can be extended the more you learn and the more decisions are made.
+And I hope you feel it too that we're getting more clarity on what we're actually building.
+Nice work, and I will see you in the next one.

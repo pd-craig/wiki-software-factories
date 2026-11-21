@@ -1,0 +1,318 @@
+So, what do you put in place to prevent docs going stale?
+So, readme ADR's glossary contributing.
+So, we've already covered manual pruning in the course and the previous office hours feels effective.
+But, what about running that at scale, work in a distributed system environment with 200 repos?
+So, I mean, firstly, you probably don't need 200 glossaries, right?
+So, you know, if it's a distributed environment, there's probably only a sort of certain amount of actual like terms that you're using, right?
+You're not necessarily having, you know, 200 different glossaries.
+If you are, then, you know, good luck to you.
+So, the first thing whenever I look at docs in a system that I'm analyzing is, do I need these docs, right?
+Can I just delete them wholesale or can I move them somewhere where they're more organized?
+I recently made a video about the home repo pattern, which I sort of talked about a little bit in my previous office hours.
+I would suggest putting that stuff in a home repo if you have one.
+However, I do think this is the kind of cleanup that you could run in a software factory on a schedule.
+So let's say you have it once a week, let's say, just goes into all of your ADRs, checks if any are now superseded, and just prevent, like, stops things from going stale.
+And it might make a PR directly to merge those and to fix those docs.
+It might make multiple PRs, but that would be the sort of thing that I would recommend is to automate some of this stuff.
+And it's kind of hard when your implementer agent is kind of like in the middle of things and it's not necessarily going to make the best decisions about updating the docs, updating ADRs, updating the glossary.
+It's going to, like we saw with my repo in the previous office hours, it's going to kind of fatten it out a lot.
+So you often need another session to come in every so often and clean it up.
+That could be human-driven, but it doesn't have to be.
+So managing large scope work, Wayfinder versus Chief of Staff.
+Both are ways to keep memory across multiple sessions.
+For those who don't know, Chief of Staff is something I showed off again in previous office hours.
+You can take a look at this in the course.
+It's kind of a...
+It's like an agent that you run in a single session over a long time.
+The idea of a chief of staff is you're never going to clear that session.
+You just keep compacting it.
+And it saves its context inside a local wiki and delegates its work to sub-agents.
+So both of these are a way to keep memory across many sessions over a long period of time.
+Now, I sort of came up with Chief of Staff because I was unhappy with Wayfinder in certain modes.
+So Wayfinder is amazing at finding ways, right?
+You know, when you have a complicated, foggy destination that you need to get to.
+It just feels like a cheat code because you can just find your way there.
+You know, you have an ambitious, difficult problem, then you can use Wayfinder to get there.
+But Chief of Staff, I felt like I needed something that was going to handle the more day-to-day problems with development or small features, stuff I didn't need Wayfinder for.
+And I was tired of like manually opening and managing all these grilling sessions, all these bug fixing sessions, all that stuff.
+And so Chief of Staff is really, it feels more day-to-day.
+And I'm kind of interested in whether I can integrate the ideas in Wayfinder into Chief of Staff.
+Like, this is, you know, Chief of Staff is very experimental.
+It's not taught in the course.
+I've only been running it for a couple of weeks, let's say.
+And it is interesting.
+And it's kind of an experiment.
+And it sort of feels to me like a partially failing experiment because the idea of Chief of Staff is.
+To get the agent thinking more strategically, and I've not really been able to do that.
+The agent still thinks tactically, it still sort of doesn't come up with ideas that improve the code base on its own.
+So, for me, Wayfinder is mature, it's really good, tons of people are using it, and it does what it says on the tin.
+It helps you find your way.
+Whereas, Chief of Staff is still a little bit amorphous.
+I'm still not sure I would recommend maining it full-time.
+Need your advice on writing good skills.
+So, I see they have really nice skills which are clearly written.
+What's your process to write a skill?
+How do you iteratively improve a skill?
+Well, I gave a talk on this a while ago at AI Engineer, and it turned out I was I thought I'd be able to give the talk in person, I wasn't able to, and so I did it from home.
+And I basically sort of introduced a framework which is essentially the writing for agents skill.
+If we dig out my skills repo, and we see inside writing for agents.
+How's that look there?
+Nope, that's the docs.
+What it's essentially doing is just defining a good set of ideas for how to write a skill, like context load versus cognitive load.
+It talks about information hierarchy, progressive disclosure, sprawl, when to split things, and leading words especially.
+And for me, leading words is essentially the whole game.
+This is a compact concept already living in the model's pre-training that the agent thinks while running the document.
+So repeated as a token, never as a sentence, it accumulates a distributed definition and anchors a whole region of behavior in the fewest tokens.
+So this essentially means the agent, like what it's doing is it's essentially trapping a bunch of meaning into a single word.
+And once you've found your leading words for a skill, You're kind of good to go because, like, if we look at a skill, a very simple example, like grilling, let's say, this is essentially the leading word here is design tree, right?
+And then rounds.
+So, once you have the concept of a design tree that you're sort of walking down the sort of branches of the tree and you work the tree in rounds, and the frontier is every decision whose prerequisites are already settled, once you have that, those very visual concepts, then and you've said the word interview the user relentlessly, you're kind of there in terms of your skill.
+And from there, it's just a case of just tweaking it to make it work.
+So, often I will start from this very small kernel of leading words that I'll either come to me in dreams, or I will just think of those words like as I'm prompting the agent, or I will notice that I'm using the same phrase over and over again, and the agent is picking up on it.
+And, or I will scan other people's skills and go, oh, that's a good leading word.
+I'm going to steal that.
+Or I'll read Twitter and I'll find a good leading word.
+That happens a bunch as well.
+In the wait-what skill, for instance, this concept of the talk in ASD, ASDSTE100 Simplified Technical English.
+This is a fantastic leading word.
+It's incredibly dense.
+It transmits a lot of information.
+And I got this from Twitter, right?
+So that's, I think, a good process.
+Essentially, start small and then only add stuff as you need to and then keep crunching it, keep it small.
+Do design patterns still matter?
+And if yes, how to enforce agents?
+I've noticed both Codex and Claude that when I've used GrillMe with Docs for a complex feature, oh, this is a long one.
+It's a long one.
+Violate things like solid and other patterns.
+Strategy pattern.
+So, I mean.
+The answer is yes here.
+And I think design patterns is the wrong phrase.
+I think we should use the word code quality, right?
+Does high-quality code still matter?
+Design patterns in particular are very useful because if you have a pattern that you know about and you know is well known in the industry, you can use that as a leading word, right?
+You can say, okay, we're going to use the singleton pattern or something, I don't know, or singleton anti-pattern.
+And that means that you can just hook into those patterns very easily.
+Code quality, at least my thesis is code quality matters a huge amount.
+And then the question becomes, how do you enforce them?
+So for me, enforcement comes in sort of a couple of ways.
+First, you've got automated checks and automated review, right?
+You put this stuff in coding standards.
+So you say, okay, whenever we have a reviewer look at the code, it's going to make sure that we're using these well-known design patterns.
+It also comes in in code-based design.
+If you have sort of abstractions and structures in your code that lead it towards good patterns, then it's probably going to use those.
+And you can also make sure it uses those good patterns by adding lint rules, by deterministically enforcing it on top of that.
+And so I would say absolutely code quality still matters and you enforce it with the stuff you learn in this course.
+How do you bake security and monitoring into the grill with docs to spec implement flow?
+Threat modeling and observability only make it into a spec if I think to raise them during grilling and nothing downstream checks for them either.
+So I've been debating for a while adding like this sort of grill.md file, which would essentially customize what the agent thinks about during grilling and what the agent considers as important to grill about.
+In other words, you could put stuff in there like, my domain is very security conscious, and so we need to make sure every feature we grill on, we think about the security implications.
+From there, and you could sort of mock that up yourself by literally just going into where's my code base?
+By going into agents.md and where is it?
+agents.md.
+No, it's claw.md in this file.
+Agents.md and just saying, oh, God, that's a horrible, huge chunk of stuff in my claw.md.
+Just say grilling, and then when grilling, always consider security if we're grilling about security-sensitive surface.
+So, I mean, that's a very simple instruction.
+It doesn't leak too much.
+You could just edit the skill to sort of say that as well.
+And from there, you then need to make sure that the code review also does a security check.
+Now, one thing you could do for that is that Code Review currently, it only checks on two axes.
+So it checks on the spec axis and it checks on a standards axis here, right?
+What you could add is you could add a third one.
+You could add a security axis, right?
+Security.
+You get the idea.
+So that's, you could just have a third sub-agent spin up and just have it handle all of this security stuff for you as well.
+So that's something I definitely think you should do if you're in a security conscious environment.
+Once you've grilled about it, in other words, once you've got it at the start of the process and once you've got it at the end of the process, then the to spec and the implement stuff should just follow along.
+Will we cover token economics using choosing the right model for each part of the factory?
+One thing that I nearly covered in the course, but I didn't quite, is the idea that when you have a factory, you can A-B test your factory really easily, which is if you have any task, Let's say pull this open here.
+Let's say you have a task like improve codebase architecture.
+Sorry for the red.
+Now, imagine you're running this in your software factory and you're running it like once a week or something.
+And then you can essentially, instead of just running one of them, you can run two of them.
+And then you can get some kind of agent to essentially choose the best one and then present it to you.
+So you have one agent sort of doing this.
+Don't know why this is so thick, all of these lines.
+That's about right.
+So you have essentially A is here and then B is down here.
+And then you have like a classifier or some kind of a judge here that chooses the best one.
+And What you do is you then choose the best one and you save that data in and only the best one is presented to the user.
+And so this obviously means that you burn a bunch of tokens doing it this way because you're doing twice the amount of work, but it means that you can effectively build up a data set of which output is better or whether they're about the same.
+That means that in the A version you could test Opus and in the B version you could test Sonnet.
+And then over time you just get a sense for which one is good enough based on this LLM judge.
+Or you present them both to a human and you get the human to choose which one and that goes into a data set.
+So very simple actually to do this kind of test.
+And I wouldn't call this an eval necessarily.
+I suppose it's sort of an eval, but it's an eval on a data set that's evolving and it's a data set that's perfect for your code base and like perfectly matched up to the work you're doing because it is the work that you're doing.
+So hopefully that gives you some ideas.
+My boss asked me, why do we still need developers with agentic coding?
+I was caught off guard, only gave a partial answer.
+I had some more ideas on what I could have added to my response, but I was wondering how you might respond to this kind of question.
+Seems agents need humans to have some awareness of the code base, however, I'm worried that this answer won't be true for a lot longer.
+There are many aspects of software dev beyond coding, and I'm wondering which of those skills would be the strongest arguments for this question and can't easily be rebutted with AI can do that too.
+Okay, so the first thing to say is that we're talking about software factories.
+And there's a variant of the software factory that I think your boss is kind of referencing here called a dark factory.
+And a dark factory is where, literally, a factory where you don't have to turn the lights on because it's all done by machines.
+These are real things.
+And a dark factory doesn't work with the current generation of agents.
+Just doesn't work.
+If you never look at the code base, if you never turn the lights on in the code base, you will run into trouble because the agents will produce worse and worse code and they'll get into software entropy and they won't have a way to get out of that my sort of quest over the last few months is to try to make the dark factory work and it's never really worked for me and people i respect in the industry have been trying this and they agree they also don't think the dark factory works you need someone in the loop in order to uh First of all, save the code base, so prevent the code base from getting to that terrible state.
+You need someone to think about and set up the loops and set up the factory that runs this stuff and maintain the factory and keep it running, to run retros on it, to think carefully about how to steer it, to get better, higher quality stuff out of it.
+And you also need to feed the factory.
+So you need developers who are able to be responsible for a certain part of the code base or certain feature set in the application that feed it more information, that say, okay, this bug report came in, let's do this.
+You can feed that stuff directly into the agents, but producing software is a human thing, right?
+We're producing software for humans.
+And I think that having high-quality humans in that loop gives you a competitive advantage because you can make better software than your competitors.
+Because agents will tend to just create software that solves the problem and no more, right?
+They're not...
+interested in making particularly delightful software or software that's high quality or really even tuned to humans at all.
+So you need someone to save the code base and you need someone to save the app.
+And yeah, dark factories don't work and I think they don't work for a structural reason because if an agent is creating code in the code base and like that code then goes into the prompt of the next agent.
+In other words, it's a stateful process.
+And that means the code is mutating all the time.
+And for anyone who's sort of like, I don't sort of want to make a cancer analogy here, but there's this idea that a mutation can end up inside the code base that makes the agent do something bad.
+It kind of prompt injects itself.
+And that then gets worse over time as it produces more of that and it kind of replicates.
+And you end up with this sort of...
+horrible situation where your code base itself is poisoning the agent that's working in it.
+And that's the failure mode of the Dark Factory.
+And I just don't see how a smarter model can get around that because you're still going to have some level of mutation rate, right?
+You're still going to have a defect rate.
+It's still going to give itself a stupid steering instruction one day that's just going to sit there and get worse over time.
+So I don't think the Dark Factory works.
+I'm not sure.
+We might get to a point where it works, but I don't think we're there yet.
+Is the implementation of software factories applicable to the infrastructure layer?
+Working with the infrastructure using infrastructure is code?
+Absolutely.
+Oh, yeah.
+I've worked with IAC before.
+I've worked with AWS CDK actually back in the day.
+And absolutely, it's just code, right?
+It's code that can just be tested.
+If anything, like I feel like anything where the agent can edit code and run it and see its outputs is fantastic for producing anything.
+So there's a piece of software called Remotion.
+I've known the founder for a long time.
+And this is essentially making videos programmatically where you can work in React and then use that to produce videos.
+And this is really taking off recently because AI is so good at working with code and then checking its outputs.
+I use Remotion in various points of my video stack.
+So yeah, there's no reason why you can't do infrastructure.
+with code for sure.
+Is there a place for classifiers like Jev in software factories?
+Absolutely.
+I do think that Jev, the cool thing about Jev, and Jev, if you've been hiding under a rock, is essentially a classifier that is very, very smart.
+And a classifier essentially takes in some information.
+So takes in some data and then returns some structured data.
+So it can't generate text.
+So let's just call this Jev here.
+So we might take in some text and then it outputs some JSON on this side.
+And let me just delete that.
+There we go.
+So what Jev is really useful for, the reason why Jev is so good over other classifiers, is because it's incredibly fast.
+It's remarkably quick.
+And that makes it useful for real-time applications such as, I think, Jev is going to be integrated, or they're calling them system one models, models that think very quickly.
+They're going to be integrated in almost every application because it's so good to be able just to smartly give people very fast feedback about things like suggested search filters, autocomplete, ranking search results, et cetera.
+They're so useful in so many different ways.
+And they're fine for factories, but factories usually don't have to be that fast.
+I don't know about the code review process because the thing about code review is what Jev can't do is Jev cannot produce more text.
+So it can't do this.
+And for code review, what you really need out of it is text.
+You need a verdict.
+You need detail.
+You need lots of information.
+I don't think, and also Jev can't do tool calls.
+It can't explore the code base for you.
+What you really need is a proper coding harness doing code review.
+But I do think there are situations where you have some text.
+Coming out of an agent, and then maybe you use Jev for some part of that.
+But I see Jev as more useful in situations where latency is very important.
+Do we still recode?
+I think I've kind of answered this, which is the idea of the dark factory.
+Are we treating the code as a black box as long as the external behavior is correct and the internal code quality is good so the agent can easily add more features?
+I would say, how do we know if the code quality is good if we're treating it as a black box?
+I think it is a box, and it's a box you don't have to look in every minute of every day.
+I don't think you need to do human review on every line of code that goes out.
+I do think you need to review one-way doors.
+And I think even on the two-way doors, you should be sampling.
+So you should be like taking a look at the code, not necessarily as part of review, but just sort of, you know, having a look here, trying to spot patterns and trying to improve the code quality yourself.
+How do we refactor a Vibe-coded project?
+I worked on a project that has moved fast with no refactoring cycle, nobody set coding standards.
+Agents write most of the code and it's verbose, handles so many edge cases that I can no longer follow it.
+So first thing is, I think the course answers this, right?
+Like this is actually a big theme in the course is how do you take a vibe-coded project and turn it into something nice?
+Essentially, the way you do it is you find things you want to improve and you turn those into automated checks and automated review.
+With an automated check, you can't fix everything on day one.
+Usually it's quite a large project.
+So you have a ratchet system where you essentially say, okay, we're not going to break this lint rule again, and we're going to ratchet it up over time with a software factory loop where we just fix all the issues as we go.
+So from there, you just identify more and more stuff.
+You add more tests.
+You increase your test coverage.
+And you find seams and you refactor it into deep modules so that you can more easily add tests.
+So that is probably how I would do it.
+And I think there's a lot more detail in the course.
+How do you track whether your software factory is getting better over time?
+So this is a big question because we could answer this in the same way that we did before, which is when we were talking about...
+Let me go back to the previous, there it is.
+This sort of setup here, where we have the A and the B runs, and then we have a judge inside them.
+You could do that for every retro run, but I don't think that's possible.
+I think you track your software factory getting better by the defect risk and by the app itself getting better.
+So like tracking developer performance is a very, very, very hard task.
+And I don't know how possible it is, but if your team is already using metrics like Dora metrics, for instance, is a very popular one.
+Here they are.
+And if you're using these, then continue to use them before and after AI and see if you notice a difference.
+But on the kind of micro decisions, like whether this particular retro change made a big difference, I don't know.
+I don't know how you would track that individually.
+I think you just have to sort of take them in their totality.
+And if you have metrics like the code health metric or things like this, then maybe you can handle that.
+But essentially, you need to look at delivery.
+You need to look at how fast you're able to complete tasks at the defect risk and the number of bugs that are introduced.
+I think those are probably the most reliable metrics.
+How would you approach centralizing an agentic AI setup for a team?
+Particularly interested in how you would share agent configuration sessions and context across the team.
+As well as how we can analyze and learn from those sessions.
+Okay, so two things.
+I've been talking about this recently as the home repo pattern, which is basically you have a repo called your home repo, which in this case is Acme Home, where you have all of your skills and all of your tooling.
+This sits just on your local file system.
+And then from there, you can communicate with other repos.
+So you can say, okay, clone the Acme storefront repo, clone the payments API, and then work within those and manage the PRs in them.
+This means that you can essentially have this shared in your team, and all of your skills and all of your tooling can live in one place.
+That's part one.
+There's also, though, another question or a sub-question inside here, which is about sessions.
+How do you share sessions across your team?
+I think that sharing sessions and retaining your sessions are incredibly valuable.
+Incredibly valuable.
+Because That is data that you don't want to throw away, you want to retain.
+And it's such good data for retros.
+And so my business partner, Joel, what he does is every single agent session he does, it goes up to an S3 bucket, right?
+He just stores it.
+And so when he wants to do retros, then he can explore that S3 bucket and he can sort of find stuff over time.
+I think your entire team should be doing that.
+You should be storing your sessions somewhere that someone who's interested in running retros can find them and look at patterns over time.
+So that's the simplest way I can think of doing it.
+And then also if our goal is to avoid vendor locking, follow a learn and build before we buy approach.
+How would you design this from a technical organization?
+Yeah, I mean, that's it, right?
+Home repo, you know, whatever agent you're using, you're always going to have a home repo.
+You know, you can use it to configure multiple agents and you can store lots of different types of sessions in a single S3 bucket.
+Formal verification.
+Okay, this is the last one.
+I've been hearing a lot of talk about formal verification, such as Lauren's create formal verification skill.
+Is it a subject we'll look into in week two?
+I'm really frustrated because I just didn't have the idea of using formal verification in time for this course.
+It's annoying to me because it's sort of very obviously a good idea to me.
+I've been looking into language like Bend, which is it blocks AI mistakes via proof.
+In other words, it's in bend, you can essentially write some code, and then you have this thing called a law, so laws.bend here.
+And this law is written in code, and it essentially exercises your application as you build it using an automated check to make sure that law is true.
+So it's kind of like a test, I suppose, but operating on the entire application.
+And It runs very, very quickly, at least Ben does.
+I mean, most formal verification is quite slow to operate.
+And honestly, I just don't have enough experience working with formal verification or trying it.
+I've never used it professionally.
+I've never really tried it out.
+And I just didn't have time to include it in the course.
+But you can expect some content on it for sure once I've given it a go.
+So I'm very annoyed that I couldn't include it in the course.
+But I strongly recommend it, as I recommend most of Lauren's stuff.

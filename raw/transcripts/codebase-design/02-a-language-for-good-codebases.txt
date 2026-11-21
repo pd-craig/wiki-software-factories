@@ -1,0 +1,118 @@
+I want to start this video with a slightly off-the-wall question, which is, should agents write tests?
+I see this argument pop up a lot on X, which is saying, essentially, agents write a lot of bad tests, so maybe we should just prevent them from writing tests at all.
+Now I do kind of see what they're saying, because agents will tend to write a lot of what I call tautological tests.
+A tautology is where one statement essentially repeats another one, and this test here just repeats the implementation above it.
+We have a constant here of max retries, that is equal to three, and then we have a function that tests it, saying it retries three times, and it just asserts that max retries is equal to three.
+This is a terrible test , because it's not actually testing any behavior.
+It is just asserting the shape of the code.
+In other words, we can imagine max retries being used in a function that actually retries things, and we're not testing that function currently.
+We're just testing whether this little piece of configuration within that function is what we think it is.
+And so who do we blame for this test?
+I think instead of blaming the agent for writing this test, we should blame the code base for allowing the test to be written.
+In other words, if you can design a code base that doesn't allow bad tests to be written, then you're going to get good tests.
+So that is one of the main benefits of improving our agents environment of working on the code base design, is that we are going to make bad tests impossible for the agent to write.
+And so you might be wondering what magical tool is Matt going to present here.
+And of course, there is a skill for that.
+I've run npm run reset.
+I'm going to reset to the add code base design skill.
+I'm going to reset the current branch.
+And if we had to code base design skill dot MD, then we will see it.
+Now, the main thing that the code base design skill provides is a glossary for talking about code base design.
+One of the difficulties I've found with talking about code bases with agents is they will often just cherry pick from a bunch of different approaches.
+In one session, your agent might start talking about hexagonal architecture in another session, it might start talking about hardcore ddd concepts.
+And so the idea of this skill is that it locks you in to a set of terms.
+And I'm pretty proud of the set of terms.
+And they're not usually my terms, they're just nicked from other people's understanding the terms that are in this glossary will first of all allow you to interact with the code base design skill more profitably understand what it's saying to you.
+But also the process of understanding them means you probably also understand what good code base design is.
+In other words, once you understand what module interface implementation depth seem adapter leverage locality are, then you kind of understand the whole picture.
+And you'll be able to design code bases that set your agent up for success.
+So let's start by looking at this first three here module interface and implementation code bases are pretty much always organized into chunks into individual bits inside the code base.
+It's very rare you get a code base that is one single chunk.
+These chunks are what I'm going to call modules, things inside the code base that usually talk to each other.
+Each module is composed of two parts, the interface of the module and the implementation of the module.
+The interface is everything that a caller of that module, a user of that module , needs to know in order to use the module correctly.
+For instance, if we take the JSON.pass function here, the caller needs to know that they need to pass it some JSON and it's going to turn it into a JavaScript object.
+But they should also know that if they call it with something that isn't valid JSON, then it's going to throw an error.
+The implementation is all of the stuff that that function needs to do in order to fulfill its purpose.
+The stuff actually inside the module, that it's body of code.
+JSON.pass is doing an awful lot of stuff inside here.
+It has tokenizing string escapes, surrogate pairs, number formats, error positions, and revival callbacks, loads of stuff.
+And all of that is hidden behind a relatively simple interface.
+Now, JSON.pass is what I would describe as a good module, right?
+It hides a lot of implementation inside a very small interface.
+But how do we define what a good module or a bad module is?
+Well, for that, we are going to use the concept of depth.
+In other words, JSON.pass is a deep module.
+The person calling it hardly has to learn anything whatsoever.
+And you get all of this incredible behavior just by calling it.
+In other words, the bang for your buck value here is absolutely immense.
+Or as Jon Osterhauer put it, the amount of behavior a caller can exercise per unit of interface that they have to learn.
+JSON.pass, you hardly have to learn anything.
+And you get loads of value from it.
+So what does a shallow module look like then a module without a lot of depth?
+Well, let's actually look at some code to explain this.
+Let's imagine that we have a git module here for some reason our codebase needs to touch git.
+And this module exposes a bunch of functions in its interface.
+We have ensure is git repo and then fetch and then merge, all of which just call their underlying commands.
+That means that the caller needs to learn all three and needs to call them always in the right order.
+Whereas if we go to this other file called deep git, then this one has a single interface, a single function called pull.
+This checks if the repo is an actual repo, then it fetches and then it merges in.
+So this means that the caller only needs to remember one function here.
+And they just call pull.
+This idea then is that it benefits the caller of the module to make your modules deeper.
+In the codebase design skill, this is called leverage.
+In other words, the caller gets more leverage by using deep modules.
+With shallow modules, the caller gets almost no leverage because they're just calling the shallow functions that just pass through to the underlying implementation.
+And leverage gets more and more important.
+The amount of times that this module is used in the codebase, because if we have 12 of the shallow callers, then eventually the agent is going to get these in the wrong order.
+And it's going to screw things up.
+Whereas with a deep module, every time it calls it, it behaves exactly the same way.
+So that's the first benefit you get from deep modules is leverage.
+This is what callers get from deep modules.
+Loc ality is what maintainers get from it.
+In other words, the agents in the codebase like deep modules more than shallow modules.
+The reason for this is that if you want to change the way that pulls happen in this repo, you don't have to go through all of the callers here to go, okay, we need to modify this, then modify this, you just modify them in one place in the canonical function.
+That is the implementation for how we're supposed to do that.
+With a deep module, the order of the callers , the behavior is all in one place.
+You fix it once, and then it is fixed for every single caller.
+That is locality.
+There's one more benefit to this too, which is when you have a deep module, you can kind of forget what's inside the implementation.
+You can just go with what's in the interface.
+In other words, because the implementation is hidden from you, and you get such high leverage from calling the module, you can kind of forget all the things that the module is actually handling for you.
+Now, if you apply that to a whole codebase, you imagine your whole codebase is made up of deep modules.
+How much of the codebase do you actually need to keep in your head?
+If you have a codebase full of deep modules, it's usually just the interfaces that you're calling.
+You don't have to think about the whole implementation.
+If you're working inside of one of those modules, then sure, you remember the implementation, you keep the implementation in your head, but once you're done, then you can just go back to using the interface again.
+In other words, designing your codebase this way benefits your agents, right, because your agent only has to remember the interfaces, not the implementations, and it benefits you.
+You get to hold less information in your head.
+You can work with the agent to design these interfaces, but then actually delegate the implementations, just you don't really have to think about them that hard.
+And finally, let's bring it back to tests.
+With a shallow module like this, you better believe that the agent is going to write tests for every single individual function on its own.
+And this makes sense, right?
+Because if we expose all of these functions inside our interface, then we better make sure that they all work individually.
+But will the agent actually test that they all work together in the actual way that they're called?
+You know, maybe not.
+It might just try to make sure all the individual units work as they should, but it might not test the entire flow, which is actually what you want from your tests.
+Maybe the way that fetch works doesn't integrate well with the way that merge works.
+And so maybe there are subtle bugs there because you haven't tested the whole flow together.
+But if you only have a deep module, then the agent has no choice .
+It has to test the flows that you expose.
+And so this means that leverage works two ways.
+Not only do you get higher leverage for all of the things in your application, your actual code calling the module, but your tests become higher leverage to your code base becomes organized into nice interfaces.
+The agent can quickly understand.
+And so because your tests are higher leverage, they're testing more of your app catching more bugs.
+And so the code base becomes easier to change your code base gets higher locality.
+And so things are easier to find.
+And when it makes a change, then that ripples out to more places and more places benefit from the bug fix.
+And so in a good code base, this max retries constant here would simply not be available to test.
+It would be hidden inside a deep module behind an interface.
+So that's what I mean when I say make bad tests impossible .
+You hide more information inside modules.
+And then only good tests can be written throughout this action.
+We are going to take the language that we've established here and use it to make concrete adjustments to our code base that are going to make our code base better.
+We're going to be turning shallow modules into deep modules.
+And we're going to be benefiting from the extra leverage we get in our tests and our code and the locality that we get.
+So our agents will find our code base easier to navigate.
+Nice work.
+And I will see you in the next one.

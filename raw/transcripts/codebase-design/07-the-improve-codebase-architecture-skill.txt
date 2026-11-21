@@ -1,0 +1,26 @@
+There's one annoying thing about codebase design and that is that it's kind of quite hard to visualize the changes that you're making and whether they're going to improve things or not.
+I've been showing you this stuff visually in the explanations, but when it comes down to actually writing code or looking at stuff from agents, we don't have anything visual to go by.
+I think it would be really nice to when we're scanning our codebase for potential improvements to be able to see layouts like this instead of just reading sort of raw text from the agent.
+And so this leads me onto one of my favorite skills, one of my most popular skills, this is called improve codebase architecture.
+What this skill does is just like a couple of exercises ago, when we looked through the codebase for shallow modules for improvement opportunities, this does this, but it does it in a much more visual way.
+And we can take a look at it inside the skill.md because this has actually been hanging out on Maine for the whole time.
+This is a user invoked skill and it lets you surface architectural friction and propose deepening opportunities, refactors that turn shallow modules into deep ones.
+It has an explicit instruction to call the skill tool with codebase design.
+So we grab all the information we need, the entire glossary to be able to understand the codebase.
+And so it's going to be using the same terminology that we have learned so far.
+It goes through and explores the codebase, so scoop before you scan, so it's actually looking for the hotspots, the stuff we actually really care about.
+It reads the project's domain glossary as well.
+It has a bunch of questions that it goes and looks for.
+And then inside number two, it presents candidates as a HTML report.
+This means you can see these changes visually before you then decide which one you're going to go for.
+And after that, you enter a grill with Docs session, so it calls the skill tool with grilling to figure out what you want to build.
+And then it calls the skill tool with domain modeling because often when you're pulling together these modules and making deep modules, you'll want to work out what you want to name them and what you want to call them.
+And so you can actually go and feed the glossary from this as well.
+Now for our use case, we have an idea already that we know needs to be done.
+So we are going to do improve codebase architecture, but target it on a specific module and the specific module is access.server.ts.
+So what I would like you to do is to run this to take a look at the HTML report that comes back, but make no code changes yet.
+All we're going to do is look at the options that it provides for us and then consider which one we might want to go for.
+And maybe go through and do a little bit of grilling and domain modeling.
+And if you find any glossary changes that you want to add because of that, maybe commit those because those are always useful.
+And remember, all of the deep modules that we want to add, we want to add them into app forward slash modules here because now that we've set up these lovely deep modules inside here, we probably want to pile quite a lot of our folders into there to make sure that the boundaries get respected and dependency cruiser is doing its thing.
+So good luck and I'll see you in the solution.
