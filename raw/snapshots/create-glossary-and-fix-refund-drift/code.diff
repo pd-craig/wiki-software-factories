@@ -1,0 +1,517 @@
+commit 13465da81a126881769d6252e0fdaaaf02e623e9
+Author: Matt Pocock <mattpocockvoice@gmail.com>
+Date:   Tue Oct 6 12:00:22 2026 +0100
+
+    create-glossary-and-fix-refund-drift: Create the glossary and rename to Refund
+
+diff --git a/app/db/schema.ts b/app/db/schema.ts
+index feef183..06d3a73 100644
+--- a/app/db/schema.ts
++++ b/app/db/schema.ts
+@@ -32,7 +32,7 @@ export enum QuestionType {
+ }
+ 
+ export enum RefundStatus {
+-  Requested = "requested",
++  Open = "open",
+   Approved = "approved",
+   Declined = "declined",
+ }
+@@ -239,7 +239,7 @@ export const refunds = sqliteTable(
+     status: text("status")
+       .notNull()
+       .$type<RefundStatus>()
+-      .default(RefundStatus.Requested),
++      .default(RefundStatus.Open),
+     // The learner's own words, in the box on the course page.
+     reason: text("reason").notNull(),
+     // Null until someone approves — a declined request refunds nothing.
+diff --git a/app/routes/courses.$slug.refund.ts b/app/routes/courses.$slug.refund.ts
+index 5ebd6b8..b0be0a6 100644
+--- a/app/routes/courses.$slug.refund.ts
++++ b/app/routes/courses.$slug.refund.ts
+@@ -16,7 +16,6 @@ import {
+ } from "~/db/schema";
+ import { and, eq, inArray, isNotNull, sql } from "drizzle-orm";
+ import { parseFormData, parseParams } from "~/lib/validation";
+-import { getDiscountForCountry } from "~/lib/ppp";
+ import { formatPrice } from "~/lib/utils";
+ 
+ const REFUND_WINDOW_DAYS = 14;
+@@ -30,7 +29,7 @@ const refundActionSchema = z.object({
+   reason: z
+     .string()
+     .trim()
+-    .min(10, "Tell us a little more about why you want to cancel.")
++    .min(10, "Tell us a little more about why you want a refund.")
+     .max(1000, "Please keep your reason under 1000 characters."),
+ });
+ 
+@@ -58,14 +57,14 @@ function getLessonIdsForCourse(courseId: number): number[] {
+   return rows.map((row) => row.id);
+ }
+ 
+-function getOpenRefund(purchaseId: number) {
++function getOpenRefundRequest(purchaseId: number) {
+   return db
+     .select()
+     .from(refunds)
+     .where(
+       and(
+         eq(refunds.purchaseId, purchaseId),
+-        eq(refunds.status, RefundStatus.Requested)
++        eq(refunds.status, RefundStatus.Open)
+       )
+     )
+     .get();
+@@ -89,7 +88,7 @@ function lastDayOfWindow(purchasedAtIso: string): string {
+  * The confirmation the learner gets in their inbox. There is no mail
+  * transport wired up yet, so the built message goes to the server log.
+  */
+-function buildReversalEmail(input: {
++function buildRefundRequestEmail(input: {
+   learnerName: string;
+   learnerEmail: string;
+   courseTitle: string;
+@@ -97,14 +96,14 @@ function buildReversalEmail(input: {
+ }) {
+   return {
+     to: input.learnerEmail,
+-    subject: `Reversal requested — ${input.courseTitle}`,
++    subject: `Refund requested — ${input.courseTitle}`,
+     body: [
+       `Hi ${input.learnerName},`,
+       "",
+-      `We have your Reversal request for "${input.courseTitle}".`,
+-      `The Reversal is for ${formatPrice(input.amount)}, the amount you paid.`,
++      `We have your refund request for "${input.courseTitle}".`,
++      `The refund is for ${formatPrice(input.amount)}, the amount you paid.`,
+       "",
+-      "Our team reviews every Reversal by hand. You do not need to do anything else — we will email you again when it is done.",
++      "Our team reviews every refund request by hand. You do not need to do anything else — we will email you again when it is done.",
+       "",
+       "— The Cadence team",
+     ].join("\n"),
+@@ -115,7 +114,7 @@ export async function action({ params, request }: Route.ActionArgs) {
+   const currentUserId = await getCurrentUserId(request);
+ 
+   if (!currentUserId) {
+-    throw data("You must be logged in to cancel a purchase.", { status: 401 });
++    throw data("You must be logged in to request a refund.", { status: 401 });
+   }
+ 
+   const { slug } = parseParams(params, refundParamsSchema);
+@@ -141,8 +140,8 @@ export async function action({ params, request }: Route.ActionArgs) {
+     throw data("You have not bought this course.", { status: 403 });
+   }
+ 
+-  if (getOpenRefund(purchase.id)) {
+-    throw data("You already have a request open on this purchase.", {
++  if (getOpenRefundRequest(purchase.id)) {
++    throw data("You already have an open refund request on this purchase.", {
+       status: 409,
+     });
+   }
+@@ -158,7 +157,7 @@ export async function action({ params, request }: Route.ActionArgs) {
+     .get();
+ 
+   if (claimedSeat) {
+-    throw data("A claimed team seat cannot be cancelled.", { status: 403 });
++    throw data("A claimed team seat cannot be refunded.", { status: 403 });
+   }
+ 
+   const today = calendarDay(new Date());
+@@ -195,16 +194,11 @@ export async function action({ params, request }: Route.ActionArgs) {
+   }
+ 
+   if (watchedSeconds >= MAX_WATCHED_HOURS * 60 * 60) {
+-    throw data("You have watched too much of this course to cancel it.", {
++    throw data("You have watched too much of this course to request a refund.", {
+       status: 403,
+     });
+   }
+ 
+-  // A purchase made at a purchasing-power price is given back at that price,
+-  // not at the list price of the course.
+-  const pppDiscount = getDiscountForCountry(purchase.country);
+-  const refundableAmount = pppDiscount > 0 ? purchase.amountPaid : course.price;
+-
+   const formData = await request.formData();
+   const parsed = parseFormData(formData, refundActionSchema);
+ 
+@@ -216,17 +210,17 @@ export async function action({ params, request }: Route.ActionArgs) {
+     .insert(refunds)
+     .values({
+       purchaseId: purchase.id,
+-      status: RefundStatus.Requested,
++      status: RefundStatus.Open,
+       reason: parsed.data.reason,
+     })
+     .returning()
+     .get();
+ 
+-  const email = buildReversalEmail({
++  const email = buildRefundRequestEmail({
+     learnerName: learner.name,
+     learnerEmail: learner.email,
+     courseTitle: course.title,
+-    amount: refundableAmount,
++    amount: purchase.amountPaid,
+   });
+ 
+   console.log(
+diff --git a/app/routes/courses.$slug.tsx b/app/routes/courses.$slug.tsx
+index df89c20..75f2bc6 100644
+--- a/app/routes/courses.$slug.tsx
++++ b/app/routes/courses.$slug.tsx
+@@ -52,7 +52,6 @@ import { resolveCountry } from "~/lib/country.server";
+ import {
+   calculatePppPrice,
+   getCountryTierInfo,
+-  getDiscountForCountry,
+ } from "~/lib/ppp";
+ import { parseFormData } from "~/lib/validation";
+ import { MAX_RATING, MIN_RATING } from "~/lib/ratings";
+@@ -367,9 +366,9 @@ function rateCourse(userId: number, courseId: number, rating: number) {
+     .get();
+ }
+ 
+-const CANCEL_WINDOW_DAYS = 14;
+-const CANCEL_WATCH_LIMIT_SECONDS = 2 * 60 * 60;
+-const CANCEL_COMPLETION_LIMIT = 0.5;
++const REFUND_WINDOW_DAYS = 14;
++const REFUND_WATCH_LIMIT_SECONDS = 2 * 60 * 60;
++const REFUND_COMPLETION_LIMIT = 0.5;
+ 
+ function getPurchaseForCourse(userId: number, courseId: number) {
+   return db
+@@ -380,14 +379,14 @@ function getPurchaseForCourse(userId: number, courseId: number) {
+     .get();
+ }
+ 
+-function getRequestedRefund(purchaseId: number) {
++function getOpenRefundRequest(purchaseId: number) {
+   return db
+     .select({ id: refunds.id })
+     .from(refunds)
+     .where(
+       and(
+         eq(refunds.purchaseId, purchaseId),
+-        eq(refunds.status, RefundStatus.Requested)
++        eq(refunds.status, RefundStatus.Open)
+       )
+     )
+     .get();
+@@ -442,20 +441,17 @@ function asDayString(when: Date) {
+ 
+ /**
+  * What the learner is offered if they want their money back, or null if this
+- * purchase cannot be cancelled.
++ * purchase cannot be refunded.
+  */
+-function getCancellationOffer(
+-  userId: number,
+-  course: { id: number; price: number }
+-) {
++function getRefundOffer(userId: number, course: { id: number }) {
+   const purchase = getPurchaseForCourse(userId, course.id);
+ 
+   if (!purchase) return null;
+-  if (getRequestedRefund(purchase.id)) return null;
++  if (getOpenRefundRequest(purchase.id)) return null;
+ 
+   const purchasedDay = asDayString(new Date(purchase.createdAt));
+   const windowEnd = new Date(purchase.createdAt);
+-  windowEnd.setDate(windowEnd.getDate() + CANCEL_WINDOW_DAYS);
++  windowEnd.setDate(windowEnd.getDate() + REFUND_WINDOW_DAYS);
+   const lastDayInWindow = asDayString(windowEnd);
+   const todayDay = asDayString(new Date());
+   const isWithinWindow =
+@@ -467,12 +463,12 @@ function getCancellationOffer(
+ 
+   if (lessonIds.length > 0) {
+     const completedCount = getCompletedLessonCount(userId, lessonIds);
+-    if (completedCount / lessonIds.length >= CANCEL_COMPLETION_LIMIT) {
++    if (completedCount / lessonIds.length >= REFUND_COMPLETION_LIMIT) {
+       return null;
+     }
+   }
+ 
+-  if (getSecondsWatched(userId, lessonIds) >= CANCEL_WATCH_LIMIT_SECONDS) {
++  if (getSecondsWatched(userId, lessonIds) >= REFUND_WATCH_LIMIT_SECONDS) {
+     return null;
+   }
+ 
+@@ -486,12 +482,7 @@ function getCancellationOffer(
+ 
+   if (claimedSeat) return null;
+ 
+-  // A purchasing-power price is given back at the price that was paid, not at
+-  // the list price of the course.
+-  const pppDiscount = getDiscountForCountry(purchase.country);
+-  const amount = pppDiscount > 0 ? purchase.amountPaid : course.price;
+-
+-  return { amount, lastDayInWindow };
++  return { amount: purchase.amountPaid, lastDayInWindow };
+ }
+ 
+ const ratingSchema = z.object({
+@@ -526,16 +517,13 @@ export async function loader({ params, request }: Route.LoaderArgs) {
+   let progress = 0;
+   let lessonProgressMap: Record<number, string> = {};
+   let nextLessonId: number | null = null;
+-  let cancellation: { amount: number; lastDayInWindow: string } | null = null;
++  let refundOffer: { amount: number; lastDayInWindow: string } | null = null;
+ 
+   if (currentUserId) {
+     enrolled = isUserEnrolled(currentUserId, course.id);
+ 
+     if (enrolled) {
+-      cancellation = getCancellationOffer(currentUserId, {
+-        id: course.id,
+-        price: courseWithDetails.price,
+-      });
++      refundOffer = getRefundOffer(currentUserId, { id: course.id });
+ 
+       progress = calculateProgress(currentUserId, course.id, false);
+ 
+@@ -579,7 +567,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
+     tierInfo,
+     ratingSummary,
+     userRating,
+-    cancellation,
++    refundOffer,
+   };
+ }
+ 
+@@ -680,7 +668,7 @@ export default function CourseDetail({ loaderData }: Route.ComponentProps) {
+     tierInfo,
+     ratingSummary,
+     userRating,
+-    cancellation,
++    refundOffer,
+   } = loaderData;
+   const isInstructor = currentUserId === course.instructorId;
+   const [searchParams, setSearchParams] = useSearchParams();
+@@ -916,10 +904,10 @@ export default function CourseDetail({ loaderData }: Route.ComponentProps) {
+                     </Button>
+                   </Link>
+                   <RateCourse userRating={userRating} />
+-                  {cancellation && (
+-                    <CancelPurchase
++                  {refundOffer && (
++                    <RequestRefund
+                       slug={course.slug}
+-                      amount={cancellation.amount}
++                      amount={refundOffer.amount}
+                     />
+                   )}
+                 </>
+@@ -993,7 +981,7 @@ function RateCourse({ userRating }: { userRating: number | null }) {
+   );
+ }
+ 
+-function CancelPurchase({ slug, amount }: { slug: string; amount: number }) {
++function RequestRefund({ slug, amount }: { slug: string; amount: number }) {
+   const fetcher = useFetcher<{ errors?: Record<string, string> }>();
+   const [isFormOpen, setIsFormOpen] = useState(false);
+   const isSubmitting = fetcher.state !== "idle";
+@@ -1014,7 +1002,7 @@ function CancelPurchase({ slug, amount }: { slug: string; amount: number }) {
+           className="w-full text-muted-foreground"
+           onClick={() => setIsFormOpen(true)}
+         >
+-          Cancel my purchase
++          Request a refund
+         </Button>
+       </div>
+     );
+@@ -1022,7 +1010,7 @@ function CancelPurchase({ slug, amount }: { slug: string; amount: number }) {
+ 
+   return (
+     <div className="border-t pt-4">
+-      <p className="mb-2 text-sm font-medium">Cancel my purchase</p>
++      <p className="mb-2 text-sm font-medium">Request a refund</p>
+       <p className="mb-3 text-xs text-muted-foreground">
+         We will send {formatPrice(amount)} back to the card you paid with, once
+         someone has read your note.
+@@ -1040,7 +1028,7 @@ function CancelPurchase({ slug, amount }: { slug: string; amount: number }) {
+         />
+         <div className="flex gap-2">
+           <Button type="submit" size="sm" disabled={isSubmitting}>
+-            {isSubmitting ? "Sending..." : "Cancel my purchase"}
++            {isSubmitting ? "Sending..." : "Request a refund"}
+           </Button>
+           <Button
+             type="button"
+diff --git a/app/routes/settings.tsx b/app/routes/settings.tsx
+index 9ac9dd1..16b24db 100644
+--- a/app/routes/settings.tsx
++++ b/app/routes/settings.tsx
+@@ -55,7 +55,7 @@ export async function loader({ request }: Route.LoaderArgs) {
+     throw data("User not found.", { status: 404 });
+   }
+ 
+-  const pendingChargebacks = db
++  const openRefundRequests = db
+     .select({
+       id: refunds.id,
+       courseTitle: courses.title,
+@@ -70,7 +70,7 @@ export async function loader({ request }: Route.LoaderArgs) {
+     .where(
+       and(
+         eq(purchases.userId, currentUserId),
+-        eq(refunds.status, RefundStatus.Requested)
++        eq(refunds.status, RefundStatus.Open)
+       )
+     )
+     .all();
+@@ -83,7 +83,7 @@ export async function loader({ request }: Route.LoaderArgs) {
+       bio: currentUser.bio,
+       role: currentUser.role,
+     },
+-    pendingChargebacks,
++    openRefundRequests,
+   };
+ }
+ 
+@@ -122,7 +122,7 @@ export async function action({ request }: Route.ActionArgs) {
+ }
+ 
+ export default function Settings({ loaderData }: Route.ComponentProps) {
+-  const { user, pendingChargebacks } = loaderData;
++  const { user, openRefundRequests } = loaderData;
+   const fetcher = useFetcher();
+   const nameInputRef = useRef<HTMLInputElement>(null);
+ 
+@@ -209,35 +209,35 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
+         </CardContent>
+       </Card>
+ 
+-      {pendingChargebacks.length > 0 && (
++      {openRefundRequests.length > 0 && (
+         <Card className="mt-8 max-w-md">
+           <CardHeader>
+-            <h2 className="text-lg font-semibold">Pending Chargeback</h2>
++            <h2 className="text-lg font-semibold">Refund Requests</h2>
+             <p className="text-sm text-muted-foreground">
+-              {pendingChargebacks.length === 1
+-                ? "One chargeback is waiting on us."
+-                : `${pendingChargebacks.length} chargebacks are waiting on us.`}
++              {openRefundRequests.length === 1
++                ? "One refund request is waiting on us."
++                : `${openRefundRequests.length} refund requests are waiting on us.`}
+             </p>
+           </CardHeader>
+           <CardContent className="space-y-4">
+-            {pendingChargebacks.map((chargeback) => (
+-              <div key={chargeback.id} className="rounded-md border p-3">
++            {openRefundRequests.map((refundRequest) => (
++              <div key={refundRequest.id} className="rounded-md border p-3">
+                 <div className="flex items-start justify-between gap-3">
+                   <Link
+-                    to={`/courses/${chargeback.courseSlug}`}
++                    to={`/courses/${refundRequest.courseSlug}`}
+                     className="font-medium hover:underline"
+                   >
+-                    {chargeback.courseTitle}
++                    {refundRequest.courseTitle}
+                   </Link>
+                   <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/30 dark:text-amber-300">
+-                    Pending Chargeback
++                    Open
+                   </span>
+                 </div>
+                 <p className="mt-1 text-sm text-muted-foreground">
+-                  {formatPrice(chargeback.amountPaid)} · raised{" "}
+-                  {new Date(chargeback.requestedAt).toLocaleDateString()}
++                  {formatPrice(refundRequest.amountPaid)} · raised{" "}
++                  {new Date(refundRequest.requestedAt).toLocaleDateString()}
+                 </p>
+-                <p className="mt-2 text-sm">{chargeback.reason}</p>
++                <p className="mt-2 text-sm">{refundRequest.reason}</p>
+               </div>
+             ))}
+           </CardContent>
+diff --git a/drizzle/0010_cuddly_red_skull.sql b/drizzle/0010_cuddly_red_skull.sql
+new file mode 100644
+index 0000000..0c84288
+--- /dev/null
++++ b/drizzle/0010_cuddly_red_skull.sql
+@@ -0,0 +1,20 @@
++PRAGMA foreign_keys=OFF;--> statement-breakpoint
++CREATE TABLE `__new_refunds` (
++	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,
++	`purchase_id` integer NOT NULL,
++	`status` text DEFAULT 'open' NOT NULL,
++	`reason` text NOT NULL,
++	`amount_refunded` integer,
++	`requested_at` text NOT NULL,
++	`resolved_at` text,
++	`resolved_by_user_id` integer,
++	FOREIGN KEY (`purchase_id`) REFERENCES `purchases`(`id`) ON UPDATE no action ON DELETE no action,
++	FOREIGN KEY (`resolved_by_user_id`) REFERENCES `users`(`id`) ON UPDATE no action ON DELETE no action
++);
++--> statement-breakpoint
++INSERT INTO `__new_refunds`("id", "purchase_id", "status", "reason", "amount_refunded", "requested_at", "resolved_at", "resolved_by_user_id") SELECT "id", "purchase_id", "status", "reason", "amount_refunded", "requested_at", "resolved_at", "resolved_by_user_id" FROM `refunds`;--> statement-breakpoint
++DROP TABLE `refunds`;--> statement-breakpoint
++ALTER TABLE `__new_refunds` RENAME TO `refunds`;--> statement-breakpoint
++PRAGMA foreign_keys=ON;--> statement-breakpoint
++CREATE INDEX `refunds_purchase_idx` ON `refunds` (`purchase_id`);--> statement-breakpoint
++UPDATE `refunds` SET `status` = 'open' WHERE `status` = 'requested';
+\ No newline at end of file
+diff --git a/scripts/seed.ts b/scripts/seed.ts
+index daf64bd..8b74410 100644
+--- a/scripts/seed.ts
++++ b/scripts/seed.ts
+@@ -10,6 +10,7 @@ import {
+   UserRole,
+   CourseStatus,
+   LessonProgressStatus,
++  RefundStatus,
+   QuestionType,
+   TeamMemberRole,
+ } from "../app/db/schema";
+@@ -2723,13 +2724,12 @@ This course is still in draft while the cluster examples are rewritten against t
+     []
+   );
+ 
+-  // ─── Liam's Purchase ───
+-  // One learner part-way through a recent purchase, with no request raised, so
+-  // the course page offers "Cancel my purchase". The dates count back from
++  // ─── Liam's Refund Request ───
++  // One learner with an Open Refund Request. The dates count back from
+   // today, so the fourteen-day refund window is still open whenever you seed.
+ 
+   const liam = studentByEmail("liam@example.com");
+-  db
++  const [liamPurchase] = db
+     .insert(schema.purchases)
+     .values({
+       userId: liam.id,
+@@ -2738,7 +2738,8 @@ This course is still in draft while the cluster examples are rewritten against t
+       country: null,
+       createdAt: daysAgo(9),
+     })
+-    .run();
++    .returning()
++    .all();
+   db.insert(schema.enrollments)
+     .values({
+       userId: liam.id,
+@@ -2771,6 +2772,16 @@ This course is still in draft while the cluster examples are rewritten against t
+       updatedAt: daysAgo(6),
+     })
+     .run();
++  db.insert(schema.refunds)
++    .values({
++      purchaseId: liamPurchase.id,
++      status: RefundStatus.Open,
++      reason: "Bought the wrong one, I meant the advanced course.",
++      requestedAt: daysAgo(4),
++    })
++    .run();
++
++  console.log("Created Liam's Refund Request.");
+ 
+   // ─── Flush watch events ───
+   // Batched: the heartbeat makes these by far the largest table, and one

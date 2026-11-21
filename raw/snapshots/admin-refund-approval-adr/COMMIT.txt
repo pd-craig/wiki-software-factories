@@ -1,0 +1,26 @@
+# admin-refund-approval-adr: Let admins approve and decline Refunds
+
+
+
+ GLOSSARY.md                                        |   49 +-
+ app/components/sidebar.tsx                         |    7 +
+ app/db/schema.ts                                   |    6 +
+ app/lib/refund-rules.ts                            |   21 +
+ app/lib/refunds.server.test.ts                     |  504 ++++++
+ app/lib/refunds.server.ts                          |  784 ++++++++++
+ app/routes.ts                                      |    1 +
+ app/routes/admin.refunds.tsx                       |  418 +++++
+ app/routes/courses.$slug.refund.ts                 |  210 +--
+ app/routes/courses.$slug.tsx                       |  143 +-
+ app/routes/redeem.$code.tsx                        |   45 +-
+ app/routes/settings.tsx                            |  103 +-
+ app/routes/team.tsx                                |  139 +-
+ ...01-approving-a-refund-request-keeps-progress.md |    3 +
+ .../0002-a-place-on-a-course-ends-at-approval.md   |    8 +
+ ...0003-team-licence-refunds-are-all-or-nothing.md |    8 +
+ ...-place-on-a-course-is-not-tied-to-a-purchase.md |    7 +
+ drizzle/0011_volatile_sasquatch.sql                |    2 +
+ drizzle/meta/0011_snapshot.json                    | 1610 ++++++++++++++++++++
+ drizzle/meta/_journal.json                         |    7 +
+ scripts/seed.ts                                    |   17 +-
+ 21 files changed, 3726 insertions(+), 366 deletions(-)

@@ -1,0 +1,8 @@
+08a32d0 add-grill-and-domain-skills: Add the grilling and domain modelling skills
+f3c2c8e seed-liams-refund: Price Introduction to TypeScript at $79 and give Liam a Refund
+13465da create-glossary-and-fix-refund-drift: Create the glossary and rename to Refund
+5bbfdee admin-refund-approval-adr: Let admins approve and decline Refunds
+093b039 seed-bloated-glossary: Add glossary roles and watch time
+c196393 prune-the-glossary: Prune the glossary
+42593ea seed-adr-pile: Grow the ADRs until they are a problem
+cf2dbbc prune-the-adr-pile: Prune the ADRs

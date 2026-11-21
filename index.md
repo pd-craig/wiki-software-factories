@@ -1,0 +1,37 @@
+# Index
+
+## Lessons: Domain Language
+- [01 — Domain Language](wiki/lessons/01-domain-language.md): invented names, drift, ubiquitous language
+- [02 — Using /grill-with-docs](wiki/lessons/02-using-grill-with-docs.md): first glossary, renaming the refund flow *(reconstructed)*
+- [03 — ADRs](wiki/lessons/03-adrs.md): format, three criteria, whole-days refund window
+- [04 — Writing an ADR](wiki/lessons/04-writing-an-adr.md): refund approval, scenario testing, ADRs 0001–0004
+- [05 — Pruning the Glossary](wiki/lessons/05-pruning-the-glossary.md): pruning rules, Student, Enrollment
+- [06 — Pruning the ADR pile](wiki/lessons/06-pruning-the-adrs.md): ADRs 0005–0012 *(reconstructed)*
+
+## Concepts
+- [Ubiquitous language](wiki/concepts/ubiquitous-language.md): same term in talk, UI, code
+- [Language drift & invented names](wiki/concepts/language-drift.md): why it happens, how to spot it
+- [GLOSSARY.md](wiki/concepts/glossary.md): format and rules
+- [Glossary pruning](wiki/concepts/glossary-pruning.md): what to cut, what to keep
+- [ADR](wiki/concepts/adr.md): format, three criteria, what qualifies
+- [Primary vs secondary sources](wiki/concepts/primary-vs-secondary-sources.md): code is truth; docs fill gaps
+- [Grilling](wiki/concepts/grilling.md): design tree, frontier, rounds
+- [/grill-with-docs](wiki/concepts/grill-with-docs.md): grilling + domain-modeling behaviours
+- [Scenario testing](wiki/concepts/scenario-testing.md): named stories that expose glossary gaps
+
+## Cadence (demo app)
+- [Cadence](wiki/cadence/cadence.md): cast, refund rules, key files
+- [Glossary evolution](wiki/cadence/glossary-evolution.md): v1→v4 full text
+- [ADR log](wiki/cadence/adr-log.md): all 12 ADRs, kept and deleted
+
+## Practice
+- [Cheat sheet](wiki/practice/cheatsheet.md)
+- [Quiz](wiki/practice/quiz.md)
+- [Cruise exercises](wiki/practice/cruise-exercises.md)
+
+## Raw sources
+- `raw/lessons/domain-language/`: lecture markdown as downloaded
+- `raw/transcripts/`: whisper transcripts of lecture videos
+- `raw/skills/`: grill-with-docs, grilling, grill-me, domain-modeling (+ ADR/GLOSSARY formats) at `add-grill-and-domain-skills`
+- `raw/snapshots/<checkpoint>/`: GLOSSARY.md, docs/adr/, commit message, selected diffs
+- `raw/all-course-checkpoints.txt`: every lesson checkpoint slug in course order

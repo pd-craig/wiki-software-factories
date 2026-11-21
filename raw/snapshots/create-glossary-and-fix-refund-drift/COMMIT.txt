@@ -1,0 +1,14 @@
+# create-glossary-and-fix-refund-drift: Create the glossary and rename to Refund
+
+
+
+ GLOSSARY.md                        |   36 +
+ app/db/schema.ts                   |    4 +-
+ app/routes/courses.$slug.refund.ts |   38 +-
+ app/routes/courses.$slug.tsx       |   58 +-
+ app/routes/settings.tsx            |   34 +-
+ drizzle/0010_cuddly_red_skull.sql  |   20 +
+ drizzle/meta/0010_snapshot.json    | 1596 ++++++++++++++++++++++++++++++++++++
+ drizzle/meta/_journal.json         |    7 +
+ scripts/seed.ts                    |   21 +-
+ 9 files changed, 1733 insertions(+), 81 deletions(-)

@@ -1,0 +1,11 @@
+# seed-bloated-glossary: Add glossary roles and watch time
+
+
+
+ GLOSSARY.md                                  | 44 ++++++++++++++++++++
+ app/lib/enrollments.test.ts                  | 12 ++++++
+ app/lib/enrollments.ts                       |  4 ++
+ app/lib/refund-rules.ts                      |  2 +-
+ app/lib/refunds.server.ts                    |  2 +-
+ app/routes/instructor.$courseId.students.tsx | 62 ++++++++++++++++++++++++++--
+ 6 files changed, 121 insertions(+), 5 deletions(-)

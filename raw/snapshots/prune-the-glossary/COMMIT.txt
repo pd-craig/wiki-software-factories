@@ -1,0 +1,24 @@
+# prune-the-glossary: Prune the glossary
+
+Drop implementation and general programming entries (tables, columns,
+components, Loader, cwd, Slug). Define Student, Enrollment and Lapsed,
+stop hardcoding the Watch Limit, and use Student/Enrollment in place of
+learner/"place on a course" across the glossary, ADRs and code comments.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+
+ GLOSSARY.md                                        | 81 +++++++++-------------
+ app/db/schema.ts                                   |  2 +-
+ app/lib/enrollments.test.ts                        |  4 +-
+ app/lib/enrollments.ts                             |  2 +-
+ app/lib/refunds.server.test.ts                     |  8 +--
+ app/lib/refunds.server.ts                          |  8 +--
+ app/routes/instructor.$courseId.students.tsx       |  2 +-
+ app/routes/instructor.analytics.tsx                |  2 +-
+ ...01-approving-a-refund-request-keeps-progress.md |  4 +-
+ .../0002-a-place-on-a-course-ends-at-approval.md   |  8 ---
+ docs/adr/0002-an-enrollment-ends-at-approval.md    |  8 +++
+ ...-place-on-a-course-is-not-tied-to-a-purchase.md |  7 --
+ ...0004-an-enrollment-is-not-tied-to-a-purchase.md |  7 ++
+ 13 files changed, 62 insertions(+), 81 deletions(-)

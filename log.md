@@ -1,0 +1,6 @@
+# Log
+
+## [2026-11-20] ingest | Domain Language section
+- Sources: lecture markdown 01, 03, 04 (lecture + solution), 05 (lecture + solution) from `software-factories/Domain Language/`; whisper transcript of 01 video; upstream `ai-hero-dev/cohort-005-project` branch `live-run-through` checkpoints `add-grill-and-domain-skills` … `prune-the-adr-pile`.
+- Lesson 02 (Using /grill-with-docs) and 06 (ADR pruning) not downloaded; reconstructed from commits and flagged.
+- Created lessons 01–06, 9 concept pages, 3 Cadence pages, 3 practice pages, offline `site.html`.

@@ -1,0 +1,148 @@
+commit c1963937ff64c5887bec8756e381e8c65e345926
+Author: Matt Pocock <mattpocockvoice@gmail.com>
+Date:   Tue Oct 6 10:08:13 2026 +0100
+
+    prune-the-glossary: Prune the glossary
+    
+    Drop implementation and general programming entries (tables, columns,
+    components, Loader, cwd, Slug). Define Student, Enrollment and Lapsed,
+    stop hardcoding the Watch Limit, and use Student/Enrollment in place of
+    learner/"place on a course" across the glossary, ADRs and code comments.
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+diff --git a/app/db/schema.ts b/app/db/schema.ts
+index 23149be..b15f7a4 100644
+--- a/app/db/schema.ts
++++ b/app/db/schema.ts
+@@ -240,7 +240,7 @@ export const refunds = sqliteTable(
+       .notNull()
+       .$type<RefundStatus>()
+       .default(RefundStatus.Open),
+-    // The learner's own words, in the box on the course page.
++    // The student's own words, in the box on the course page.
+     reason: text("reason").notNull(),
+     // Null until someone approves — a declined request refunds nothing.
+     amountRefunded: integer("amount_refunded"),
+diff --git a/app/lib/enrollments.test.ts b/app/lib/enrollments.test.ts
+index ff06c95..4fd29ec 100644
+--- a/app/lib/enrollments.test.ts
++++ b/app/lib/enrollments.test.ts
+@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
+ import { isLapsed } from "./enrollments";
+ 
+ describe("isLapsed", () => {
+-  it("is false while the learner still has a place on the course", () => {
++  it("is false while the student still has an Enrollment", () => {
+     expect(isLapsed({ enrollmentId: 12 })).toBe(false);
+   });
+ 
+-  it("is true once the learner's place has been taken away", () => {
++  it("is true once the student's Enrollment has ended", () => {
+     expect(isLapsed({ enrollmentId: null })).toBe(true);
+   });
+ });
+diff --git a/app/lib/enrollments.ts b/app/lib/enrollments.ts
+index 6d14689..6457142 100644
+--- a/app/lib/enrollments.ts
++++ b/app/lib/enrollments.ts
+@@ -1,4 +1,4 @@
+-/** A learner on the roster who no longer has a place on the course. */
++/** A student on the roster who no longer has an Enrollment. */
+ export function isLapsed(student: { enrollmentId: number | null }): boolean {
+   return student.enrollmentId === null;
+ }
+diff --git a/app/lib/refunds.server.test.ts b/app/lib/refunds.server.test.ts
+index 5099ccf..f0549c5 100644
+--- a/app/lib/refunds.server.test.ts
++++ b/app/lib/refunds.server.test.ts
+@@ -258,7 +258,7 @@ describe("the refund offer on the course page", () => {
+ });
+ 
+ describe("approving a Refund Request", () => {
+-  it("removes the buyer's place on the course but keeps their progress", () => {
++  it("removes the buyer's Enrollment but keeps their progress", () => {
+     const purchase = buyForSelf(base.user.id);
+     db.insert(schema.lessonProgress)
+       .values({
+@@ -293,10 +293,10 @@ describe("approving a Refund Request", () => {
+     });
+   });
+ 
+-  it("keeps the buyer's place if they also hold a Claimed Seat for the course", () => {
++  it("keeps the buyer's Enrollment if they also hold a Claimed Seat for the course", () => {
+     const priya = addLearner("Priya");
+     const { seats } = buySeats(priya.id, 2);
+-    // Liam claims a Seat first, so his place on the course came from it.
++    // Liam claims a Seat first, so his Enrollment came from it.
+     claimSeat(seats[0].id, base.user.id);
+     const purchase = db
+       .insert(schema.purchases)
+@@ -380,7 +380,7 @@ describe("declining a Refund Request", () => {
+     });
+   });
+ 
+-  it("keeps the buyer's place and lets them raise a new Refund Request", () => {
++  it("keeps the buyer's Enrollment and lets them raise a new Refund Request", () => {
+     const purchase = buyForSelf(base.user.id);
+     const id = raise(purchase.id, base.user.id);
+ 
+diff --git a/app/lib/refunds.server.ts b/app/lib/refunds.server.ts
+index 44325d3..3ef81c0 100644
+--- a/app/lib/refunds.server.ts
++++ b/app/lib/refunds.server.ts
+@@ -315,7 +315,7 @@ export type RefundOffer = {
+ };
+ 
+ /**
+- * What the course page offers a learner who wants their money back: their
++ * What the course page offers a student who wants their money back: their
+  * newest Individual Purchase of the course, if it can be refunded. Team
+  * Licences are refunded from the team page instead.
+  */
+@@ -497,7 +497,7 @@ export function listRefundRequestsForReview(
+       daysSincePurchase: Math.max(0, Math.floor(msSincePurchase / 86_400_000)),
+       figures,
+       ruleBreaks,
+-      // A Claimed Seat belongs to another learner, so the only way out of
++      // A Claimed Seat belongs to another student, so the only way out of
+       // that request is a decline. See docs/adr/0003.
+       canApprove:
+         row.status === RefundStatus.Open && !ruleBreaks.includes("seat_claimed"),
+@@ -605,8 +605,8 @@ function findOpenRefundRequest(
+ /**
+  * Approves an Open Refund Request and ends what its Purchase granted.
+  *
+- * - An Individual Purchase: the buyer loses their place on the course, unless
+- *   they also hold a Claimed Seat for it (docs/adr/0004). Their progress stays
++ * - An Individual Purchase: the buyer loses their Enrollment, unless
++ *   they also hold a Claimed Seat for the course (docs/adr/0004). Their progress stays
+  *   (docs/adr/0001).
+  * - A Team Licence: its Unclaimed Seats can never be claimed. Refused if any
+  *   Seat has been claimed (docs/adr/0003).
+diff --git a/app/routes/instructor.$courseId.students.tsx b/app/routes/instructor.$courseId.students.tsx
+index 962440f..94ccea5 100644
+--- a/app/routes/instructor.$courseId.students.tsx
++++ b/app/routes/instructor.$courseId.students.tsx
+@@ -43,7 +43,7 @@ function getCourseEnrolledStudents(courseId: number) {
+     .all();
+ }
+ 
+-// Learners whose place was taken away keep their progress, so they still show
++// Students who lost their Enrollment keep their progress, so they still show
+ // on the roster. They have no Enrollment, so their purchase date stands in.
+ function getCourseLapsedStudents(courseId: number, enrolledUserIds: number[]) {
+   const lessonIds = getCourseLessonIds(courseId);
+diff --git a/app/routes/instructor.analytics.tsx b/app/routes/instructor.analytics.tsx
+index 7ebf3bb..13d86f2 100644
+--- a/app/routes/instructor.analytics.tsx
++++ b/app/routes/instructor.analytics.tsx
+@@ -1662,7 +1662,7 @@ export default function InstructorAnalytics({
+               <StatCard
+                 label="Enrolled students"
+                 value={audience.studentCount}
+-                hint={`Learners with access, seats included.${
++                hint={`Students with access, seats included.${
+                   audience.revenuePerStudentCents === null
+                     ? ""
+                     : ` ${formatMoney(

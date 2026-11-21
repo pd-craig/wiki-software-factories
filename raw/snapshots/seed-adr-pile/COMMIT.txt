@@ -1,0 +1,21 @@
+# seed-adr-pile: Grow the ADRs until they are a problem
+
+
+
+ .gitignore                                         |  2 +
+ app/lib/country.server.test.ts                     | 58 ++---------------
+ app/lib/country.server.ts                          | 21 +------
+ app/lib/mailer.server.test.ts                      | 25 ++++++++
+ app/lib/mailer.server.ts                           | 72 ++++++++++++++++++++++
+ app/lib/refunds.server.ts                          |  5 +-
+ app/lib/utils.test.ts                              | 46 ++++++++++++++
+ app/routes/admin.refunds.tsx                       |  5 +-
+ app/routes/courses.$slug.refund.ts                 |  5 +-
+ docs/adr/0005-store-money-as-integer-cents.md      | 12 ++++
+ docs/adr/0006-one-sqlite-file-through-drizzle.md   | 12 ++++
+ docs/adr/0007-use-lucide-react-for-icons.md        |  3 +
+ .../0008-look-up-unknown-countries-with-ip-api.md  | 12 ++++
+ ...09-record-the-buyers-country-on-the-purchase.md |  7 +++
+ .../adr/0010-refund-emails-go-to-the-server-log.md |  7 +++
+ ...11-use-prettier-and-leave-its-settings-alone.md |  3 +
+ 16 files changed, 215 insertions(+), 80 deletions(-)

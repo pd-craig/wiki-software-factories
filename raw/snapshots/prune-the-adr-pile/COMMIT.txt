@@ -1,0 +1,12 @@
+# prune-the-adr-pile: Prune the ADRs
+
+Delete ADRs that record no real decision (icons, ip-api lookup, server-log emails, Prettier), update 0009, and add 0012: charge full price when the country is unknown.
+
+
+ docs/adr/0007-use-lucide-react-for-icons.md                  |  3 ---
+ docs/adr/0008-look-up-unknown-countries-with-ip-api.md       | 12 ------------
+ docs/adr/0009-record-the-buyers-country-on-the-purchase.md   |  4 ++--
+ docs/adr/0010-refund-emails-go-to-the-server-log.md          |  7 -------
+ docs/adr/0011-use-prettier-and-leave-its-settings-alone.md   |  3 ---
+ .../0012-charge-full-price-when-the-country-is-unknown.md    | 12 ++++++++++++
+ 6 files changed, 14 insertions(+), 27 deletions(-)
