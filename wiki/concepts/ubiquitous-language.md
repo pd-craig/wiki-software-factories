@@ -20,4 +20,4 @@
 - Different names per layer ("Cancel" in UI, "Reversal" in email, "Chargeback" in settings).
 - Leaving "broken windows" because renaming felt expensive. With agents it's cheap.
 
-**See also:** [Language drift](language-drift.md) · [Glossary](glossary.md) · [Lesson 01](../lessons/01-domain-language.md)
+**See also:** [Language drift](language-drift.md) · [Glossary](glossary.md) · [Lesson 01](../02-domain-language/01-domain-language.md)

@@ -17,7 +17,7 @@ Every ADR the course created, with its fate. Final set = state at `prune-the-adr
 | 0011 | Use Prettier, leave settings alone | seeded (06) | **Deleted** |
 | 0012 | Charge full price when the country is unknown | lesson 06 | New |
 
-Criteria refresher → [ADR](../concepts/adr.md). Exercise → [Lesson 06](../lessons/06-pruning-adrs.md).
+Criteria refresher → [ADR](../concepts/adr.md). Exercise → [Lesson 06](../02-domain-language/06-pruning-adrs.md).
 
 ## Final ADRs
 

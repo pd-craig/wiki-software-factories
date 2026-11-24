@@ -1,12 +1,17 @@
-"""Build site.html: the whole wiki as one offline-readable page.
+"""Build site.html (the whole wiki as one offline-readable page) and COURSE.md.
 
     python3 build-site.py                 # build
     python3 build-site.py --fetch-images  # first download lecture images into assets/
 
-Wiki pages are listed in PAGES; every lecture in raw/lessons/<section>/ is added
-automatically, grouped by course section. Each lecture/solution page gets its
-video (videos/<section>/NN-slug[-solution].mp4) and a folded transcript
-(raw/transcripts/<section>/<same name>.txt).
+Pages follow the course: one nav group per section, in the website's order
+(raw/course-manifest.json), each lecture followed by its solution and my notes
+(wiki/<NN-section>/NN-*.md). Each lecture/solution page gets its video
+(videos/<NN-section>/NN-slug[-solution].mp4) and a folded transcript
+(raw/transcripts/<NN-section>/<same name>.txt). Concepts, Cadence, Practice and
+the course skills come after the course, as reference.
+
+COURSE.md is the same order as one markdown table per section, for Obsidian or
+any file browser. It is generated: edit this script, not COURSE.md.
 
 site.html loads images from assets/ and videos from videos/, so keep those two
 folders next to it when copying the wiki anywhere (phone, USB stick).
@@ -15,76 +20,111 @@ import glob, html, json, os, re, sys, urllib.parse, urllib.request
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
-SECTIONS = [  # raw/lessons/<dir>, display name: course order
-    ("before-we-start", "Before We Start"),
-    ("domain-language", "Domain Language"),
-    ("wayfinder", "Wayfinder"),
-    ("review", "Review"),
-    ("codebase-design", "Codebase Design"),
-    ("feedback-loops", "Feedback Loops"),
-    ("software-factory-part-one", "Software Factory Part One"),
-    ("software-factory-part-two", "Software Factory Part Two"),
-    ("office-hours", "Office Hours"),
+SECTIONS = [  # folder under raw/lessons, raw/transcripts, videos and wiki; display name. Course order.
+    ("01-before-we-start", "Before We Start"),
+    ("02-domain-language", "Domain Language"),
+    ("03-wayfinder", "Wayfinder"),
+    ("04-review", "Review"),
+    ("05-codebase-design", "Codebase Design"),
+    ("06-feedback-loops", "Feedback Loops"),
+    ("07-software-factory-part-one", "Software Factory Part One"),
+    ("08-software-factory-part-two", "Software Factory Part Two"),
+    ("09-office-hours", "Office Hours"),
 ]
 
-# (path, nav title, nav group, number shown in nav)
-PAGES = [
-    ("README.md", "Start here", "Orientation", ""),
-    ("index.md", "Index", "Orientation", ""),
-    ("wiki/lessons/01-domain-language.md", "Domain Language", "Wiki: Domain Language", "01"),
-    ("wiki/lessons/02-using-grill-with-docs.md", "Using /grill-with-docs ★", "Wiki: Domain Language", "02"),
-    ("wiki/lessons/03-adrs.md", "ADRs", "Wiki: Domain Language", "03"),
-    ("wiki/lessons/04-writing-an-adr.md", "Writing an ADR", "Wiki: Domain Language", "04"),
-    ("wiki/lessons/05-pruning-the-glossary.md", "Pruning the Glossary", "Wiki: Domain Language", "05"),
-    ("wiki/lessons/06-pruning-adrs.md", "Pruning ADRs", "Wiki: Domain Language", "06"),
-    ("wiki/lessons/07-q-and-a.md", "Q&A", "Wiki: Domain Language", "07"),
-    ("wiki/concepts/ubiquitous-language.md", "Ubiquitous language", "Concepts", ""),
-    ("wiki/concepts/language-drift.md", "Language drift", "Concepts", ""),
-    ("wiki/concepts/glossary.md", "GLOSSARY.md", "Concepts", ""),
-    ("wiki/concepts/glossary-pruning.md", "Glossary pruning", "Concepts", ""),
-    ("wiki/concepts/adr.md", "ADR", "Concepts", ""),
-    ("wiki/concepts/primary-vs-secondary-sources.md", "Primary vs secondary", "Concepts", ""),
-    ("wiki/concepts/grilling.md", "Grilling", "Concepts", ""),
-    ("wiki/concepts/grill-with-docs.md", "/grill-with-docs", "Concepts", ""),
-    ("wiki/concepts/scenario-testing.md", "Scenario testing", "Concepts", ""),
-    ("wiki/cadence/cadence.md", "Cadence", "Cadence (demo app)", ""),
-    ("wiki/cadence/glossary-evolution.md", "Glossary evolution", "Cadence (demo app)", ""),
-    ("wiki/cadence/adr-log.md", "ADR log", "Cadence (demo app)", ""),
-    ("wiki/practice/cheatsheet.md", "Cheat sheet", "Practice", ""),
-    ("wiki/practice/quiz.md", "Quiz", "Practice", ""),
-    ("wiki/practice/cruise-exercises.md", "Cruise exercises", "Practice", ""),
+REFERENCE = [  # (path, nav title, nav group): wiki pages outside the course flow
+    ("wiki/concepts/ubiquitous-language.md", "Ubiquitous language", "Concepts"),
+    ("wiki/concepts/language-drift.md", "Language drift", "Concepts"),
+    ("wiki/concepts/glossary.md", "GLOSSARY.md", "Concepts"),
+    ("wiki/concepts/glossary-pruning.md", "Glossary pruning", "Concepts"),
+    ("wiki/concepts/adr.md", "ADR", "Concepts"),
+    ("wiki/concepts/primary-vs-secondary-sources.md", "Primary vs secondary", "Concepts"),
+    ("wiki/concepts/grilling.md", "Grilling", "Concepts"),
+    ("wiki/concepts/grill-with-docs.md", "/grill-with-docs", "Concepts"),
+    ("wiki/concepts/scenario-testing.md", "Scenario testing", "Concepts"),
+    ("wiki/cadence/cadence.md", "Cadence", "Cadence (demo app)"),
+    ("wiki/cadence/glossary-evolution.md", "Glossary evolution", "Cadence (demo app)"),
+    ("wiki/cadence/adr-log.md", "ADR log", "Cadence (demo app)"),
+    ("wiki/practice/cheatsheet.md", "Cheat sheet", "Practice"),
+    ("wiki/practice/quiz.md", "Quiz", "Practice"),
+    ("wiki/practice/cruise-exercises.md", "Cruise exercises", "Practice"),
 ]
 
-
-def wiki_section_pages(d, name):
-    """wiki/<d>/README.md (overview) then NN-*.md, titled from each page's H1."""
-    out = []
-    readme = os.path.join(BASE, "wiki", d, "README.md")
-    if os.path.exists(readme):
-        out.append((os.path.relpath(readme, BASE), "Overview", "Wiki: " + name, ""))
-    for f in sorted(glob.glob(os.path.join(BASE, "wiki", d, "[0-9][0-9]-*.md"))):
-        h1 = open(f).readline().lstrip("# ").strip()
-        title = re.sub(r"^.*? — ", "", h1)
-        title = re.sub(r"\s*\((exercise \+ solution|design exercise|optional)\)\s*$", "", title)
-        out.append((os.path.relpath(f, BASE), title, "Wiki: " + name, os.path.basename(f)[:2]))
-    return out
+MANIFEST = json.load(open(os.path.join(BASE, "raw/course-manifest.json")))
 
 
-# Wiki pages for every section, in course order; Domain Language's live above.
-_dl = PAGES[2:]
-PAGES[2:] = wiki_section_pages("before-we-start", "Before We Start") + _dl
-for d, name in SECTIONS[2:]:
-    PAGES += wiki_section_pages(d, name)
-for d, name in SECTIONS:
-    for f in sorted(glob.glob(os.path.join(BASE, "raw/lessons", d, "*.md"))):
-        fn = os.path.basename(f)[:-3]
-        nn, _, title = fn.partition(" - ")
-        PAGES.append((os.path.relpath(f, BASE), title, "Course: " + name, nn))
-for f in sorted(glob.glob(os.path.join(BASE, "raw/skills/*.md"))):
-    PAGES.append((os.path.relpath(f, BASE), os.path.basename(f)[:-3], "Source: skills", ""))
-PAGES += [("schema/AGENTS.md", "Wiki schema", "Meta", ""), ("log.md", "Log", "Meta", "")]
+def page(rel, title, group, num="", eyebrow=None, label=None, sub=False):
+    """One reader page. eyebrow: line above the H1; label: name on prev/next; sub: indented in nav."""
+    return {"rel": rel, "title": title, "group": group, "num": num,
+            "eyebrow": eyebrow or group, "label": label or title, "sub": sub}
+
+
+def section_overview(d):
+    p = os.path.join("wiki", d, "README.md")
+    return p if os.path.exists(os.path.join(BASE, p)) else None
+
+
+def lesson_notes(d, nn):
+    hits = sorted(glob.glob(os.path.join(BASE, "wiki", d, nn + "-*.md")))
+    return os.path.relpath(hits[0], BASE) if hits else None
+
+
+def course():
+    """[(section number, folder, name, [manifest lessons])] in course order."""
+    return [(i, d, name, [l for l in MANIFEST if l["section"] == d])
+            for i, (d, name) in enumerate(SECTIONS, 1)]
+
+
+PAGES = [page("README.md", "Start here", "Orientation"),
+         page("COURSE.md", "Course outline", "Orientation"),
+         page("index.md", "Index", "Orientation")]
+for i, d, name, lessons in course():
+    group, where = f"{i} · {name}", f"Section {i} of {len(SECTIONS)} · {name}"
+    if section_overview(d):
+        PAGES.append(page(section_overview(d), "Section notes", group,
+                          eyebrow=f"{where} · my notes", label=f"{i} · {name}: section notes"))
+    for l in lessons:
+        at, code = f"{where} · Lesson {int(l['nn'])} of {len(lessons)}", f"{i}.{l['nn']}"
+        PAGES.append(page(l["lecture"]["markdown"], l["title"], group, num=l["nn"],
+                          eyebrow=at, label=f"{code} {l['title']}"))
+        if l.get("solution"):
+            PAGES.append(page(l["solution"]["markdown"], "Solution", group, sub=True,
+                              eyebrow=at + " · solution", label=f"{code} {l['title']}: solution"))
+        if lesson_notes(d, l["nn"]):
+            PAGES.append(page(lesson_notes(d, l["nn"]), "My notes", group, sub=True,
+                              eyebrow=at + " · my notes", label=f"{code} {l['title']}: my notes"))
+PAGES += [page(*r) for r in REFERENCE]
+PAGES += [page(os.path.relpath(f, BASE), os.path.basename(f)[:-3], "Source: skills")
+          for f in sorted(glob.glob(os.path.join(BASE, "raw/skills/*.md")))]
+PAGES += [page("schema/AGENTS.md", "Wiki schema", "Meta"), page("log.md", "Log", "Meta")]
 
 IMG_RE = re.compile(r"https://res\.cloudinary\.com/[^\s)\"']+\.(?:png|jpe?g|gif|webp)")
+MEDIA_RE = re.compile(r"\.(mp4|vtt|txt|png|jpe?g|gif|webp)$", re.I)
+
+
+def write_course_outline():
+    q = lambda p: urllib.parse.quote(p)
+    out = ["# Course outline", "",
+           "Every lesson in the website's order. Generated by `build-site.py` from "
+           "`raw/course-manifest.json`, so don't edit it by hand.", "",
+           "In `site.html` the nav, **Next** and the ←/→ keys walk this same order. "
+           "In Obsidian, the numbered folders sort the same way.", ""]
+    for i, d, name, lessons in course():
+        out += [f"## {i} · {name}", ""]
+        if section_overview(d):
+            out += [f"Section notes: [overview]({q(section_overview(d))})", ""]
+        out += ["| # | Lesson | Solution | Videos | My notes |", "|---|---|---|---|---|"]
+        for l in lessons:
+            lec, sol = l["lecture"], l.get("solution") or {}
+            vids = [f"[▶ lecture]({q(lec['video'])})"] if lec.get("video") else []
+            vids += [f"[▶ solution]({q(sol['video'])})"] if sol.get("video") else []
+            solution = "[solution](%s)" % q(sol["markdown"]) if sol.get("markdown") else ""
+            notes = lesson_notes(d, l["nn"])
+            notes = "[notes](%s)" % q(notes) if notes else ""
+            out.append(f"| {i}.{l['nn']} | [{l['title']}]({q(lec['markdown'])}) "
+                       f"| {solution} | {' · '.join(vids)} | {notes} |")
+        out.append("")
+    open(os.path.join(BASE, "COURSE.md"), "w").write("\n".join(out))
 
 
 def page_id(rel):
@@ -98,8 +138,8 @@ def asset_path(url):
 
 def fetch_images():
     urls = set()
-    for rel, *_ in PAGES:
-        urls |= set(IMG_RE.findall(open(os.path.join(BASE, rel)).read()))
+    for p in PAGES:
+        urls |= set(IMG_RE.findall(open(os.path.join(BASE, p["rel"])).read()))
     for url in sorted(urls):
         dest = asset_path(url)
         if not os.path.exists(dest):
@@ -135,6 +175,7 @@ def clean_course_jsx(md):
 
 
 def rewrite_links(md, rel, known):
+    """Links to pages become page ids; links to videos/transcripts become paths relative to site.html."""
     here = os.path.dirname(rel)
 
     def link(m):
@@ -143,7 +184,11 @@ def rewrite_links(md, rel, known):
             return m.group(0)
         path = os.path.normpath(os.path.join(here, urllib.parse.unquote(target.split("#")[0])))
         pid = page_id(path)
-        return f"[{text}](./{pid})" if pid in known else m.group(0)
+        if pid in known:
+            return f"[{text}](./{pid})"
+        if MEDIA_RE.search(path) and os.path.exists(os.path.join(BASE, path)):
+            return f"[{text}]({urllib.parse.quote(path)})"
+        return m.group(0)
     return re.sub(r"(?<!!)\[([^\]]*)\]\(([^)\s]+)\)", link, md)
 
 
@@ -155,16 +200,15 @@ def local_images(md):
 
 
 def media_for(rel):
-    """(video path, transcript path) pairs for a lecture/solution page or wiki lesson."""
+    """(video path, transcript path) pairs for a lecture/solution page or a lesson's notes page."""
     m = re.match(r"raw/lessons/([^/]+)/(\d\d) - .*?( - Solution)?\.md$", rel)
     if m:
         section, nn, kinds = m.group(1), m.group(2), [bool(m.group(3))]
     else:
-        m = re.match(r"wiki/([^/]+)/(\d\d)-", rel)
+        m = re.match(r"wiki/(\d\d-[^/]+)/(\d\d)-", rel)
         if not m:
             return []
-        section = "domain-language" if m.group(1) == "lessons" else m.group(1)
-        nn, kinds = m.group(2), [False, True]
+        section, nn, kinds = m.group(1), m.group(2), [False, True]
     out = []
     for solution in kinds:
         for v in sorted(glob.glob(os.path.join(BASE, "videos", section, nn + "-*.mp4"))):
@@ -197,12 +241,14 @@ def media_block(rel):
 
 
 def main():
+    write_course_outline()
     if "--fetch-images" in sys.argv:
         os.makedirs(os.path.join(BASE, "assets"), exist_ok=True)
         fetch_images()
-    known = {page_id(rel) for rel, *_ in PAGES}
+    known = {page_id(p["rel"]) for p in PAGES}
     pages = []
-    for rel, title, group, num in PAGES:
+    for p in PAGES:
+        rel = p["rel"]
         md = open(os.path.join(BASE, rel)).read()
         if rel.startswith("raw/lessons/"):
             md = clean_course_jsx(md)
@@ -212,7 +258,8 @@ def main():
             head, sep, rest = md.partition("\n")
             md = head + sep + "\n" + vids + rest
         md += trans
-        pages.append({"id": page_id(rel), "file": rel, "title": title, "group": group, "num": num, "md": md})
+        pages.append({"id": page_id(rel), "file": rel, "md": md,
+                      **{k: p[k] for k in ("title", "group", "num", "eyebrow", "label", "sub")}})
 
     data = json.dumps(pages, ensure_ascii=False).replace("</", "<\\/")
     vendor = lambda f: open(os.path.join(BASE, "vendor", f)).read().replace("</script", "<\\/script")
@@ -220,8 +267,8 @@ def main():
     out = out.replace("__MARKED__", vendor("marked.min.js")).replace("__HLJS__", vendor("highlight.min.js"))
     out = out.replace("__DATA__", data)
     open(os.path.join(BASE, "site.html"), "w").write(out)
-    nvid = sum(len(media_for(rel)) for rel, *_ in PAGES if rel.startswith("raw/"))
-    print(f"wrote site.html: {len(pages)} pages, {nvid} videos linked, {len(out) // 1024} KB")
+    nvid = sum(len(media_for(p["rel"])) for p in PAGES if p["rel"].startswith("raw/"))
+    print(f"wrote COURSE.md and site.html: {len(pages)} pages, {nvid} videos linked, {len(out) // 1024} KB")
 
 
 if __name__ == "__main__":

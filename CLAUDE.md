@@ -1,1 +1,1 @@
-schema/AGENTS.md
+@schema/AGENTS.md

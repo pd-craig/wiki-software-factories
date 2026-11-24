@@ -1,1046 +1,1046 @@
 [
  {
-  "section": "before-we-start",
+  "section": "01-before-we-start",
   "nn": "01",
   "title": "Where We're Going",
   "slug": "where-we-re-going-d06ba8e1",
   "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/where-we-re-going-d06ba8e1",
   "lecture": {
-   "markdown": "raw/lessons/before-we-start/01 - Where We're Going.md",
+   "markdown": "raw/lessons/01-before-we-start/01 - Where We're Going.md",
    "playback": "qliYuIE01X3fhH8B9ovpGex5701SGLvfx4ZUNT3200XWoc",
-   "video": "videos/before-we-start/01-where-we-re-going.mp4"
+   "video": "videos/01-before-we-start/01-where-we-re-going.mp4"
   }
  },
  {
-  "section": "before-we-start",
+  "section": "01-before-we-start",
   "nn": "02",
   "title": "Which Model Should I Use?",
   "slug": "which-model-should-i-use-3b6a698e",
   "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/which-model-should-i-use-3b6a698e",
   "lecture": {
-   "markdown": "raw/lessons/before-we-start/02 - Which Model Should I Use.md",
+   "markdown": "raw/lessons/01-before-we-start/02 - Which Model Should I Use.md",
    "playback": "Wc6nmZ5XrbuocVBIkE9gpHfmRV7Fq02QhO26TAVtgvOA",
-   "video": "videos/before-we-start/02-which-model-should-i-use.mp4"
+   "video": "videos/01-before-we-start/02-which-model-should-i-use.mp4"
   }
  },
  {
-  "section": "before-we-start",
+  "section": "01-before-we-start",
   "nn": "03",
   "title": "Setting Up Your Agent",
   "slug": "setting-up-your-agent-fcf1b5a7",
   "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/setting-up-your-agent-fcf1b5a7",
   "lecture": {
-   "markdown": "raw/lessons/before-we-start/03 - Setting Up Your Agent.md",
+   "markdown": "raw/lessons/01-before-we-start/03 - Setting Up Your Agent.md",
    "playback": "I3duDZ21u7SK7gPoV00V6IQVQVauKz7r9bWst7YsWxaI",
-   "video": "videos/before-we-start/03-setting-up-your-agent.mp4"
+   "video": "videos/01-before-we-start/03-setting-up-your-agent.mp4"
   }
  },
  {
-  "section": "before-we-start",
+  "section": "01-before-we-start",
   "nn": "04",
   "title": "Navigating The Discord",
   "slug": "navigating-the-discord-3527ccdf",
   "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/navigating-the-discord-3527ccdf",
   "lecture": {
-   "markdown": "raw/lessons/before-we-start/04 - Navigating The Discord.md",
+   "markdown": "raw/lessons/01-before-we-start/04 - Navigating The Discord.md",
    "playback": "nYLe3zlEN02ay01lMEvj9300Y7QsGNIJroTo004calM02kRs",
-   "video": "videos/before-we-start/04-navigating-the-discord.mp4"
+   "video": "videos/01-before-we-start/04-navigating-the-discord.mp4"
   }
  },
  {
-  "section": "before-we-start",
+  "section": "01-before-we-start",
   "nn": "05",
   "title": "Office Hours",
   "slug": "office-hours-4fd9fced",
   "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/office-hours-4fd9fced",
   "lecture": {
-   "markdown": "raw/lessons/before-we-start/05 - Office Hours.md",
+   "markdown": "raw/lessons/01-before-we-start/05 - Office Hours.md",
    "playback": "TVtihwymL6hMYEpz1LV5MpBzG7PMPz5czmbmLHGODfQ",
-   "video": "videos/before-we-start/05-office-hours.mp4"
+   "video": "videos/01-before-we-start/05-office-hours.mp4"
   }
  },
  {
-  "section": "before-we-start",
+  "section": "01-before-we-start",
   "nn": "06",
   "title": "Repo Setup",
   "slug": "repo-setup-693da0df",
   "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/repo-setup-693da0df",
   "lecture": {
-   "markdown": "raw/lessons/before-we-start/06 - Repo Setup.md",
+   "markdown": "raw/lessons/01-before-we-start/06 - Repo Setup.md",
    "playback": "bTAePBPMOlUHqO8CJknhzyzJCakE4Wkyq02X7s02OYuyo",
-   "video": "videos/before-we-start/06-repo-setup.mp4"
+   "video": "videos/01-before-we-start/06-repo-setup.mp4"
   }
  },
  {
-  "section": "before-we-start",
+  "section": "01-before-we-start",
   "nn": "07",
   "title": "How To Take This Course",
   "slug": "how-to-take-this-course-b3bed47d",
   "url": "https://www.aihero.dev/workshops/before-we-start-6f02cf09/how-to-take-this-course-b3bed47d",
   "lecture": {
-   "markdown": "raw/lessons/before-we-start/07 - How To Take This Course.md",
+   "markdown": "raw/lessons/01-before-we-start/07 - How To Take This Course.md",
    "playback": "CvXVCENQMqgIHw8r8Ybm8wH02YxCaCum6MC6iXwyzMQU",
-   "video": "videos/before-we-start/07-how-to-take-this-course.mp4"
+   "video": "videos/01-before-we-start/07-how-to-take-this-course.mp4"
   }
  },
  {
-  "section": "domain-language",
+  "section": "02-domain-language",
   "nn": "01",
   "title": "Domain Language",
   "slug": "domain-language-f7d426ac",
   "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/domain-language-f7d426ac",
   "lecture": {
-   "markdown": "raw/lessons/domain-language/01 - domain-language.md",
+   "markdown": "raw/lessons/02-domain-language/01 - domain-language.md",
    "playback": "DsYkwMVFg601YMyW3DeMeiF6jonpD45Y01il69TsSNsAc",
-   "video": "videos/domain-language/01-domain-language.mp4"
+   "video": "videos/02-domain-language/01-domain-language.mp4"
   }
  },
  {
-  "section": "domain-language",
+  "section": "02-domain-language",
   "nn": "02",
   "title": "Using Grill with Docs",
   "slug": "using-grill-with-docs-2b01d781",
   "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/using-grill-with-docs-2b01d781",
   "lecture": {
-   "markdown": "raw/lessons/domain-language/02 - Using Grill with Docs - Lecture.md",
+   "markdown": "raw/lessons/02-domain-language/02 - Using Grill with Docs - Lecture.md",
    "playback": "kwt6ERrQJxM4pzK00VGuJ01JVSsVywKMv7sJFd1jsy46k",
-   "video": "videos/domain-language/02-using-grill-with-docs.mp4"
+   "video": "videos/02-domain-language/02-using-grill-with-docs.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/domain-language/02 - Using Grill with Docs - Solution.md",
+   "markdown": "raw/lessons/02-domain-language/02 - Using Grill with Docs - Solution.md",
    "playback": "aZ02GYBcknAQ00GdEzQ01ns8MS3DyNgRXk02pxn54oNTAcM",
-   "video": "videos/domain-language/02-using-grill-with-docs-solution.mp4"
+   "video": "videos/02-domain-language/02-using-grill-with-docs-solution.mp4"
   }
  },
  {
-  "section": "domain-language",
+  "section": "02-domain-language",
   "nn": "03",
   "title": "ADRs",
   "slug": "adrs-52630d25",
   "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/adrs-52630d25",
   "lecture": {
-   "markdown": "raw/lessons/domain-language/03 - ADRs.md",
+   "markdown": "raw/lessons/02-domain-language/03 - ADRs.md",
    "playback": "AZLTUZqZ01SCu12VnK5SLCa84EJ1vRymt4NS1nGg402OM",
-   "video": "videos/domain-language/03-adrs.mp4"
+   "video": "videos/02-domain-language/03-adrs.mp4"
   }
  },
  {
-  "section": "domain-language",
+  "section": "02-domain-language",
   "nn": "04",
   "title": "Writing an ADR",
   "slug": "writing-an-adr-8f9edbd1",
   "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/writing-an-adr-8f9edbd1",
   "lecture": {
-   "markdown": "raw/lessons/domain-language/04 - Writing an ADR - Lecture.md",
+   "markdown": "raw/lessons/02-domain-language/04 - Writing an ADR - Lecture.md",
    "playback": "dOZDqmctZDAEbeWzIqdYlMalm5jh5c01aN01V86SB2tQc",
-   "video": "videos/domain-language/04-writing-an-adr.mp4"
+   "video": "videos/02-domain-language/04-writing-an-adr.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/domain-language/04 - Writing an ADR - Solution.md",
+   "markdown": "raw/lessons/02-domain-language/04 - Writing an ADR - Solution.md",
    "playback": "a6re003U6uvMUVY86MRDqxshEjEebrSLK00zGO10002XZIQ",
-   "video": "videos/domain-language/04-writing-an-adr-solution.mp4"
+   "video": "videos/02-domain-language/04-writing-an-adr-solution.mp4"
   }
  },
  {
-  "section": "domain-language",
+  "section": "02-domain-language",
   "nn": "05",
   "title": "Pruning the Glossary",
   "slug": "pruning-the-glossary-c63949d5",
   "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/pruning-the-glossary-c63949d5",
   "lecture": {
-   "markdown": "raw/lessons/domain-language/05 - Pruning the Glossary - Lecture.md",
+   "markdown": "raw/lessons/02-domain-language/05 - Pruning the Glossary - Lecture.md",
    "playback": "3jyGY01VMjd2gyCenbxwyRNafMUyH5Z5iqtBzjeP7X00Q",
-   "video": "videos/domain-language/05-pruning-the-glossary.mp4"
+   "video": "videos/02-domain-language/05-pruning-the-glossary.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/domain-language/05 - Pruning the Glossary - Solution.md",
+   "markdown": "raw/lessons/02-domain-language/05 - Pruning the Glossary - Solution.md",
    "playback": "CGMrXXAjiQd1ltFkYU9s01auGQEFJF6X008ycIXaTM93A",
-   "video": "videos/domain-language/05-pruning-the-glossary-solution.mp4"
+   "video": "videos/02-domain-language/05-pruning-the-glossary-solution.mp4"
   }
  },
  {
-  "section": "domain-language",
+  "section": "02-domain-language",
   "nn": "06",
   "title": "Pruning ADRs",
   "slug": "pruning-adrs-c252ac96",
   "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/pruning-adrs-c252ac96",
   "lecture": {
-   "markdown": "raw/lessons/domain-language/06 - Pruning ADRs - Lecture.md",
+   "markdown": "raw/lessons/02-domain-language/06 - Pruning ADRs - Lecture.md",
    "playback": "JgtbaYwQIhqbPbgsqSxDIGA2qXs8avJ6012ZwWW7rqY4",
-   "video": "videos/domain-language/06-pruning-adrs.mp4"
+   "video": "videos/02-domain-language/06-pruning-adrs.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/domain-language/06 - Pruning ADRs - Solution.md",
+   "markdown": "raw/lessons/02-domain-language/06 - Pruning ADRs - Solution.md",
    "playback": "EXbf01qzAhNMb3w5aruT01aODFqCDwJDlLxyD02siNcdI8",
-   "video": "videos/domain-language/06-pruning-adrs-solution.mp4"
+   "video": "videos/02-domain-language/06-pruning-adrs-solution.mp4"
   }
  },
  {
-  "section": "domain-language",
+  "section": "02-domain-language",
   "nn": "07",
   "title": "Q&A",
   "slug": "q-a-2f47f4f9",
   "url": "https://www.aihero.dev/workshops/domain-language-d7e88814/q-a-2f47f4f9",
   "lecture": {
-   "markdown": "raw/lessons/domain-language/07 - Q&A.md",
+   "markdown": "raw/lessons/02-domain-language/07 - Q&A.md",
    "playback": "KQgeex62NpVkFeUnYW6fuy1V7VP3UaeenWUm4xF6tH4",
-   "video": "videos/domain-language/07-q-a.mp4"
+   "video": "videos/02-domain-language/07-q-a.mp4"
   }
  },
  {
-  "section": "wayfinder",
+  "section": "03-wayfinder",
   "nn": "01",
   "title": "The Limits Of One Session",
   "slug": "the-limits-of-one-session-11d3d86f",
   "url": "https://www.aihero.dev/workshops/wayfinder-a3c38c6f/the-limits-of-one-session-11d3d86f",
   "lecture": {
-   "markdown": "raw/lessons/wayfinder/01 - The Limits Of One Session.md",
+   "markdown": "raw/lessons/03-wayfinder/01 - The Limits Of One Session.md",
    "playback": "w9CkBFUVOYXRV00BTyyeDwGi4J7AKvCR02hxOELfmGr01U",
-   "video": "videos/wayfinder/01-the-limits-of-one-session.mp4"
+   "video": "videos/03-wayfinder/01-the-limits-of-one-session.mp4"
   }
  },
  {
-  "section": "wayfinder",
+  "section": "03-wayfinder",
   "nn": "02",
   "title": "Charting The Way",
   "slug": "charting-the-way-6d0c5254",
   "url": "https://www.aihero.dev/workshops/wayfinder-a3c38c6f/charting-the-way-6d0c5254",
   "lecture": {
-   "markdown": "raw/lessons/wayfinder/02 - Charting The Way.md",
+   "markdown": "raw/lessons/03-wayfinder/02 - Charting The Way.md",
    "playback": "02jv8nbK5200OJVRgICwD8RWejeAbKwXdqcBxoUq7R005U",
-   "video": "videos/wayfinder/02-charting-the-way.mp4"
+   "video": "videos/03-wayfinder/02-charting-the-way.mp4"
   }
  },
  {
-  "section": "wayfinder",
+  "section": "03-wayfinder",
   "nn": "03",
   "title": "Chart The Map",
   "slug": "chart-the-map-ae304f0c",
   "url": "https://www.aihero.dev/workshops/wayfinder-a3c38c6f/chart-the-map-ae304f0c",
   "lecture": {
-   "markdown": "raw/lessons/wayfinder/03 - Chart The Map - Lecture.md",
+   "markdown": "raw/lessons/03-wayfinder/03 - Chart The Map - Lecture.md",
    "playback": "oOSTG1s52ZSARkvrHOCvuiOISRgt02lr54OAcQoVNbdo",
-   "video": "videos/wayfinder/03-chart-the-map.mp4"
+   "video": "videos/03-wayfinder/03-chart-the-map.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/wayfinder/03 - Chart The Map - Solution.md",
+   "markdown": "raw/lessons/03-wayfinder/03 - Chart The Map - Solution.md",
    "playback": "CcKIOuvt9sxMZzd5Iioi6we202g7KWjnBDXuRGOP2tYs",
-   "video": "videos/wayfinder/03-chart-the-map-solution.mp4"
+   "video": "videos/03-wayfinder/03-chart-the-map-solution.mp4"
   }
  },
  {
-  "section": "wayfinder",
+  "section": "03-wayfinder",
   "nn": "04",
   "title": "Grilling Ticket",
   "slug": "grilling-ticket-85cc8e20",
   "url": "https://www.aihero.dev/workshops/wayfinder-a3c38c6f/grilling-ticket-85cc8e20",
   "lecture": {
-   "markdown": "raw/lessons/wayfinder/04 - Grilling Ticket - Lecture.md",
+   "markdown": "raw/lessons/03-wayfinder/04 - Grilling Ticket - Lecture.md",
    "playback": "d00zJKwPe022URwmVRjpXoucZelnOM4hQVeSkCUlART200",
-   "video": "videos/wayfinder/04-grilling-ticket.mp4"
+   "video": "videos/03-wayfinder/04-grilling-ticket.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/wayfinder/04 - Grilling Ticket - Solution.md",
+   "markdown": "raw/lessons/03-wayfinder/04 - Grilling Ticket - Solution.md",
    "playback": "4WlQmTE02hqDs00d5d2ifxaGSqQ2ggU6t029FvdOEsbWVo",
-   "video": "videos/wayfinder/04-grilling-ticket-solution.mp4"
+   "video": "videos/03-wayfinder/04-grilling-ticket-solution.mp4"
   }
  },
  {
-  "section": "wayfinder",
+  "section": "03-wayfinder",
   "nn": "05",
   "title": "Grilling Ticket 2",
   "slug": "grilling-ticket-2-ef735cef",
   "url": "https://www.aihero.dev/workshops/wayfinder-a3c38c6f/grilling-ticket-2-ef735cef",
   "lecture": {
-   "markdown": "raw/lessons/wayfinder/05 - Grilling Ticket 2 - Lecture.md",
+   "markdown": "raw/lessons/03-wayfinder/05 - Grilling Ticket 2 - Lecture.md",
    "playback": "gTqwOqN9wjNfTjLdsWNopgwSUJyX2bXEl02EifU3FLzw",
-   "video": "videos/wayfinder/05-grilling-ticket-2.mp4"
+   "video": "videos/03-wayfinder/05-grilling-ticket-2.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/wayfinder/05 - Grilling Ticket 2 - Solution.md",
+   "markdown": "raw/lessons/03-wayfinder/05 - Grilling Ticket 2 - Solution.md",
    "playback": "Pa01HDg5OPs73eN5rwlmoD01Ee5olNHyQBBF4RyALMYfE",
-   "video": "videos/wayfinder/05-grilling-ticket-2-solution.mp4"
+   "video": "videos/03-wayfinder/05-grilling-ticket-2-solution.mp4"
   }
  },
  {
-  "section": "wayfinder",
+  "section": "03-wayfinder",
   "nn": "06",
   "title": "Task Ticket",
   "slug": "task-ticket-bc15d52b",
   "url": "https://www.aihero.dev/workshops/wayfinder-a3c38c6f/task-ticket-bc15d52b",
   "lecture": {
-   "markdown": "raw/lessons/wayfinder/06 - Task Ticket - Lecture.md",
+   "markdown": "raw/lessons/03-wayfinder/06 - Task Ticket - Lecture.md",
    "playback": "Go9OogCi02WkqD87q622xuRl2TduQSpywQwb4IVn0100IQ",
-   "video": "videos/wayfinder/06-task-ticket.mp4"
+   "video": "videos/03-wayfinder/06-task-ticket.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/wayfinder/06 - Task Ticket - Solution.md",
+   "markdown": "raw/lessons/03-wayfinder/06 - Task Ticket - Solution.md",
    "playback": "02sdD1GZpco900DRs015QSN400n3ZUa019KfLEv9jOlI024Cs",
-   "video": "videos/wayfinder/06-task-ticket-solution.mp4"
+   "video": "videos/03-wayfinder/06-task-ticket-solution.mp4"
   }
  },
  {
-  "section": "wayfinder",
+  "section": "03-wayfinder",
   "nn": "07",
   "title": "Prototype Ticket",
   "slug": "prototype-ticket-6dc67bae",
   "url": "https://www.aihero.dev/workshops/wayfinder-a3c38c6f/prototype-ticket-6dc67bae",
   "lecture": {
-   "markdown": "raw/lessons/wayfinder/07 - Prototype Ticket - Lecture.md",
+   "markdown": "raw/lessons/03-wayfinder/07 - Prototype Ticket - Lecture.md",
    "playback": "800y56XLHioLB6I1UTlsIxZlivJs7tQkoLKl9zQTRZGc",
-   "video": "videos/wayfinder/07-prototype-ticket.mp4"
+   "video": "videos/03-wayfinder/07-prototype-ticket.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/wayfinder/07 - Prototype Ticket - Solution.md",
+   "markdown": "raw/lessons/03-wayfinder/07 - Prototype Ticket - Solution.md",
    "playback": "KCndQ87TT9clBc4YUkkD5X402u1PEUYzbepbmGFWzn44",
-   "video": "videos/wayfinder/07-prototype-ticket-solution.mp4"
+   "video": "videos/03-wayfinder/07-prototype-ticket-solution.mp4"
   }
  },
  {
-  "section": "wayfinder",
+  "section": "03-wayfinder",
   "nn": "08",
   "title": "Finish The Map",
   "slug": "finish-the-map-a85c969e",
   "url": "https://www.aihero.dev/workshops/wayfinder-a3c38c6f/finish-the-map-a85c969e",
   "lecture": {
-   "markdown": "raw/lessons/wayfinder/08 - Finish The Map - Lecture.md",
+   "markdown": "raw/lessons/03-wayfinder/08 - Finish The Map - Lecture.md",
    "playback": "BeqJaB00AzCP6mhCdcDKSu4YHOZG1PV26mLplZYy4wL4",
-   "video": "videos/wayfinder/08-finish-the-map.mp4"
+   "video": "videos/03-wayfinder/08-finish-the-map.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/wayfinder/08 - Finish The Map - Solution.md",
+   "markdown": "raw/lessons/03-wayfinder/08 - Finish The Map - Solution.md",
    "playback": "s7tPORtS1It01YbR8uulQLS00HDJRLMz8eS01W7H584uIE",
-   "video": "videos/wayfinder/08-finish-the-map-solution.mp4"
+   "video": "videos/03-wayfinder/08-finish-the-map-solution.mp4"
   }
  },
  {
-  "section": "wayfinder",
+  "section": "03-wayfinder",
   "nn": "09",
   "title": "Spec \u2192 Implement",
   "slug": "spec-implement-7cfe006a",
   "url": "https://www.aihero.dev/workshops/wayfinder-a3c38c6f/spec-implement-7cfe006a",
   "lecture": {
-   "markdown": "raw/lessons/wayfinder/09 - Spec \u2192 Implement - Lecture.md",
+   "markdown": "raw/lessons/03-wayfinder/09 - Spec \u2192 Implement - Lecture.md",
    "playback": "TMXOgEJM701o1Xwja011eCe4fK77FkaY5hmUxLCVPAOqQ",
-   "video": "videos/wayfinder/09-spec-implement.mp4"
+   "video": "videos/03-wayfinder/09-spec-implement.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/wayfinder/09 - Spec \u2192 Implement - Solution.md",
+   "markdown": "raw/lessons/03-wayfinder/09 - Spec \u2192 Implement - Solution.md",
    "playback": "mSAHNP5R01Sfw4oAhRZ7HQX67ZSaagPpjT3V3TcJ01vEg",
-   "video": "videos/wayfinder/09-spec-implement-solution.mp4"
+   "video": "videos/03-wayfinder/09-spec-implement-solution.mp4"
   }
  },
  {
-  "section": "wayfinder",
+  "section": "03-wayfinder",
   "nn": "10",
   "title": "Grill vs Wayfinder vs Ship First",
   "slug": "grill-vs-wayfinder-vs-ship-first-2d0a76e7",
   "url": "https://www.aihero.dev/workshops/wayfinder-a3c38c6f/grill-vs-wayfinder-vs-ship-first-2d0a76e7",
   "lecture": {
-   "markdown": "raw/lessons/wayfinder/10 - Grill vs Wayfinder vs Ship First.md",
+   "markdown": "raw/lessons/03-wayfinder/10 - Grill vs Wayfinder vs Ship First.md",
    "playback": "AbYzHjYuK94k8RuIilUT5SUavmgHMLQ9CQcbTjV9A00w",
-   "video": "videos/wayfinder/10-grill-vs-wayfinder-vs-ship-first.mp4"
+   "video": "videos/03-wayfinder/10-grill-vs-wayfinder-vs-ship-first.mp4"
   }
  },
  {
-  "section": "review",
+  "section": "04-review",
   "nn": "01",
   "title": "The Three Kinds Of Review",
   "slug": "the-three-kinds-of-review-943c695b",
   "url": "https://www.aihero.dev/workshops/review-5abc7b13/the-three-kinds-of-review-943c695b",
   "lecture": {
-   "markdown": "raw/lessons/review/01 - The Three Kinds Of Review.md",
+   "markdown": "raw/lessons/04-review/01 - The Three Kinds Of Review.md",
    "playback": "VKFqcqeafPmRRCNiMJqf6coTAsdjwkEriOVGW98mtL8",
-   "video": "videos/review/01-the-three-kinds-of-review.mp4"
+   "video": "videos/04-review/01-the-three-kinds-of-review.mp4"
   }
  },
  {
-  "section": "review",
+  "section": "04-review",
   "nn": "02",
   "title": "The PR Skill",
   "slug": "the-pr-skill-fb0d49fe",
   "url": "https://www.aihero.dev/workshops/review-5abc7b13/the-pr-skill-fb0d49fe",
   "lecture": {
-   "markdown": "raw/lessons/review/02 - The PR Skill.md",
+   "markdown": "raw/lessons/04-review/02 - The PR Skill.md",
    "playback": "BRvEJeJfXAwnyGVYM500CE00h23XnlS8WLejJXr01DNI6s",
-   "video": "videos/review/02-the-pr-skill.mp4"
+   "video": "videos/04-review/02-the-pr-skill.mp4"
   }
  },
  {
-  "section": "review",
+  "section": "04-review",
   "nn": "03",
   "title": "Running The PR Skill",
   "slug": "running-the-pr-skill-b4014389",
   "url": "https://www.aihero.dev/workshops/review-5abc7b13/running-the-pr-skill-b4014389",
   "lecture": {
-   "markdown": "raw/lessons/review/03 - Running The PR Skill - Lecture.md",
+   "markdown": "raw/lessons/04-review/03 - Running The PR Skill - Lecture.md",
    "playback": "02CiJ8XWo00kcR1EkvICRyCmZicI5eGv01JEToCEDkyKVY",
-   "video": "videos/review/03-running-the-pr-skill.mp4"
+   "video": "videos/04-review/03-running-the-pr-skill.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/review/03 - Running The PR Skill - Solution.md",
+   "markdown": "raw/lessons/04-review/03 - Running The PR Skill - Solution.md",
    "playback": "nE00Xmk2zMrkCA4bEUUfYRpQC3MwFQe2arPHJRKEOF6g",
-   "video": "videos/review/03-running-the-pr-skill-solution.mp4"
+   "video": "videos/04-review/03-running-the-pr-skill-solution.mp4"
   }
  },
  {
-  "section": "review",
+  "section": "04-review",
   "nn": "04",
   "title": "The /code-review Skill",
   "slug": "the-code-review-skill-092c2ad5",
   "url": "https://www.aihero.dev/workshops/review-5abc7b13/the-code-review-skill-092c2ad5",
   "lecture": {
-   "markdown": "raw/lessons/review/04 - The code-review Skill.md",
+   "markdown": "raw/lessons/04-review/04 - The code-review Skill.md",
    "playback": "H3cl6Xp9SY4UN5zWIcD01xVGwiFxNOGV010100N2twTAV02Y",
-   "video": "videos/review/04-the-code-review-skill.mp4"
+   "video": "videos/04-review/04-the-code-review-skill.mp4"
   }
  },
  {
-  "section": "review",
+  "section": "04-review",
   "nn": "05",
   "title": "Testing Out The Code Review Skill",
   "slug": "testing-out-the-code-review-skill-e462768d",
   "url": "https://www.aihero.dev/workshops/review-5abc7b13/testing-out-the-code-review-skill-e462768d",
   "lecture": {
-   "markdown": "raw/lessons/review/05 - Testing Out The Code Review Skill - Lecture.md",
+   "markdown": "raw/lessons/04-review/05 - Testing Out The Code Review Skill - Lecture.md",
    "playback": "01nZRofVq3jnE61tMV7Gx9BxmBfqHErgoNBJPwSHPyBE",
-   "video": "videos/review/05-testing-out-the-code-review-skill.mp4"
+   "video": "videos/04-review/05-testing-out-the-code-review-skill.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/review/05 - Testing Out The Code Review Skill - Solution.md",
+   "markdown": "raw/lessons/04-review/05 - Testing Out The Code Review Skill - Solution.md",
    "playback": "LzJMHlVs01rBTYmGw8EX202pwGG1jFZL3o8zMnGU00UJdM",
-   "video": "videos/review/05-testing-out-the-code-review-skill-solution.mp4"
+   "video": "videos/04-review/05-testing-out-the-code-review-skill-solution.mp4"
   }
  },
  {
-  "section": "review",
+  "section": "04-review",
   "nn": "06",
   "title": "Why Retro",
   "slug": "why-retro-01334a5b",
   "url": "https://www.aihero.dev/workshops/review-5abc7b13/why-retro-01334a5b",
   "lecture": {
-   "markdown": "raw/lessons/review/06 - Why Retro.md",
+   "markdown": "raw/lessons/04-review/06 - Why Retro.md",
    "playback": "d93a02jocGZOSNJrIyTl4hqmQxgmjySM2knxKwrgLkws",
-   "video": "videos/review/06-why-retro.mp4"
+   "video": "videos/04-review/06-why-retro.mp4"
   }
  },
  {
-  "section": "review",
+  "section": "04-review",
   "nn": "07",
   "title": "Trying Out Retro",
   "slug": "trying-out-retro-c1ef2722",
   "url": "https://www.aihero.dev/workshops/review-5abc7b13/trying-out-retro-c1ef2722",
   "lecture": {
-   "markdown": "raw/lessons/review/07 - Trying Out Retro - Lecture.md",
+   "markdown": "raw/lessons/04-review/07 - Trying Out Retro - Lecture.md",
    "playback": "SZ00GyQ4qUITavKTS46Pt8f2FnHI40174rbqt27uPWKYA",
-   "video": "videos/review/07-trying-out-retro.mp4"
+   "video": "videos/04-review/07-trying-out-retro.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/review/07 - Trying Out Retro - Solution.md",
+   "markdown": "raw/lessons/04-review/07 - Trying Out Retro - Solution.md",
    "playback": "sBgJfwvTsMocRb014c12Yo4Ad23xloWAU6SWnVTOteT00",
-   "video": "videos/review/07-trying-out-retro-solution.mp4"
+   "video": "videos/04-review/07-trying-out-retro-solution.mp4"
   }
  },
  {
-  "section": "codebase-design",
+  "section": "05-codebase-design",
   "nn": "01",
   "title": "Rescuing A Legacy Codebase",
   "slug": "rescuing-a-legacy-codebase-339a6a4c",
   "url": "https://www.aihero.dev/workshops/codebase-design-7c870ee3/rescuing-a-legacy-codebase-339a6a4c",
   "lecture": {
-   "markdown": "raw/lessons/codebase-design/01 - Rescuing A Legacy Codebase.md",
+   "markdown": "raw/lessons/05-codebase-design/01 - Rescuing A Legacy Codebase.md",
    "playback": "eDgSQ02QOvG8G9iBg402pYTc6gs3pNI8mNpSJ01givdAHk",
-   "video": "videos/codebase-design/01-rescuing-a-legacy-codebase.mp4"
+   "video": "videos/05-codebase-design/01-rescuing-a-legacy-codebase.mp4"
   }
  },
  {
-  "section": "codebase-design",
+  "section": "05-codebase-design",
   "nn": "02",
   "title": "A Language For Good Codebases",
   "slug": "a-language-for-good-codebases-2c5a492c",
   "url": "https://www.aihero.dev/workshops/codebase-design-7c870ee3/a-language-for-good-codebases-2c5a492c",
   "lecture": {
-   "markdown": "raw/lessons/codebase-design/02 - A Language For Good Codebases.md",
+   "markdown": "raw/lessons/05-codebase-design/02 - A Language For Good Codebases.md",
    "playback": "lrRE1czv64wDXI57DYRatbd5YvQ9NfFgpaIDXRWG92Q",
-   "video": "videos/codebase-design/02-a-language-for-good-codebases.mp4"
+   "video": "videos/05-codebase-design/02-a-language-for-good-codebases.mp4"
   }
  },
  {
-  "section": "codebase-design",
+  "section": "05-codebase-design",
   "nn": "03",
   "title": "Searching For Shallow Modules",
   "slug": "searching-for-shallow-modules-4f97beae",
   "url": "https://www.aihero.dev/workshops/codebase-design-7c870ee3/searching-for-shallow-modules-4f97beae",
   "lecture": {
-   "markdown": "raw/lessons/codebase-design/03 - Searching For Shallow Modules - Lecture.md",
+   "markdown": "raw/lessons/05-codebase-design/03 - Searching For Shallow Modules - Lecture.md",
    "playback": "5Xbjnew02OW02JOgdJ53XnfbV7gcc1uF47KdAhLetiPlg",
-   "video": "videos/codebase-design/03-searching-for-shallow-modules.mp4"
+   "video": "videos/05-codebase-design/03-searching-for-shallow-modules.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/codebase-design/03 - Searching For Shallow Modules - Solution.md",
+   "markdown": "raw/lessons/05-codebase-design/03 - Searching For Shallow Modules - Solution.md",
    "playback": "kUOSKmKR3n2ZMSfrfAvuhEv8S6LZEoDh00qlocKGR7Do",
-   "video": "videos/codebase-design/03-searching-for-shallow-modules-solution.mp4"
+   "video": "videos/05-codebase-design/03-searching-for-shallow-modules-solution.mp4"
   }
  },
  {
-  "section": "codebase-design",
+  "section": "05-codebase-design",
   "nn": "04",
   "title": "Seams & Adapters",
   "slug": "seams-adapters-c10a66e1",
   "url": "https://www.aihero.dev/workshops/codebase-design-7c870ee3/seams-adapters-c10a66e1",
   "lecture": {
-   "markdown": "raw/lessons/codebase-design/04 - Seams & Adapters.md",
+   "markdown": "raw/lessons/05-codebase-design/04 - Seams & Adapters.md",
    "playback": "W5bJmh00KWr64NiAlhpyipUiEIhDw8ePTpQNWGNaKSsU",
-   "video": "videos/codebase-design/04-seams-adapters.mp4"
+   "video": "videos/05-codebase-design/04-seams-adapters.mp4"
   }
  },
  {
-  "section": "codebase-design",
+  "section": "05-codebase-design",
   "nn": "05",
   "title": "Making Legacy Code Testable",
   "slug": "making-legacy-code-testable-b6174a19",
   "url": "https://www.aihero.dev/workshops/codebase-design-7c870ee3/making-legacy-code-testable-b6174a19",
   "lecture": {
-   "markdown": "raw/lessons/codebase-design/05 - Making Legacy Code Testable - Lecture.md",
+   "markdown": "raw/lessons/05-codebase-design/05 - Making Legacy Code Testable - Lecture.md",
    "playback": "HxyOMFwuGLjW01dPU00pjya1bgS6Uqg02LRgzp02VQNlXSc",
-   "video": "videos/codebase-design/05-making-legacy-code-testable.mp4"
+   "video": "videos/05-codebase-design/05-making-legacy-code-testable.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/codebase-design/05 - Making Legacy Code Testable - Solution.md",
+   "markdown": "raw/lessons/05-codebase-design/05 - Making Legacy Code Testable - Solution.md",
    "playback": "ju3KdahugbnkQWuq3Ex00XsqnfsH83pNy400YM8T018c3o",
-   "video": "videos/codebase-design/05-making-legacy-code-testable-solution.mp4"
+   "video": "videos/05-codebase-design/05-making-legacy-code-testable-solution.mp4"
   }
  },
  {
-  "section": "codebase-design",
+  "section": "05-codebase-design",
   "nn": "06",
   "title": "Enforcing Module Boundaries",
   "slug": "enforcing-module-boundaries-ac03a96a",
   "url": "https://www.aihero.dev/workshops/codebase-design-7c870ee3/enforcing-module-boundaries-ac03a96a",
   "lecture": {
-   "markdown": "raw/lessons/codebase-design/06 - Enforcing Module Boundaries - Lecture.md",
+   "markdown": "raw/lessons/05-codebase-design/06 - Enforcing Module Boundaries - Lecture.md",
    "playback": "3jOatGrWU9zjkqXZf3KV01Yff2uyFT3NgG9da4BByGbg",
-   "video": "videos/codebase-design/06-enforcing-module-boundaries.mp4"
+   "video": "videos/05-codebase-design/06-enforcing-module-boundaries.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/codebase-design/06 - Enforcing Module Boundaries - Solution.md",
+   "markdown": "raw/lessons/05-codebase-design/06 - Enforcing Module Boundaries - Solution.md",
    "playback": "P02nHrLwUVD37ePu02qC2T3ZR00ol1sswSJjRUMCEiWBSs",
-   "video": "videos/codebase-design/06-enforcing-module-boundaries-solution.mp4"
+   "video": "videos/05-codebase-design/06-enforcing-module-boundaries-solution.mp4"
   }
  },
  {
-  "section": "codebase-design",
+  "section": "05-codebase-design",
   "nn": "07",
   "title": "The /improve-codebase-architecture Skill",
   "slug": "the-improve-codebase-architecture-skill-5edf8f99",
   "url": "https://www.aihero.dev/workshops/codebase-design-7c870ee3/the-improve-codebase-architecture-skill-5edf8f99",
   "lecture": {
-   "markdown": "raw/lessons/codebase-design/07 - The improve-codebase-architecture Skill - Lecture.md",
+   "markdown": "raw/lessons/05-codebase-design/07 - The improve-codebase-architecture Skill - Lecture.md",
    "playback": "H1vJ89JxPE5RTf7qEyeRsa1pj402pF801RnUEuuBVbiu8",
-   "video": "videos/codebase-design/07-the-improve-codebase-architecture-skill.mp4"
+   "video": "videos/05-codebase-design/07-the-improve-codebase-architecture-skill.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/codebase-design/07 - The improve-codebase-architecture Skill - Solution.md",
+   "markdown": "raw/lessons/05-codebase-design/07 - The improve-codebase-architecture Skill - Solution.md",
    "playback": "3FkGuEokN02FWd6SoR021IPJQ2rtzzWXYpePv1ti01pwxI",
-   "video": "videos/codebase-design/07-the-improve-codebase-architecture-skill-solution.mp4"
+   "video": "videos/05-codebase-design/07-the-improve-codebase-architecture-skill-solution.mp4"
   }
  },
  {
-  "section": "codebase-design",
+  "section": "05-codebase-design",
   "nn": "08",
   "title": "/implement-spec For Refactors",
   "slug": "implement-spec-for-refactors-2896006d",
   "url": "https://www.aihero.dev/workshops/codebase-design-7c870ee3/implement-spec-for-refactors-2896006d",
   "lecture": {
-   "markdown": "raw/lessons/codebase-design/08 - implement-spec For Refactors.md",
+   "markdown": "raw/lessons/05-codebase-design/08 - implement-spec For Refactors.md",
    "playback": "02dUtSsm29Wvd5dcC02TCITSx9yiFFrr01mCRO5d1ETkp4",
-   "video": "videos/codebase-design/08-implement-spec-for-refactors.mp4"
+   "video": "videos/05-codebase-design/08-implement-spec-for-refactors.mp4"
   }
  },
  {
-  "section": "feedback-loops",
+  "section": "06-feedback-loops",
   "nn": "01",
   "title": "Making Bad Code (Nearly) Impossible",
   "slug": "making-bad-code-nearly-impossible-bb94739d",
   "url": "https://www.aihero.dev/workshops/feedback-loops-064bd1c1/making-bad-code-nearly-impossible-bb94739d",
   "lecture": {
-   "markdown": "raw/lessons/feedback-loops/01 - Making Bad Code (Nearly) Impossible.md",
+   "markdown": "raw/lessons/06-feedback-loops/01 - Making Bad Code (Nearly) Impossible.md",
    "playback": "8As9Vdm00wBOKQcEKJrbFVbbFCkWNlZFmepg6w4MfcBg",
-   "video": "videos/feedback-loops/01-making-bad-code-nearly-impossible.mp4"
+   "video": "videos/06-feedback-loops/01-making-bad-code-nearly-impossible.mp4"
   }
  },
  {
-  "section": "feedback-loops",
+  "section": "06-feedback-loops",
   "nn": "02",
   "title": "Pruning CODING_STANDARDS.md",
   "slug": "pruning-coding-standards-md-9c8b8c7d",
   "url": "https://www.aihero.dev/workshops/feedback-loops-064bd1c1/pruning-coding-standards-md-9c8b8c7d",
   "lecture": {
-   "markdown": "raw/lessons/feedback-loops/02 - Pruning CODING_STANDARDS.md - Lecture.md",
+   "markdown": "raw/lessons/06-feedback-loops/02 - Pruning CODING_STANDARDS.md - Lecture.md",
    "playback": "EUOC1W3kstuQ5iZAuJLujqdyOzNwwgWELe00CnR7BWiY",
-   "video": "videos/feedback-loops/02-pruning-coding-standards-md.mp4"
+   "video": "videos/06-feedback-loops/02-pruning-coding-standards-md.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/feedback-loops/02 - Pruning CODING_STANDARDS.md - Solution.md",
+   "markdown": "raw/lessons/06-feedback-loops/02 - Pruning CODING_STANDARDS.md - Solution.md",
    "playback": "CdJ67eAhvDnwst64c9xyOpLJRsDj4ovpDI3VAM3p2VQ",
-   "video": "videos/feedback-loops/02-pruning-coding-standards-md-solution.mp4"
+   "video": "videos/06-feedback-loops/02-pruning-coding-standards-md-solution.mp4"
   }
  },
  {
-  "section": "feedback-loops",
+  "section": "06-feedback-loops",
   "nn": "03",
   "title": "Our First Automated Checks",
   "slug": "our-first-automated-checks-39acd513",
   "url": "https://www.aihero.dev/workshops/feedback-loops-064bd1c1/our-first-automated-checks-39acd513",
   "lecture": {
-   "markdown": "raw/lessons/feedback-loops/03 - Our First Automated Checks - Lecture.md",
+   "markdown": "raw/lessons/06-feedback-loops/03 - Our First Automated Checks - Lecture.md",
    "playback": "tQrIYy00rqGZ01rfArSJf00y8yUICW800jXzXhSqyN1lKFw",
-   "video": "videos/feedback-loops/03-our-first-automated-checks.mp4"
+   "video": "videos/06-feedback-loops/03-our-first-automated-checks.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/feedback-loops/03 - Our First Automated Checks - Solution.md",
+   "markdown": "raw/lessons/06-feedback-loops/03 - Our First Automated Checks - Solution.md",
    "playback": "V4bZrQAWUOCudZ00r9kytNmM9tHSxY34RqQ01HOnfNi2Y",
-   "video": "videos/feedback-loops/03-our-first-automated-checks-solution.mp4"
+   "video": "videos/06-feedback-loops/03-our-first-automated-checks-solution.mp4"
   }
  },
  {
-  "section": "feedback-loops",
+  "section": "06-feedback-loops",
   "nn": "04",
   "title": "Speeding Up Our Automated Checks",
   "slug": "speeding-up-our-automated-checks-b937306b",
   "url": "https://www.aihero.dev/workshops/feedback-loops-064bd1c1/speeding-up-our-automated-checks-b937306b",
   "lecture": {
-   "markdown": "raw/lessons/feedback-loops/04 - Speeding Up Our Automated Checks.md",
+   "markdown": "raw/lessons/06-feedback-loops/04 - Speeding Up Our Automated Checks.md",
    "playback": "AFOgISFHoETx9OpuOco4002JFLlwCkD002qRqQQjeM02Q00",
-   "video": "videos/feedback-loops/04-speeding-up-our-automated-checks.mp4"
+   "video": "videos/06-feedback-loops/04-speeding-up-our-automated-checks.mp4"
   }
  },
  {
-  "section": "feedback-loops",
+  "section": "06-feedback-loops",
   "nn": "05",
   "title": "Writing A Custom Lint Rule",
   "slug": "writing-a-custom-lint-rule-434ed3b5",
   "url": "https://www.aihero.dev/workshops/feedback-loops-064bd1c1/writing-a-custom-lint-rule-434ed3b5",
   "lecture": {
-   "markdown": "raw/lessons/feedback-loops/05 - Writing A Custom Lint Rule - Lecture.md",
+   "markdown": "raw/lessons/06-feedback-loops/05 - Writing A Custom Lint Rule - Lecture.md",
    "playback": "nkEhf65OHWJXdNrDhNOr5RVDFtbdoW00eRt8c6SI1L028",
-   "video": "videos/feedback-loops/05-writing-a-custom-lint-rule.mp4"
+   "video": "videos/06-feedback-loops/05-writing-a-custom-lint-rule.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/feedback-loops/05 - Writing A Custom Lint Rule - Solution.md",
+   "markdown": "raw/lessons/06-feedback-loops/05 - Writing A Custom Lint Rule - Solution.md",
    "playback": "Rn2qlP025aYWIi0002BC7GsvUYNxzWZijff8wDL00vvzs68",
-   "video": "videos/feedback-loops/05-writing-a-custom-lint-rule-solution.mp4"
+   "video": "videos/06-feedback-loops/05-writing-a-custom-lint-rule-solution.mp4"
   }
  },
  {
-  "section": "feedback-loops",
+  "section": "06-feedback-loops",
   "nn": "06",
   "title": "Mutation Testing",
   "slug": "mutation-testing-e4ea6a10",
   "url": "https://www.aihero.dev/workshops/feedback-loops-064bd1c1/mutation-testing-e4ea6a10",
   "lecture": {
-   "markdown": "raw/lessons/feedback-loops/06 - Mutation Testing - Lecture.md",
+   "markdown": "raw/lessons/06-feedback-loops/06 - Mutation Testing - Lecture.md",
    "playback": "tEGvZxVVY02PFiYEkx3hKoGCYldE4V01FI7e1BijIaz01U",
-   "video": "videos/feedback-loops/06-mutation-testing.mp4"
+   "video": "videos/06-feedback-loops/06-mutation-testing.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/feedback-loops/06 - Mutation Testing - Solution.md",
+   "markdown": "raw/lessons/06-feedback-loops/06 - Mutation Testing - Solution.md",
    "playback": "D02VjqAoPiAghj0046dW1gt2khCZ4AhEJEgyhGyQC602qM",
-   "video": "videos/feedback-loops/06-mutation-testing-solution.mp4"
+   "video": "videos/06-feedback-loops/06-mutation-testing-solution.mp4"
   }
  },
  {
-  "section": "feedback-loops",
+  "section": "06-feedback-loops",
   "nn": "07",
   "title": "Data Sources",
   "slug": "data-sources-29700c78",
   "url": "https://www.aihero.dev/workshops/feedback-loops-064bd1c1/data-sources-29700c78",
   "lecture": {
-   "markdown": "raw/lessons/feedback-loops/07 - Data Sources.md",
+   "markdown": "raw/lessons/06-feedback-loops/07 - Data Sources.md",
    "playback": "lI00T027rSu72LqkCUE02qy01pYWRBJF9X5ybw1bQKC2FSA",
-   "video": "videos/feedback-loops/07-data-sources.mp4"
+   "video": "videos/06-feedback-loops/07-data-sources.mp4"
   }
  },
  {
-  "section": "feedback-loops",
+  "section": "06-feedback-loops",
   "nn": "08",
   "title": "Diagnosing Bugs",
   "slug": "diagnosing-bugs-810a0720",
   "url": "https://www.aihero.dev/workshops/feedback-loops-064bd1c1/diagnosing-bugs-810a0720",
   "lecture": {
-   "markdown": "raw/lessons/feedback-loops/08 - Diagnosing Bugs - Lecture.md",
+   "markdown": "raw/lessons/06-feedback-loops/08 - Diagnosing Bugs - Lecture.md",
    "playback": "5Rha00lTfDldf11i61wwisatsSIyyHEmEOxseErstLqM",
-   "video": "videos/feedback-loops/08-diagnosing-bugs.mp4"
+   "video": "videos/06-feedback-loops/08-diagnosing-bugs.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/feedback-loops/08 - Diagnosing Bugs - Solution.md",
+   "markdown": "raw/lessons/06-feedback-loops/08 - Diagnosing Bugs - Solution.md",
    "playback": "lcUKiy4hKXG3Gcc5Xnd4X4w2FndeqHwhkGz6BWEWvyU",
-   "video": "videos/feedback-loops/08-diagnosing-bugs-solution.mp4"
+   "video": "videos/06-feedback-loops/08-diagnosing-bugs-solution.mp4"
   }
  },
  {
-  "section": "feedback-loops",
+  "section": "06-feedback-loops",
   "nn": "09",
   "title": "Verifying Frontend Apps",
   "slug": "verifying-frontend-apps-ffce2b87",
   "url": "https://www.aihero.dev/workshops/feedback-loops-064bd1c1/verifying-frontend-apps-ffce2b87",
   "lecture": {
-   "markdown": "raw/lessons/feedback-loops/09 - Verifying Frontend Apps - Lecture.md",
+   "markdown": "raw/lessons/06-feedback-loops/09 - Verifying Frontend Apps - Lecture.md",
    "playback": "sR95crPyNJEbMcSEathyMaX88yXgVgpLUaBJpYcYEaQ",
-   "video": "videos/feedback-loops/09-verifying-frontend-apps.mp4"
+   "video": "videos/06-feedback-loops/09-verifying-frontend-apps.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/feedback-loops/09 - Verifying Frontend Apps - Solution.md",
+   "markdown": "raw/lessons/06-feedback-loops/09 - Verifying Frontend Apps - Solution.md",
    "playback": "rEfAVrqg4HmIl02100Yxc6EbqrNTwvtwThuBv3901kzctI",
-   "video": "videos/feedback-loops/09-verifying-frontend-apps-solution.mp4"
+   "video": "videos/06-feedback-loops/09-verifying-frontend-apps-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-one",
+  "section": "07-software-factory-part-one",
   "nn": "01",
   "title": "Our Factory's Goal",
   "slug": "our-factory-s-goal-564d7d1a",
   "url": "https://www.aihero.dev/workshops/software-factory-part-one-c2a4063e/our-factory-s-goal-564d7d1a",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-one/01 - Our Factory's Goal.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/01 - Our Factory's Goal.md",
    "playback": "NhtPwitzto5RIwovRPKINcN11GyGc6eVn84EGhU26Vg",
-   "video": "videos/software-factory-part-one/01-our-factory-s-goal.mp4"
+   "video": "videos/07-software-factory-part-one/01-our-factory-s-goal.mp4"
   }
  },
  {
-  "section": "software-factory-part-one",
+  "section": "07-software-factory-part-one",
   "nn": "02",
   "title": "Sandboxing The Factory",
   "slug": "sandboxing-the-factory-36785e28",
   "url": "https://www.aihero.dev/workshops/software-factory-part-one-c2a4063e/sandboxing-the-factory-36785e28",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-one/02 - Sandboxing The Factory.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/02 - Sandboxing The Factory.md",
    "playback": "6YPNDL7700TwDARIoNAEwHgInolh01XJl8l5GZOkZFAfA",
-   "video": "videos/software-factory-part-one/02-sandboxing-the-factory.mp4"
+   "video": "videos/07-software-factory-part-one/02-sandboxing-the-factory.mp4"
   }
  },
  {
-  "section": "software-factory-part-one",
+  "section": "07-software-factory-part-one",
   "nn": "03",
   "title": "Setting Up Secrets And Permissions",
   "slug": "setting-up-secrets-and-permissions-e1f04c08",
   "url": "https://www.aihero.dev/workshops/software-factory-part-one-c2a4063e/setting-up-secrets-and-permissions-e1f04c08",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-one/03 - Setting Up Secrets And Permissions.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/03 - Setting Up Secrets And Permissions.md",
    "playback": "HTB2pme02Uq2Iq5HHwuQcFiPgun00B5sbmNWSGHdypPd00",
-   "video": "videos/software-factory-part-one/03-setting-up-secrets-and-permissions.mp4"
+   "video": "videos/07-software-factory-part-one/03-setting-up-secrets-and-permissions.mp4"
   }
  },
  {
-  "section": "software-factory-part-one",
+  "section": "07-software-factory-part-one",
   "nn": "04",
   "title": "Running Your Own Coding Agent",
   "slug": "running-your-own-coding-agent-d24cbe7d",
   "url": "https://www.aihero.dev/workshops/software-factory-part-one-c2a4063e/running-your-own-coding-agent-d24cbe7d",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-one/04 - Running Your Own Coding Agent.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/04 - Running Your Own Coding Agent.md",
    "playback": "PCpJ00LiONIwXB2u01YVC3sFkUa700IUFlR0201oRJDigO00o",
-   "video": "videos/software-factory-part-one/04-running-your-own-coding-agent.mp4"
+   "video": "videos/07-software-factory-part-one/04-running-your-own-coding-agent.mp4"
   }
  },
  {
-  "section": "software-factory-part-one",
+  "section": "07-software-factory-part-one",
   "nn": "05",
   "title": "Your First Implementer",
   "slug": "your-first-implementer-aa26a63c",
   "url": "https://www.aihero.dev/workshops/software-factory-part-one-c2a4063e/your-first-implementer-aa26a63c",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-one/05 - Your First Implementer - Lecture.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/05 - Your First Implementer - Lecture.md",
    "playback": "7QGbjANNuLi1ViBPG2sGzSoL83RI32J2BUVL2CRLqHU",
-   "video": "videos/software-factory-part-one/05-your-first-implementer.mp4"
+   "video": "videos/07-software-factory-part-one/05-your-first-implementer.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/software-factory-part-one/05 - Your First Implementer - Solution.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/05 - Your First Implementer - Solution.md",
    "playback": "tP900dZqnyPj6C3TjrwvkB6u7yQkqTx5qsYbwCbJ0101hE",
-   "video": "videos/software-factory-part-one/05-your-first-implementer-solution.mp4"
+   "video": "videos/07-software-factory-part-one/05-your-first-implementer-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-one",
+  "section": "07-software-factory-part-one",
   "nn": "06",
   "title": "Splitting Build From Review",
   "slug": "splitting-build-from-review-d0122d3e",
   "url": "https://www.aihero.dev/workshops/software-factory-part-one-c2a4063e/splitting-build-from-review-d0122d3e",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-one/06 - Splitting Build From Review - Lecture.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/06 - Splitting Build From Review - Lecture.md",
    "playback": "xhN8cVg01QbG3rjZoMdKM80035d2X92iO1Gq7I4P2Ud78",
-   "video": "videos/software-factory-part-one/06-splitting-build-from-review.mp4"
+   "video": "videos/07-software-factory-part-one/06-splitting-build-from-review.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/software-factory-part-one/06 - Splitting Build From Review - Solution.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/06 - Splitting Build From Review - Solution.md",
    "playback": "Lps8CfMIfAy2MhVOeWqeBQtt102k5J7fPkIXzjdp02SxY",
-   "video": "videos/software-factory-part-one/06-splitting-build-from-review-solution.mp4"
+   "video": "videos/07-software-factory-part-one/06-splitting-build-from-review-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-one",
+  "section": "07-software-factory-part-one",
   "nn": "07",
   "title": "Retro A Run",
   "slug": "retro-a-run-c3528601",
   "url": "https://www.aihero.dev/workshops/software-factory-part-one-c2a4063e/retro-a-run-c3528601",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-one/07 - Retro A Run - Lecture.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/07 - Retro A Run - Lecture.md",
    "playback": "Nxr702WUyg0019sS9OAIQIZl6MqU28Lar02BlgiSz02YqVs",
-   "video": "videos/software-factory-part-one/07-retro-a-run.mp4"
+   "video": "videos/07-software-factory-part-one/07-retro-a-run.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/software-factory-part-one/07 - Retro A Run - Solution.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/07 - Retro A Run - Solution.md",
    "playback": "TrW6s02643zTy00HXC0002P12a21kMl9NKgycK8HvbWNnLM",
-   "video": "videos/software-factory-part-one/07-retro-a-run-solution.mp4"
+   "video": "videos/07-software-factory-part-one/07-retro-a-run-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-one",
+  "section": "07-software-factory-part-one",
   "nn": "08",
   "title": "Explore Before You Commit",
   "slug": "explore-before-you-commit-df85b6a6",
   "url": "https://www.aihero.dev/workshops/software-factory-part-one-c2a4063e/explore-before-you-commit-df85b6a6",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-one/08 - Explore Before You Commit - Lecture.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/08 - Explore Before You Commit - Lecture.md",
    "playback": "bNMeAv01nFyqLtqSZMYSsLIHQ3OH9RGhKK8dF8Zp2LmM",
-   "video": "videos/software-factory-part-one/08-explore-before-you-commit.mp4"
+   "video": "videos/07-software-factory-part-one/08-explore-before-you-commit.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/software-factory-part-one/08 - Explore Before You Commit - Solution.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/08 - Explore Before You Commit - Solution.md",
    "playback": "kZCM4EDEB1LOoU01T3CFRXLfcRQOx1pEnqDeZZJ00701Zk",
-   "video": "videos/software-factory-part-one/08-explore-before-you-commit-solution.mp4"
+   "video": "videos/07-software-factory-part-one/08-explore-before-you-commit-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-one",
+  "section": "07-software-factory-part-one",
   "nn": "09",
   "title": "Chaining The Whole Factory",
   "slug": "chaining-the-whole-factory-263a4724",
   "url": "https://www.aihero.dev/workshops/software-factory-part-one-c2a4063e/chaining-the-whole-factory-263a4724",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-one/09 - Chaining The Whole Factory - Lecture.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/09 - Chaining The Whole Factory - Lecture.md",
    "playback": "XVxDZOaNLFvFOQ7gp00r01kyebuwcfKQZL901e9LGTALOs",
-   "video": "videos/software-factory-part-one/09-chaining-the-whole-factory.mp4"
+   "video": "videos/07-software-factory-part-one/09-chaining-the-whole-factory.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/software-factory-part-one/09 - Chaining The Whole Factory - Solution.md",
+   "markdown": "raw/lessons/07-software-factory-part-one/09 - Chaining The Whole Factory - Solution.md",
    "playback": "02KzqalYq6JbCCvWm1TcjsNY58EXJ5uPMn2ZD01QWymFQ",
-   "video": "videos/software-factory-part-one/09-chaining-the-whole-factory-solution.mp4"
+   "video": "videos/07-software-factory-part-one/09-chaining-the-whole-factory-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-two",
+  "section": "08-software-factory-part-two",
   "nn": "01",
   "title": "What Infrastructure Do I Need?",
   "slug": "what-infrastructure-do-i-need-9ab4f82e",
   "url": "https://www.aihero.dev/workshops/software-factory-part-two-ca361295/what-infrastructure-do-i-need-9ab4f82e",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-two/01 - What Infrastructure Do I Need.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/01 - What Infrastructure Do I Need.md",
    "playback": "khs5MiEd01KRhiCq9TsTyoj699DhRQGci6VPMFOzADI00",
-   "video": "videos/software-factory-part-two/01-what-infrastructure-do-i-need.mp4"
+   "video": "videos/08-software-factory-part-two/01-what-infrastructure-do-i-need.mp4"
   }
  },
  {
-  "section": "software-factory-part-two",
+  "section": "08-software-factory-part-two",
   "nn": "02",
   "title": "Choosing Your Infrastructure",
   "slug": "choosing-your-infrastructure-e7aa5557",
   "url": "https://www.aihero.dev/workshops/software-factory-part-two-ca361295/choosing-your-infrastructure-e7aa5557",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-two/02 - Choosing Your Infrastructure - Lecture.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/02 - Choosing Your Infrastructure - Lecture.md",
    "playback": "AR01BMcaGoNnHofOUU01Vc5Lork02q8qWUfAhG425oHAWs",
-   "video": "videos/software-factory-part-two/02-choosing-your-infrastructure.mp4"
+   "video": "videos/08-software-factory-part-two/02-choosing-your-infrastructure.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/software-factory-part-two/02 - Choosing Your Infrastructure - Solution.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/02 - Choosing Your Infrastructure - Solution.md",
    "playback": "nfvs6PCB00ED00SQ02nkI1fTrihodBDBzr00zqgx2IqoveY",
-   "video": "videos/software-factory-part-two/02-choosing-your-infrastructure-solution.mp4"
+   "video": "videos/08-software-factory-part-two/02-choosing-your-infrastructure-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-two",
+  "section": "08-software-factory-part-two",
   "nn": "03",
   "title": "Whiteboard Your Own Tasks",
   "slug": "whiteboard-your-own-tasks-62672113",
   "url": "https://www.aihero.dev/workshops/software-factory-part-two-ca361295/whiteboard-your-own-tasks-62672113",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-two/03 - Whiteboard Your Own Tasks.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/03 - Whiteboard Your Own Tasks.md",
    "playback": "uysK6m02fQ3aC2FcYJeZ6SfU1m02lkV6seOZdK9ReOoJo",
-   "video": "videos/software-factory-part-two/03-whiteboard-your-own-tasks.mp4"
+   "video": "videos/08-software-factory-part-two/03-whiteboard-your-own-tasks.mp4"
   }
  },
  {
-  "section": "software-factory-part-two",
+  "section": "08-software-factory-part-two",
   "nn": "04",
   "title": "Improve Codebase Architecture",
   "slug": "improve-codebase-architecture-36574ce1",
   "url": "https://www.aihero.dev/workshops/software-factory-part-two-ca361295/improve-codebase-architecture-36574ce1",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-two/04 - Improve Codebase Architecture - Lecture.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/04 - Improve Codebase Architecture - Lecture.md",
    "playback": "qy39SOV2hY02EzSSjsrmcSKcLVJ6myEXSfz5zCgA46PI",
-   "video": "videos/software-factory-part-two/04-improve-codebase-architecture.mp4"
+   "video": "videos/08-software-factory-part-two/04-improve-codebase-architecture.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/software-factory-part-two/04 - Improve Codebase Architecture - Solution.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/04 - Improve Codebase Architecture - Solution.md",
    "playback": "g6C9FtxINRvuXU1l32Cw1w102LIHCBmpmrSplxScV6bY",
-   "video": "videos/software-factory-part-two/04-improve-codebase-architecture-solution.mp4"
+   "video": "videos/08-software-factory-part-two/04-improve-codebase-architecture-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-two",
+  "section": "08-software-factory-part-two",
   "nn": "05",
   "title": "The Ratchet",
   "slug": "the-ratchet-5bcb5fa0",
   "url": "https://www.aihero.dev/workshops/software-factory-part-two-ca361295/the-ratchet-5bcb5fa0",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-two/05 - The Ratchet - Lecture.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/05 - The Ratchet - Lecture.md",
    "playback": "ep4IjJ00smfSMr6J7vIZQ4Ku5CQ9BlpKcpgXydgHiXc4",
-   "video": "videos/software-factory-part-two/05-the-ratchet.mp4"
+   "video": "videos/08-software-factory-part-two/05-the-ratchet.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/software-factory-part-two/05 - The Ratchet - Solution.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/05 - The Ratchet - Solution.md",
    "playback": "PfaKjK006ALvqcow00Ro9yE4liDCz4BeVuSA3BcG9EnT8",
-   "video": "videos/software-factory-part-two/05-the-ratchet-solution.mp4"
+   "video": "videos/08-software-factory-part-two/05-the-ratchet-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-two",
+  "section": "08-software-factory-part-two",
   "nn": "06",
   "title": "The Morning Rebase",
   "slug": "the-morning-rebase-98f60ec0",
   "url": "https://www.aihero.dev/workshops/software-factory-part-two-ca361295/the-morning-rebase-98f60ec0",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-two/06 - The Morning Rebase - Lecture.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/06 - The Morning Rebase - Lecture.md",
    "playback": "Nns1sJU02O100IOnADvoB74QyJ5v01graajj00MzFx335Cw",
-   "video": "videos/software-factory-part-two/06-the-morning-rebase.mp4"
+   "video": "videos/08-software-factory-part-two/06-the-morning-rebase.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/software-factory-part-two/06 - The Morning Rebase - Solution.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/06 - The Morning Rebase - Solution.md",
    "playback": "Ici77B01UNy01UszlrF602aBzb2g6pnvABDNfgEkYQ100k4",
-   "video": "videos/software-factory-part-two/06-the-morning-rebase-solution.mp4"
+   "video": "videos/08-software-factory-part-two/06-the-morning-rebase-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-two",
+  "section": "08-software-factory-part-two",
   "nn": "07",
   "title": "The Slow-Query Monitor",
   "slug": "the-slow-query-monitor-cb56062e",
   "url": "https://www.aihero.dev/workshops/software-factory-part-two-ca361295/the-slow-query-monitor-cb56062e",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-two/07 - The Slow-Query Monitor - Lecture.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/07 - The Slow-Query Monitor - Lecture.md",
    "playback": "Z00JjMgbzDaw1HoVKnfz01202cAW649VpIOlyjjGq9qulc",
-   "video": "videos/software-factory-part-two/07-the-slow-query-monitor.mp4"
+   "video": "videos/08-software-factory-part-two/07-the-slow-query-monitor.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/software-factory-part-two/07 - The Slow-Query Monitor - Solution.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/07 - The Slow-Query Monitor - Solution.md",
    "playback": "028MOHYr1GWudCUfVr1Jyr00K9hy9nUYdFa9il00x4Z9Uk",
-   "video": "videos/software-factory-part-two/07-the-slow-query-monitor-solution.mp4"
+   "video": "videos/08-software-factory-part-two/07-the-slow-query-monitor-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-two",
+  "section": "08-software-factory-part-two",
   "nn": "08",
   "title": "Prototyping",
   "slug": "prototyping-e149df52",
   "url": "https://www.aihero.dev/workshops/software-factory-part-two-ca361295/prototyping-e149df52",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-two/08 - Prototyping - Lecture.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/08 - Prototyping - Lecture.md",
    "playback": "tJsVbfmD4Eh00aL1JerO7yd8U4sY02iNDBxA3IgKC3Ut4",
-   "video": "videos/software-factory-part-two/08-prototyping.mp4"
+   "video": "videos/08-software-factory-part-two/08-prototyping.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/software-factory-part-two/08 - Prototyping - Solution.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/08 - Prototyping - Solution.md",
    "playback": "008RAmm9GWelXZWdxMdStmukfnHK601nJ43IhmCE3evNA",
-   "video": "videos/software-factory-part-two/08-prototyping-solution.mp4"
+   "video": "videos/08-software-factory-part-two/08-prototyping-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-two",
+  "section": "08-software-factory-part-two",
   "nn": "09",
   "title": "Implement Spec",
   "slug": "implement-spec-c387660c",
   "url": "https://www.aihero.dev/workshops/software-factory-part-two-ca361295/implement-spec-c387660c",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-two/09 - Implement Spec - Lecture.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/09 - Implement Spec - Lecture.md",
    "playback": "Km4CqVFydGr5yzTdg1r01UfH7p901w2KzoMSPymBJJWcM",
-   "video": "videos/software-factory-part-two/09-implement-spec.mp4"
+   "video": "videos/08-software-factory-part-two/09-implement-spec.mp4"
   },
   "solution": {
-   "markdown": "raw/lessons/software-factory-part-two/09 - Implement Spec - Solution.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/09 - Implement Spec - Solution.md",
    "playback": "3iuj1mlXVk2sFnVUpKp8v02mOwMaW004KLrYxlsHeVYaI",
-   "video": "videos/software-factory-part-two/09-implement-spec-solution.mp4"
+   "video": "videos/08-software-factory-part-two/09-implement-spec-solution.mp4"
   }
  },
  {
-  "section": "software-factory-part-two",
+  "section": "08-software-factory-part-two",
   "nn": "10",
   "title": "Wrapping Up",
   "slug": "wrapping-up-1e5654df",
   "url": "https://www.aihero.dev/workshops/software-factory-part-two-ca361295/wrapping-up-1e5654df",
   "lecture": {
-   "markdown": "raw/lessons/software-factory-part-two/10 - Wrapping Up.md",
+   "markdown": "raw/lessons/08-software-factory-part-two/10 - Wrapping Up.md",
    "playback": "cRfzZfeP01zJg4cOFxgR8GN3r6wSxvSC2yZFpj00bTZ2s",
-   "video": "videos/software-factory-part-two/10-wrapping-up.mp4"
+   "video": "videos/08-software-factory-part-two/10-wrapping-up.mp4"
   }
  },
  {
-  "section": "office-hours",
+  "section": "09-office-hours",
   "nn": "01",
   "title": "Day 1, Morning",
   "slug": "day-1-morning-b290a844",
   "url": "https://www.aihero.dev/workshops/office-hours-40ff4d2c/day-1-morning-b290a844",
   "lecture": {
-   "markdown": "raw/lessons/office-hours/01 - Day 1, Morning.md",
+   "markdown": "raw/lessons/09-office-hours/01 - Day 1, Morning.md",
    "playback": "pScB00poJvOoo3fD01QeZDRwFjq8g200tZHMXQ397MLmG8",
-   "video": "videos/office-hours/01-day-1-morning.mp4"
+   "video": "videos/09-office-hours/01-day-1-morning.mp4"
   }
  },
  {
-  "section": "office-hours",
+  "section": "09-office-hours",
   "nn": "02",
   "title": "Day 1, Afternoon",
   "slug": "day-1-afternoon-27902a95",
   "url": "https://www.aihero.dev/workshops/office-hours-40ff4d2c/day-1-afternoon-27902a95",
   "lecture": {
-   "markdown": "raw/lessons/office-hours/02 - Day 1, Afternoon.md",
+   "markdown": "raw/lessons/09-office-hours/02 - Day 1, Afternoon.md",
    "playback": "8s5kIkmvrC0102IXI4mbyUEz1AgcfOSxyTLs901VlFzLH4",
-   "video": "videos/office-hours/02-day-1-afternoon.mp4"
+   "video": "videos/09-office-hours/02-day-1-afternoon.mp4"
   }
  },
  {
-  "section": "office-hours",
+  "section": "09-office-hours",
   "nn": "03",
   "title": "Day 5, Morning",
   "slug": "day-5-morning-6afc9aed",
   "url": "https://www.aihero.dev/workshops/office-hours-40ff4d2c/day-5-morning-6afc9aed",
   "lecture": {
-   "markdown": "raw/lessons/office-hours/03 - Day 5, Morning.md",
+   "markdown": "raw/lessons/09-office-hours/03 - Day 5, Morning.md",
    "playback": "X7gg17b9NS38ILrD7D6vczM2xjU01cKBKy5LHi31YI018",
-   "video": "videos/office-hours/03-day-5-morning.mp4"
+   "video": "videos/09-office-hours/03-day-5-morning.mp4"
   }
  },
  {
-  "section": "office-hours",
+  "section": "09-office-hours",
   "nn": "04",
   "title": "Day 5, Afternoon",
   "slug": "day-5-afternoon-0597c0d5",
   "url": "https://www.aihero.dev/workshops/office-hours-40ff4d2c/day-5-afternoon-0597c0d5",
   "lecture": {
-   "markdown": "raw/lessons/office-hours/04 - Day 5, Afternoon.md",
+   "markdown": "raw/lessons/09-office-hours/04 - Day 5, Afternoon.md",
    "playback": "p6w4jSd462FnP2QT8c1QR4XhJp1cqqThWzHIwU26uHE",
-   "video": "videos/office-hours/04-day-5-afternoon.mp4"
+   "video": "videos/09-office-hours/04-day-5-afternoon.mp4"
   }
  },
  {
-  "section": "office-hours",
+  "section": "09-office-hours",
   "nn": "05",
   "title": "Day 10, Morning",
   "slug": "day-10-morning-8224266e",
   "url": "https://www.aihero.dev/workshops/office-hours-40ff4d2c/day-10-morning-8224266e",
   "lecture": {
-   "markdown": "raw/lessons/office-hours/05 - Day 10, Morning.md",
+   "markdown": "raw/lessons/09-office-hours/05 - Day 10, Morning.md",
    "playback": "v01M5dSNrr602RLxKXyatr7mbYNmlQIX8ea6JnaJq9H7M",
-   "video": "videos/office-hours/05-day-10-morning.mp4"
+   "video": "videos/09-office-hours/05-day-10-morning.mp4"
   }
  }
 ]

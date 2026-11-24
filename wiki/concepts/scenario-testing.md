@@ -16,4 +16,4 @@ Each scenario should:
 
 **Output of the lesson 04 run:** Individual Purchase vs Team Licence; Seat (not Coupon); Claimed vs Unclaimed Seat; "a Refund Request belongs to one specific Purchase"; "only the buyer can raise one".
 
-**See also:** [/grill-with-docs](grill-with-docs.md) · [Lesson 04](../lessons/04-writing-an-adr.md)
+**See also:** [/grill-with-docs](grill-with-docs.md) · [Lesson 04](../02-domain-language/04-writing-an-adr.md)

@@ -13,3 +13,9 @@
 ## [2026-11-20] ingest | Wiki pages for every section
 - Distilled Before We Start (one page), Wayfinder, Review, Codebase Design, Feedback Loops, Software Factory Part One and Two (overview + one page per lesson), and Office Hours (one page by theme).
 - Builder: nav groups per section; lecture + solution videos attached to every `wiki/<section>/NN-*` page.
+
+## [2026-11-24] restructure | Course order everywhere
+- Checked the download against `raw/course-manifest.json`: all 72 lessons (lecture + 36 solutions) have markdown, all 108 videos are present with captions and transcripts (2.01 has no .vtt; its transcript is whisper).
+- Section folders now carry their course position: `01-before-we-start` … `09-office-hours` under `raw/lessons/`, `raw/transcripts/`, `videos/` and `wiki/`; `wiki/lessons/` became `wiki/02-domain-language/`. File contents unchanged; links, manifest paths, `fetch-course.py` and the schema updated.
+- New generated `COURSE.md`: every lesson in course order with lecture, solution, videos and notes.
+- site.html nav follows the course: one numbered group per section, each lecture followed by its solution and my notes; eyebrow shows "Section N of 9 · Lesson N of M"; Next/←/→ walk the course; nav keeps the current page in view.

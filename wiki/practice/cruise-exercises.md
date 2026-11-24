@@ -3,9 +3,9 @@
 Practice offline, then run the real thing with an agent when you're back online.
 
 ## A. Re-do the course exercises cold
-1. **Lesson 04 on paper.** Read only the [exercise half](../lessons/04-writing-an-adr.md). Write the 8 questions *you* think the agent should ask, with your answers. Then compare with the solution table. Did you spot the "admin means two things" problem?
+1. **Lesson 04 on paper.** Read only the [exercise half](../02-domain-language/04-writing-an-adr.md). Write the 8 questions *you* think the agent should ask, with your answers. Then compare with the solution table. Did you spot the "admin means two things" problem?
 2. **Lesson 05 sort.** Copy the bloated "Other terms" list from [glossary v3](../cadence/glossary-evolution.md). Mark each keep/cut/fix with the rule that applies. Compare.
-3. **Lesson 06 scoring.** Score ADRs 0005–0011 on the three criteria ([lesson 06](../lessons/06-pruning-adrs.md)) before reading the answer.
+3. **Lesson 06 scoring.** Score ADRs 0005–0011 on the three criteria ([lesson 06](../02-domain-language/06-pruning-adrs.md)) before reading the answer.
 4. **Scenario writing.** Invent S7–S9 for Cadence that the course didn't cover (e.g. a Team Admin leaves the company; a Student refunds, re-buys at a PPP price in another country; two Open requests on two Purchases of the same course). Does the v4 glossary answer them unambiguously? If not, which term is missing?
 
 ## B. Apply it to your own repos
@@ -22,6 +22,6 @@ The repos are on your laptop already: `~/Projects/chronus`, `~/Projects/omega`, 
 9. **Prepare your grilling prompt.** Write the `/grill-with-docs` prompt you'll run when back online: name the feature, state what's out of scope, use your new glossary terms.
 
 ## C. Back online checklist
-- [ ] Read the real lesson 02 lecture and update [lesson 02](../lessons/02-using-grill-with-docs.md) (see [schema](../../schema/AGENTS.md)).
+- [ ] Read the real lesson 02 lecture and update [lesson 02](../02-domain-language/02-using-grill-with-docs.md) (see [schema](../../schema/AGENTS.md)).
 - [ ] Run your prepared `/grill-with-docs` prompt on the real repo.
-- [ ] Compare your own Wayfinder map with [Matt's](../wayfinder/README.md) once you have run it.
+- [ ] Compare your own Wayfinder map with [Matt's](../03-wayfinder/README.md) once you have run it.

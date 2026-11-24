@@ -26,4 +26,4 @@ Both created lazily.
 - State scope explicitly ("what happens to the money afterwards is out of scope").
 - Expect the agent to find **bugs** while reading code to check language (50% rule not enforced; wrong purchase refunded).
 
-**See also:** [Grilling](grilling.md) · [Lesson 02](../lessons/02-using-grill-with-docs.md)
+**See also:** [Grilling](grilling.md) · [Lesson 02](../02-domain-language/02-using-grill-with-docs.md)

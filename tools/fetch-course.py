@@ -8,25 +8,25 @@
 markdown and videos are skipped.
 
 Writes, relative to the wiki root:
-  raw/lessons/<section>/NN - Title[ - Lecture|Solution].md
-  raw/transcripts/<section>/NN-slug[-solution].txt   (from Mux captions)
-  videos/<section>/NN-slug[-solution].mp4            (git-ignored)
+  raw/lessons/<NN-section>/NN - Title[ - Lecture|Solution].md
+  raw/transcripts/<NN-section>/NN-slug[-solution].txt   (from Mux captions)
+  videos/<NN-section>/NN-slug[-solution].mp4            (git-ignored)
   raw/course-manifest.json
 """
 import glob, http.cookiejar, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://www.aihero.dev"
-SECTIONS = [  # (folder, workshop slug), in course order
-    ("before-we-start", "before-we-start-6f02cf09"),
-    ("domain-language", "domain-language-d7e88814"),
-    ("wayfinder", "wayfinder-a3c38c6f"),
-    ("review", "review-5abc7b13"),
-    ("codebase-design", "codebase-design-7c870ee3"),
-    ("feedback-loops", "feedback-loops-064bd1c1"),
-    ("software-factory-part-one", "software-factory-part-one-c2a4063e"),
-    ("software-factory-part-two", "software-factory-part-two-ca361295"),
-    ("office-hours", "office-hours-40ff4d2c"),
+SECTIONS = [  # (folder, workshop slug), in course order; the NN- prefix keeps folders sorted that way
+    ("01-before-we-start", "before-we-start-6f02cf09"),
+    ("02-domain-language", "domain-language-d7e88814"),
+    ("03-wayfinder", "wayfinder-a3c38c6f"),
+    ("04-review", "review-5abc7b13"),
+    ("05-codebase-design", "codebase-design-7c870ee3"),
+    ("06-feedback-loops", "feedback-loops-064bd1c1"),
+    ("07-software-factory-part-one", "software-factory-part-one-c2a4063e"),
+    ("08-software-factory-part-two", "software-factory-part-two-ca361295"),
+    ("09-office-hours", "office-hours-40ff4d2c"),
 ]
 COURSE_TITLE = "Software Factories for Real Engineers"
 

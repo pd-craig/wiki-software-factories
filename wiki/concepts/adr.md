@@ -1,6 +1,6 @@
 # ADR (Architectural Decision Record)
 
-A record of a decision **and why**, including what was rejected. *"Code is the answer with the working rubbed out"*; ADRs are the working. Sources: [ADR-FORMAT.md](../../raw/skills/domain-modeling-ADR-FORMAT.md), [Lesson 03](../lessons/03-adrs.md).
+A record of a decision **and why**, including what was rejected. *"Code is the answer with the working rubbed out"*; ADRs are the working. Sources: [ADR-FORMAT.md](../../raw/skills/domain-modeling-ADR-FORMAT.md), [Lesson 03](../02-domain-language/03-adrs.md).
 
 ## Format
 `docs/adr/NNNN-slug.md`, sequential numbering (scan for highest, +1; never reuse). Create the folder lazily.
