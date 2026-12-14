@@ -1,11 +1,11 @@
 # Software Factories for Real Engineers: course wiki
 
-My offline copy and LLM wiki of the AI Hero course (cohort 005). It holds every lesson and solution, with its video and transcript, plus distilled wiki pages for the sections I've worked through.
+My offline copy and LLM wiki of the AI Hero course (cohort 005). It holds every lesson and solution, with its video and transcript, plus distilled wiki pages for every section.
 
-**Where I am:** Domain Language → *Using /grill-with-docs* (lesson 02).
+**Where I am:** not started. Start at section 1, Before We Start (lesson 1.01).
 
 ## Read offline
-- **Open `site.html`** in any browser. Search with `/`. The nav follows the course like the website does: one numbered group per section, each lecture (with its video, captions and folded transcript) followed by its solution and my notes. **Next** and ←/→ walk it in order.
+- **Open `site.html`** in any browser. It reads like the course website: the sidebar lists the nine sections in course order, open one to see its lessons, and each lesson has **Lecture · Solution · My notes** tabs (lecture and solution each with their video, captions and folded transcript). Each section has an overview page listing its lessons. Concepts, Cadence, practice and the course skills sit under **Reference** at the bottom. Search lessons, notes and transcripts with `/`. **Next** and ←/→ walk the course in order.
 - Keep **`site.html`, `assets/` and `videos/` together**. Copy all three to a phone or USB stick.
 - Or open this folder in Obsidian. Section folders are numbered in course order (`01-before-we-start` … `09-office-hours`) under `raw/lessons/`, `videos/` and `wiki/`, and **[COURSE.md](COURSE.md)** lists every lesson in order with its lecture, solution, videos and notes.
 - Rebuild after edits: `python3 build-site.py` (writes `site.html` and `COURSE.md`)
@@ -14,7 +14,7 @@ My offline copy and LLM wiki of the AI Hero course (cohort 005). It holds every 
 | | Page | |
 |---|---|---|
 | 1 | [Lesson 01 — Domain Language](wiki/02-domain-language/01-domain-language.md) | Invented names, drift, ubiquitous language |
-| 2 | [Lesson 02 — Using /grill-with-docs](wiki/02-domain-language/02-using-grill-with-docs.md) | **You are here.** One term or two, the Refund lifecycle |
+| 2 | [Lesson 02 — Using /grill-with-docs](wiki/02-domain-language/02-using-grill-with-docs.md) | One term or two, the Refund lifecycle |
 | 3 | [Lesson 03 — ADRs](wiki/02-domain-language/03-adrs.md) | Format, three criteria, primary vs secondary |
 | 4 | [Lesson 04 — Writing an ADR](wiki/02-domain-language/04-writing-an-adr.md) | Exercise + full solution |
 | 5 | [Lesson 05 — Pruning the Glossary](wiki/02-domain-language/05-pruning-the-glossary.md) | Exercise + full solution |

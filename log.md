@@ -19,3 +19,13 @@
 - Section folders now carry their course position: `01-before-we-start` … `09-office-hours` under `raw/lessons/`, `raw/transcripts/`, `videos/` and `wiki/`; `wiki/lessons/` became `wiki/02-domain-language/`. File contents unchanged; links, manifest paths, `fetch-course.py` and the schema updated.
 - New generated `COURSE.md`: every lesson in course order with lecture, solution, videos and notes.
 - site.html nav follows the course: one numbered group per section, each lecture followed by its solution and my notes; eyebrow shows "Section N of 9 · Lesson N of M"; Next/←/→ walk the course; nav keeps the current page in view.
+
+## [2026-12-02] restructure | site.html as a course website
+- Sidebar: Home, then the nine sections as collapsible groups with per-section progress, one row per lesson (✎ marks exercises); the open lesson lists its tabs underneath. Reference (Concepts, Cadence, Practice, Course skills, About this wiki) is collapsed after the course.
+- Each lesson is one page with **Lecture · Solution · My notes** tabs; lecture and solution each carry their own video, captions and transcript. Exercise lectures end with a link to the solution.
+- Section pages list every lesson with links to each tab, then the section notes. Home has a Continue button and one card per section.
+- Search covers lessons, notes and transcripts, with snippets. Links from the old site (`#raw-lessons/...`) still open the right page.
+- Fixed in the builder: highlight.js contains the string `__DATA__`, so the course data was also pasted into it (no syntax highlighting, site.html twice the size). site.html is now ~2 MB.
+
+## [2026-12-13] fix | Reset progress markers
+- Starting the course from scratch: "Where I am" in README.md now says not started; removed the "You are here" markers from README.md and lesson 2.02's page. Rebuilt site.html.

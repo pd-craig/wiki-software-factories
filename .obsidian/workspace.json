@@ -4,21 +4,69 @@
     "type": "split",
     "children": [
       {
-        "id": "3fff7043a872289b",
+        "id": "dc7b1aba949e8362",
         "type": "tabs",
         "children": [
           {
-            "id": "5729f7bd699a6f70",
+            "id": "df9d1d7286881d01",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "raw/lessons/domain-language/01 - domain-language.md",
+                "file": "wiki/03-wayfinder/06-task-ticket.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01 - domain-language"
+              "title": "06-task-ticket"
+            }
+          }
+        ]
+      },
+      {
+        "id": "0feede3a40d0c9ea",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "eb3858dd1b12a9e8",
+            "type": "leaf",
+            "pinned": true,
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "wiki/03-wayfinder/01-the-limits-of-one-session.md",
+                "mode": "source",
+                "source": false
+              },
+              "pinned": true,
+              "icon": "lucide-file",
+              "title": "01-the-limits-of-one-session"
+            }
+          },
+          {
+            "id": "054264cab66feb79",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "raw/lessons/03-wayfinder/02 - Charting The Way.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "02 - Charting The Way"
+            }
+          },
+          {
+            "id": "f82245f6b84274a2",
+            "type": "leaf",
+            "state": {
+              "type": "video",
+              "state": {
+                "file": "videos/03-wayfinder/03-chart-the-map.mp4"
+              },
+              "icon": "lucide-file",
+              "title": "03-chart-the-map"
             }
           }
         ]
@@ -83,7 +131,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 334.3166809082031
   },
   "right": {
     "id": "d801f268d0d602eb",
@@ -188,19 +236,44 @@
       "bases:Create new base": false
     }
   },
-  "active": "5729f7bd699a6f70",
+  "active": "df9d1d7286881d01",
   "lastOpenFiles": [
-    "videos/wayfinder/01-the-limits-of-one-session.mp4.part-Frag25",
-    "videos/wayfinder/01-the-limits-of-one-session.mp4.part-Frag25.part",
-    "videos/wayfinder/01-the-limits-of-one-session.mp4.part-Frag24",
-    "videos/wayfinder/01-the-limits-of-one-session.mp4.part-Frag24.part",
-    "videos/wayfinder/01-the-limits-of-one-session.mp4.part-Frag23",
-    "videos/wayfinder/01-the-limits-of-one-session.mp4.part-Frag23.part",
-    "videos/wayfinder/01-the-limits-of-one-session.mp4.part-Frag22",
-    "videos/wayfinder/01-the-limits-of-one-session.mp4.part-Frag22.part",
-    "videos/wayfinder/01-the-limits-of-one-session.mp4.part-Frag21",
-    "videos/wayfinder/01-the-limits-of-one-session.mp4.part-Frag21.part",
-    "videos/wayfinder/01-the-limits-of-one-session.mp4.part-Frag20",
+    "wiki/03-wayfinder/05-grilling-ticket-2.md",
+    "wiki/03-wayfinder/04-grilling-ticket.md",
+    "wiki/03-wayfinder/03-chart-the-map.md",
+    "wiki/03-wayfinder/02-charting-the-way.md",
+    "wiki/03-wayfinder/01-the-limits-of-one-session.md",
+    "videos/03-wayfinder/03-chart-the-map-solution.mp4",
+    "videos/03-wayfinder/03-chart-the-map.mp4",
+    "raw/lessons/03-wayfinder/02 - Charting The Way.md",
+    "wiki/03-wayfinder/README.md",
+    "index.md",
+    "wiki/02-domain-language/02-using-grill-with-docs.md",
+    "videos/02-domain-language/01-domain-language.mp4",
+    "wiki/02-domain-language/01-domain-language.md",
+    "wiki/03-wayfinder/09-spec-implement.md",
+    "wiki/03-wayfinder/08-finish-the-map.md",
+    "wiki/01-before-we-start/README.md",
+    "videos/03-wayfinder/09-spec-implement-solution.mp4",
+    "videos/03-wayfinder/09-spec-implement.mp4",
+    "videos/03-wayfinder/08-finish-the-map-solution.mp4",
+    "videos/03-wayfinder/08-finish-the-map.mp4",
+    "raw/lessons/03-wayfinder/08 - Finish The Map - Lecture.md",
+    "COURSE.md",
+    "CLAUDE.md",
+    "AGENTS.md",
+    "schema/AGENTS.md.tmp.25497.36a23d3b521b",
+    "schema/AGENTS.md.tmp.25497.0113d6d5618d",
+    "README.md.tmp.25497.da0c4f7a23e8",
+    "wiki/02-domain-language/07-q-and-a.md",
+    "wiki/02-domain-language/06-pruning-adrs.md",
+    "wiki/02-domain-language/05-pruning-the-glossary.md",
+    "wiki/02-domain-language/04-writing-an-adr.md",
+    "wiki/02-domain-language/03-adrs.md",
+    "wiki/09-office-hours/README.md",
+    "raw/lessons/09-office-hours/05 - Day 10, Morning.md",
+    "raw/lessons/09-office-hours/04 - Day 5, Afternoon.md",
+    "raw/lessons/09-office-hours/02 - Day 1, Afternoon.md",
     "assets/5f6206ab45790553fd72a0b02ea0534d.png",
     "assets/a35851c46f44bf51995b0bde74397314.png",
     "assets/6280200fc28636435239cc98bac450c7.png",
@@ -210,31 +283,6 @@
     "assets/30ea99592239f59a7401d83f6bb22129.png",
     "assets/9461dae531bf28f564608a7a00f0e446.png",
     "assets/0a8054da8ad1643c3da4e9a58cb3f8b3.png",
-    "assets/32fd6d85d7d17aa00eb99733667ec190.png",
-    "wiki/lessons/07-q-and-a.md",
-    "wiki/lessons/06-pruning-adrs.md",
-    "raw/lessons/office-hours/05 - Day 10, Morning.md",
-    "raw/lessons/office-hours/04 - Day 5, Afternoon.md",
-    "raw/lessons/office-hours/03 - Day 5, Morning.md",
-    "raw/lessons/office-hours/02 - Day 1, Afternoon.md",
-    "raw/lessons/office-hours/01 - Day 1, Morning.md",
-    "raw/lessons/software-factory-part-two/10 - Wrapping Up.md",
-    "raw/lessons/software-factory-part-two/09 - Implement Spec - Solution.md",
-    "raw/lessons/software-factory-part-two/09 - Implement Spec - Lecture.md",
-    "raw/lessons/software-factory-part-two/08 - Prototyping - Solution.md",
-    "raw/lessons/software-factory-part-two/08 - Prototyping - Lecture.md",
-    "raw/lessons/software-factory-part-two/07 - The Slow-Query Monitor - Solution.md",
-    "raw/lessons/software-factory-part-two/07 - The Slow-Query Monitor - Lecture.md",
-    "raw/lessons/software-factory-part-two/06 - The Morning Rebase - Solution.md",
-    "raw/lessons/software-factory-part-two/06 - The Morning Rebase - Lecture.md",
-    "raw/lessons/software-factory-part-two/05 - The Ratchet - Solution.md",
-    "raw/lessons/software-factory-part-two/05 - The Ratchet - Lecture.md",
-    "raw/lessons/software-factory-part-two/04 - Improve Codebase Architecture - Solution.md",
-    "raw/lessons/software-factory-part-two/04 - Improve Codebase Architecture - Lecture.md",
-    "raw/lessons/software-factory-part-two/03 - Whiteboard Your Own Tasks.md",
-    "raw/lessons/software-factory-part-two/02 - Choosing Your Infrastructure - Solution.md",
-    "raw/lessons/software-factory-part-two/02 - Choosing Your Infrastructure - Lecture.md",
-    "raw/lessons/software-factory-part-two/01 - What Infrastructure Do I Need.md",
-    "raw/lessons/software-factory-part-one/09 - Chaining The Whole Factory - Solution.md"
+    "assets/32fd6d85d7d17aa00eb99733667ec190.png"
   ]
 }

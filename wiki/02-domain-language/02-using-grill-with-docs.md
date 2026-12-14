@@ -1,4 +1,4 @@
-# Lesson 02 — Using /grill-with-docs (exercise + solution)  *(you are here)*
+# Lesson 02 — Using /grill-with-docs (exercise + solution)
 
 > Sources: [lecture](../../raw/lessons/02-domain-language/02%20-%20Using%20Grill%20with%20Docs%20-%20Lecture.md) · [solution](../../raw/lessons/02-domain-language/02%20-%20Using%20Grill%20with%20Docs%20-%20Solution.md) · [code diff](../../raw/snapshots/create-glossary-and-fix-refund-drift/code.diff) · checkpoints `seed-liams-refund` → `create-glossary-and-fix-refund-drift`
 
